@@ -20,6 +20,19 @@
             <div class="ip-switcher">
                 <label for="ip-select">IP</label>
                 <select id="ip-select" aria-label="IP"></select>
+                <div class="mode-switch" id="mode-switch" role="tablist" hidden>
+                    <button type="button" role="tab" data-mode="character">キャラ</button>
+                    <button type="button" role="tab" data-mode="event">イベント</button>
+                </div>
+            </div>
+            <div class="event-browser" id="event-browser" hidden>
+                <select id="event-select" aria-label="イベント"></select>
+                <div class="model-row">
+                    <button type="button" id="model-prev" aria-label="前のモデル" title="前 (←)">◀</button>
+                    <select id="model-select" aria-label="モデル"></select>
+                    <button type="button" id="model-next" aria-label="次のモデル" title="次 (→)">▶</button>
+                    <span id="model-counter"></span>
+                </div>
             </div>
             <div class="variant-switcher" id="variant-switcher" hidden>
                 <span class="variant-switcher-label" id="variant-label">バリアント</span>
@@ -42,6 +55,10 @@
 
         <div class="bottom-bar">
             <div class="controls-ui">
+                <label class="animation-picker" id="animation-picker" hidden>
+                    <span class="animation-picker-label">アニメーション</span>
+                    <select id="animation-select" aria-label="アニメーション"></select>
+                </label>
                 <label class="toggle-switch">
                     <input type="checkbox" id="toggle-bones">
                     <span class="toggle-slider"></span>

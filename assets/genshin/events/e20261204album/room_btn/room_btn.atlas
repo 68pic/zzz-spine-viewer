@@ -1,0 +1,16 @@
+room_btn.webp
+size:422,204
+filter:Linear,Linear
+bg
+bounds:0,88,224,116
+offsets:10,10,244,136
+书
+bounds:230,88,150,107
+offsets:10,10,170,127
+字
+bounds:0,0,310,82
+offsets:10,10,330,102
+笔
+bounds:316,10,86,106
+offsets:6,4,100,116
+rotate:90

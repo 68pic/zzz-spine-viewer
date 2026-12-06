@@ -1,0 +1,15 @@
+fengdan_icon_naweiya.webp
+size:319,790
+filter:Linear,Linear
+scale:0.23
+头
+bounds:0,159,304,308
+rotate:90
+头_b
+bounds:0,467,319,323
+蝴蝶结
+bounds:172,0,123,155
+蝴蝶结_b
+bounds:0,17,138,168
+offsets:0,1,138,170
+rotate:90

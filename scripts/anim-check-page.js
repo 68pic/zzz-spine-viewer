@@ -1,6 +1,8 @@
 // Injected into the viewer page by scripts/anim-check.py.
 // Needs the viewer (globals `spine`, `currentApp`, `normalizeSkeletonJson`) and the
-// official ZZZ spine-core (global `officialSpine`, built by scripts/official-runtime.mjs).
+// official spine-core (global `officialSpine`): the ZZZ site's, built by
+// scripts/official-runtime.mjs, or a Genshin event page's (spine-core 4.0 or 4.2), built by
+// scripts/genshin-runtime.mjs. The 4.0 runtime has no physics and no sequences.
 (function () {
   const O = officialSpine.default;
 
@@ -21,7 +23,7 @@
     rig.skeleton.setToSetupPose();
     rig.entry.trackTime = t;
     rig.state.apply(rig.skeleton);
-    rig.skeleton.updateWorldTransform(rig.rt.Physics.pose);
+    rig.skeleton.updateWorldTransform(rig.rt.Physics ? rig.rt.Physics.pose : undefined);
   }
 
   function snapshot(skel) {
@@ -31,7 +33,7 @@
         att: s.attachment ? s.attachment.name : null,
         color: [s.color.r, s.color.g, s.color.b, s.color.a],
         deform: Array.from(s.deform || []),
-        seq: s.sequenceIndex,
+        seq: s.sequenceIndex === undefined ? -1 : s.sequenceIndex,
       })),
       order: skel.drawOrder.map((s) => s.data.index),
     };
@@ -99,11 +101,16 @@
       const parsed = JSON.parse(raw);
       const legacyBones = (parsed.bones || []).filter((b) => b.transform).length;
       this.raw = raw; this.atlasText = atlasText;
-      this.viewer = { rt: spine, skeleton: app.skeleton, state: app.animationState, entry: track };
+      // A fresh rig on the SkeletonData the viewer parsed (normalizeSkeletonJson + its reader).
+      // The live skeleton has already run frames with Physics.update, and physics constraints
+      // keep simulation state that Physics.pose still applies; the reference rigs start fresh.
+      this.live = app.skeleton;
+      this.viewer = makeRig(spine, app.skeleton.data, animName);
       this.officialData = loadData(O, raw, atlasText);
       this.official = makeRig(O, this.officialData, animName);
       this.unpatched = makeRig(spine, loadData(spine, raw, atlasText), animName);
       return {
+        officialRuntime: officialSpine.runtime || 'zzz-4.2',
         animName, duration, dataVersion: parsed.skeleton && parsed.skeleton.spine, legacyBones,
         requestedAnimation: app.character.animation,
         animations: app.skeleton.data.animations.map((a) => [a.name, a.duration]),
@@ -144,10 +151,9 @@
     },
     // which: 'viewer' | 'official' | 'unpatched'
     pose(which, t) {
-      if (which === 'viewer') { seek(this.viewer, t); return; }
       const rig = this[which];
       seek(rig, t);
-      applySnapshot(this.viewer.skeleton, snapshot(rig.skeleton));
+      applySnapshot(this.live, snapshot(rig.skeleton));
     },
   };
 })();

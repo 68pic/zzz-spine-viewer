@@ -1,0 +1,15 @@
+liyue_icon_xiao.webp
+size:295,663
+filter:Linear,Linear
+scale:0.215
+人
+bounds:0,156,236,256
+rotate:90
+人_bai
+bounds:0,394,249,269
+面具
+bounds:170,0,125,154
+offsets:0,0,125,155
+面具_bai
+bounds:0,16,138,168
+rotate:90

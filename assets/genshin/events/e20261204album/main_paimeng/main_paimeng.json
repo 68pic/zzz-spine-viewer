@@ -1,0 +1,68 @@
+{
+  "skeleton": {
+    "hash": "NOeXJ72oQ/s",
+    "spine": "4.2.43",
+    "x": -76,
+    "y": -87,
+    "width": 152,
+    "height": 174,
+    "images": "./main_paimeng/tex/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "bone",
+      "parent": "root"
+    }
+  ],
+  "slots": [
+    {
+      "name": "选中",
+      "bone": "bone",
+      "attachment": "选中"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "选中": {
+          "选中": {
+            "width": 152,
+            "height": 174
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  },
+  "extra": {
+    "bone": {
+      "rootBoneName": "bone",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveYFreq": 2,
+          "moveYAmp": 30,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

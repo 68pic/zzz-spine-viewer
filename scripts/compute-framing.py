@@ -66,6 +66,17 @@ FACE_ANCHOR = 0.28        # face centre, fraction of the framed height from its 
 FACE_SCREEN = 0.085       # face box height / framed height
 FEET_FIT = 9.6            # grow the framed height to show feet up to this many face heights below the face
 FEET_MIN, FEET_MAX = 4.0, 11.0  # plausible face-centre-to-lowest-pixel distance, in face heights
+
+# Per-IP profile (`ips[].framingProfile`). "fullbody" (default, ZZZ): the rules above.
+# "fit" (Genshin: chibis, busts, emotes and full bodies mixed): any face in the upper half of
+# the silhouette counts, and the framed height is the smallest one that keeps the whole
+# silhouette visible with the face at FACE_ANCHOR (so face sizes differ between models).
+PROFILES = {
+    "fullbody": {"feet": (FEET_MIN, FEET_MAX), "upper": 0.45, "fit": False, "minRank": None},
+    "fit": {"feet": (0.3, FEET_MAX), "upper": 0.8, "fit": True, "minRank": 0.8},
+}
+PROFILE = PROFILES["fullbody"]
+FIT_MARGIN = 1.06
 BODY_MASS = (0.08, 0.92)  # drawn-mass quantiles (from the face down) that define the body width
 ANALYSIS_PX = 1600        # longest side of the analysis render
 
@@ -90,6 +101,11 @@ def parse_args(argv=None):
     ap.add_argument("--manual-face", action="append", default=[], metavar="ID[/VARIANT]=X,Y,SIZE",
                     help='hand-placed face centre and height in world units; stored as "source": "manual" '
                          "(repeatable; read the coordinates off OUT/<prefix>-analysis.png / framing-report.json)")
+    ap.add_argument("--events", action="store_true",
+                    help="event models (ips[].events[].models) instead of characters: whole-skeleton bounds "
+                         "framing (source \"bounds\") for non-character models; --only takes event ids or event/model")
+    ap.add_argument("--event-sample", type=int, default=0, metavar="N",
+                    help="with --events --shots-only: shoot only N models spread over the selected events")
     ap.add_argument("--cascade", help="lbpcascade_animeface.xml (default: download the pinned copy into .cache/)")
     return ap.parse_args(argv)
 
@@ -121,6 +137,33 @@ def cascade_path(path):
     if not os.path.exists(dest):
         open(dest, "wb").write(data)
     return dest
+
+
+def event_entry(ev):
+    """Pseudo character for an event model job (index.html?mode=event&event=&model=)."""
+    return {"id": "event-" + ev["id"], "_event": ev["id"]}
+
+
+def select_event_jobs(catalog, only, ip_filter, sample=0):
+    want = [x.strip() for x in only.split(",") if x.strip()]
+    jobs, used = [], set()
+    for ip in catalog["ips"]:
+        if ip_filter and ip["id"] != ip_filter:
+            continue
+        for ev in ip.get("events") or []:
+            for m in ev.get("models") or []:
+                hit = None
+                for w in want:
+                    if w == ev["id"] or w == f"{ev['id']}/{m['id']}":
+                        hit = w
+                if want and not hit:
+                    continue
+                used.add(hit)
+                jobs.append((ip, event_entry(ev), m))
+    if sample and len(jobs) > sample:
+        step = len(jobs) / sample
+        jobs = [jobs[int(i * step)] for i in range(sample)]
+    return jobs, [w for w in want if w not in used]
 
 
 def select_jobs(catalog, only, ip_filter):
@@ -163,6 +206,24 @@ window.__framing = {
     currentApp.skeleton.getBounds(o, s, []);
     return { x: o.x, y: o.y, w: s.x, h: s.y };
   },
+  // Union of the skeleton bounds over `n` evenly spaced frames of the catalog animation.
+  animBounds(n) {
+    const app = currentApp;
+    const track = app.animationState.tracks[0];
+    const dur = track ? track.animation.duration : 0;
+    const o = new spine.Vector2(), s = new spine.Vector2();
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let i = 0; i <= n; i++) {
+      app.skeleton.setToSetupPose();
+      if (track) { track.trackTime = dur * i / n; app.animationState.apply(app.skeleton); }
+      app.skeleton.updateWorldTransform(spine.Physics.pose);
+      app.skeleton.getBounds(o, s, []);
+      if (![o.x, o.y, s.x, s.y].every(Number.isFinite) || s.x <= 0 || s.y <= 0) continue;
+      x0 = Math.min(x0, o.x); y0 = Math.min(y0, o.y); x1 = Math.max(x1, o.x + s.x); y1 = Math.max(y1, o.y + s.y);
+    }
+    if (track) { track.trackTime = 0; }
+    return Number.isFinite(x0) ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0, duration: dur } : null;
+  },
   // Pin the camera: world (x, y) at the canvas centre, `zoom` world units per canvas pixel.
   pin(x, y, zoom) {
     const app = currentApp;
@@ -178,9 +239,15 @@ READY_JS = ("typeof currentApp !== 'undefined' && currentApp && currentApp.skele
             " && Array.from(document.images).every(i => i.complete)")
 
 
+def entry_query(ip_id, ch, v):
+    if ch.get("_event"):
+        return urllib.parse.urlencode({"ip": ip_id, "mode": "event", "event": ch["_event"], "model": v["id"]})
+    return urllib.parse.urlencode({"ip": ip_id, "character": ch["id"], "variant": v["id"]})
+
+
 def open_variant(page, base, ip_id, ch, v, errors):
     page.on("pageerror", lambda e: errors.append(str(e)))
-    q = urllib.parse.urlencode({"ip": ip_id, "character": ch["id"], "variant": v["id"]})
+    q = entry_query(ip_id, ch, v)
     page.goto(base + "index.html?" + q, wait_until="load", timeout=120000)
     page.wait_for_function(READY_JS % json.dumps(v["skeleton"]), timeout=180000)
     page.add_script_tag(content=PAGE_JS)
@@ -298,7 +365,10 @@ def plausible(c, sil, zoom, bottom, to_world):
     wy = to_world(fx + fw / 2, fy + fh / 2)[1]
     feet = (wy - bottom) / (fh * zoom)
     upper = (fy + fh / 2 - sil["top"]) / max(1, sil["bottom"] - sil["top"])
-    return FEET_MIN <= feet <= FEET_MAX and upper <= 0.45
+    lo, hi = PROFILE["feet"]
+    if PROFILE["minRank"] is not None and c.get("rank", 0) < PROFILE["minRank"]:
+        return False
+    return lo <= feet <= hi and upper <= PROFILE["upper"]
 
 
 def body_extent(rec, face):
@@ -391,6 +461,16 @@ def framing_from(rec, face=None, source=None):
             lo, hi = body_extent(rec, face)
             face = dict(face, x=(lo + hi) / 2)
     size = face["size"]
+    if PROFILE["fit"]:
+        sil = rec["silhouette"]
+        below = max(face["y"] - sil["bottom"], size * 0.6)
+        above = max(sil["top"] - face["y"], size * 0.6)
+        height = max(below / (1 - FACE_ANCHOR), above / FACE_ANCHOR) * FIT_MARGIN
+        lo, hi = body_extent(rec, face)
+        x = 0.5 * face["x"] + 0.5 * (lo + hi) / 2
+        span = max(x - sil["left"], sil["right"] - x)
+        width = max(2 * span, 2 * size) * 1.04
+        return {"x": num(x), "y": num(face["y"]), "height": num(height), "width": num(width), "source": source}
     height = size / FACE_SCREEN
     # Show the feet when that costs at most a little scale: grow `height` until the lowest
     # drawn pixel (capped at FEET_MAX face heights below the face) fits under the anchor.
@@ -512,6 +592,7 @@ SOURCE_COLOUR = {"face": (120, 255, 120), "manual": (120, 200, 255), "auto": (25
 # ---------------------------------------------------------------- main
 
 def main(argv=None):
+    global PROFILE
     args = parse_args(argv)
     try:
         from playwright.sync_api import sync_playwright
@@ -544,7 +625,10 @@ def main(argv=None):
     root = os.path.abspath(args.root)
     catalog_path = os.path.abspath(args.catalog or os.path.join(root, "data", "catalog.json"))
     catalog = json.load(open(catalog_path, encoding="utf-8"))
-    jobs, missing = select_jobs(catalog, args.only, args.ip)
+    if args.events:
+        jobs, missing = select_event_jobs(catalog, args.only, args.ip, args.event_sample if args.shots_only else 0)
+    else:
+        jobs, missing = select_jobs(catalog, args.only, args.ip)
     unknown = [k for k in manual if not any(k in (ch["id"], f"{ch['id']}/{v['id']}") for _, ch, v in jobs)]
     if unknown:
         sys.stderr.write(f"compute-framing: --manual-face for a variant that is not selected: {', '.join(unknown)}\n")
@@ -565,6 +649,8 @@ def main(argv=None):
     os.makedirs(os.path.join(out, "analysis"), exist_ok=True)
     os.makedirs(os.path.join(out, "shots"), exist_ok=True)
 
+    if args.events and not args.shots_only:
+        return bounds_framing(args, jobs, catalog, catalog_path, base, httpd, out, viewports)
     detector = None if args.shots_only else Detector(cascade_path(args.cascade))
     results, no_face, changed = [], [], 0
     with sync_playwright() as p:
@@ -572,6 +658,7 @@ def main(argv=None):
             "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--renderer-process-limit=1"])
         if not args.shots_only:
             for ip, ch, v in jobs:
+                PROFILE = PROFILES.get(ip.get("framingProfile") or "fullbody", PROFILES["fullbody"])
                 label = f"{ch['id']}/{v['id']}"
                 old = v.get("framing")
                 try:
@@ -611,13 +698,14 @@ def main(argv=None):
                 json.dump([{k: v for k, v in r.items() if not k.startswith("_")} for r in results],
                           fh, ensure_ascii=False, indent=1)
             if changed and not args.dry_run:
+                sync_event_framing(catalog)
                 write_catalog(catalog_path, catalog)
                 print(f"compute-framing: updated {changed} framing(s) in {os.path.relpath(catalog_path)}")
 
         if not args.no_shots:
             sheets = {vp: [] for vp in viewports}
             for ip, ch, v in jobs:
-                label = ch["id"] + ("" if v["id"] == "default" else "/" + v["id"])
+                label = (ch["_event"] + "/" + v["id"]) if ch.get("_event") else ch["id"] + ("" if v["id"] == "default" else "/" + v["id"])
                 src = (v.get("framing") or {}).get("source")
                 for vp in viewports:
                     png = os.path.join(out, "shots", f"{ch['id']}__{v['id']}__{vp}.png")
@@ -629,7 +717,8 @@ def main(argv=None):
                 w, h, dpr = VIEWPORTS[vp]
                 path = os.path.join(out, f"{args.sheet_prefix}-{vp}.png")
                 tile_w, cols = (384, 8) if vp == "desktop" else (195, 10)
-                contact_sheet(items, path, tile_w, cols, f"{vp} {w}x{h} @{dpr}x — first frame of each variant")
+                what = "event mode, sample of models" if args.events else "first frame of each variant"
+                contact_sheet(items, path, tile_w, cols, f"{vp} {w}x{h} @{dpr}x — {what}")
                 print(f"contact sheet: {path}")
         browser.close()
     if httpd:
@@ -638,6 +727,71 @@ def main(argv=None):
         print(f"no face found (framing source \"auto\"; check the shots, hand-tune with --manual-face): "
               f"{', '.join(no_face)}")
     return 1 if no_face else 0
+
+
+def sync_event_framing(catalog):
+    """Event models that show a playable character reuse that character variant's framing."""
+    for ip in catalog["ips"]:
+        by_skeleton = {}
+        for ch in ip.get("characters") or []:
+            for v in ch.get("variants") or []:
+                if v.get("framing"):
+                    by_skeleton[v["skeleton"]] = v["framing"]
+        for ev in ip.get("events") or []:
+            for m in ev.get("models") or []:
+                if m.get("character") and m["skeleton"] in by_skeleton:
+                    m["framing"] = by_skeleton[m["skeleton"]]
+
+
+BOUNDS_FRAMES = 24
+
+
+def bounds_framing(args, jobs, catalog, catalog_path, base, httpd, out, viewports):
+    """source "bounds": centre and size of the skeleton bounds over the catalog animation.
+    Character models are skipped (they reuse the character's face framing)."""
+    from playwright.sync_api import sync_playwright
+    changed, failed = 0, []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, args=[
+            "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--renderer-process-limit=1"])
+        ctx = browser.new_context(viewport={"width": 400, "height": 400}, device_scale_factor=1)
+        for ip, ch, m in jobs:
+            label = f"{ch['_event']}/{m['id']}"
+            if m.get("character"):
+                print(f"skip {label:50s} character model ({m['character']}): face framing", flush=True)
+                continue
+            old = m.get("framing")
+            if old and old.get("source") == "manual" and not args.force:
+                print(f"KEEP {label} manual", flush=True)
+                continue
+            errors = []
+            page = ctx.new_page()
+            try:
+                open_variant(page, base, ip["id"], ch, m, errors)
+                b = page.evaluate(f"window.__framing.animBounds({BOUNDS_FRAMES})")
+            except Exception as e:  # noqa: BLE001
+                errors.append(repr(e))
+                b = None
+            page.close()
+            if not b or errors:
+                failed.append(label)
+                print(f"ERROR {label}: {errors[:1] or 'no bounds'}", flush=True)
+                continue
+            fr = {"x": num(b["x"] + b["w"] / 2), "y": num(b["y"] + b["h"] / 2),
+                  "height": num(max(b["h"], 1)), "width": num(max(b["w"], 1)), "source": "bounds"}
+            print(f"     {label:50s} bounds x={fr['x']} y={fr['y']} w={fr['width']} h={fr['height']}", flush=True)
+            if not args.dry_run and old != fr:
+                m["framing"] = fr
+                changed += 1
+        ctx.close()
+        browser.close()
+    sync_event_framing(catalog)
+    if changed and not args.dry_run:
+        write_catalog(catalog_path, catalog)
+        print(f"compute-framing: updated {changed} bounds framing(s) in {os.path.relpath(catalog_path)}")
+    if httpd:
+        httpd.shutdown()
+    return 1 if failed else 0
 
 
 def write_catalog(path, catalog):

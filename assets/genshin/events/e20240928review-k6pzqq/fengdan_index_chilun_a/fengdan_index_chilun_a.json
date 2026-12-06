@@ -1,0 +1,126 @@
+{
+  "skeleton": {
+    "hash": "BWVC9Bx3ms8",
+    "spine": "4.2.33",
+    "x": -271.74,
+    "y": -221.82,
+    "width": 545.17,
+    "height": 446.11
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "组 49",
+      "parent": "root",
+      "x": 88.93,
+      "y": -37.32
+    },
+    {
+      "name": "fengdan_index_chilun_a",
+      "parent": "root",
+      "x": -165.24,
+      "y": 17.43
+    },
+    {
+      "name": "G",
+      "parent": "root",
+      "x": -37.47,
+      "y": 56.28
+    }
+  ],
+  "slots": [
+    {
+      "name": "G",
+      "bone": "G",
+      "attachment": "G"
+    },
+    {
+      "name": "组 49",
+      "bone": "组 49",
+      "attachment": "组 49"
+    },
+    {
+      "name": "fengdan_index_chilun_a",
+      "bone": "fengdan_index_chilun_a",
+      "attachment": "fengdan_index_chilun_a"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "fengdan_index_chilun_a": {
+          "fengdan_index_chilun_a": {
+            "width": 213,
+            "height": 213
+          }
+        },
+        "G": {
+          "G": {
+            "width": 335,
+            "height": 336
+          }
+        },
+        "组 49": {
+          "组 49": {
+            "width": 369,
+            "height": 369
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  },
+  "extra": {
+    "组 49": {
+      "rootBoneName": "组 49",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "rotateSpeed": 0.1
+        }
+      }
+    },
+    "fengdan_index_chilun_a": {
+      "rootBoneName": "fengdan_index_chilun_a",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "rotateSpeed": -0.2
+        }
+      }
+    },
+    "G": {
+      "rootBoneName": "G",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "rotateSpeed": -0.05
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

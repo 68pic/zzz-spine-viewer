@@ -1,0 +1,40 @@
+{
+  "skeleton": {
+    "hash": "+o48nmJbzvU",
+    "spine": "4.2.33",
+    "x": -1060,
+    "y": -516.5,
+    "width": 2120,
+    "height": 1033
+  },
+  "bones": [
+    {
+      "name": "root"
+    }
+  ],
+  "slots": [
+    {
+      "name": "loading_slogan",
+      "bone": "root",
+      "attachment": "loading_slogan"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "loading_slogan": {
+          "loading_slogan": {
+            "width": 2120,
+            "height": 1033,
+            "scaleX": 1.4285714285714286,
+            "scaleY": 1.4285714285714286
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  }
+}

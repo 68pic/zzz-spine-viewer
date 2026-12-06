@@ -6,7 +6,13 @@ const state = {
     catalog: null,
     ipId: null,
     characterId: null,
-    setId: null
+    setId: null,
+    // Browse mode for IPs with `events` (Genshin): 'character' or 'event'.
+    mode: 'character',
+    eventId: null,
+    modelId: null,
+    // Animation chosen in the picker (null = the catalog animation).
+    animation: null
 };
 
 let spineCanvas = null;
@@ -56,6 +62,33 @@ function charactersInListOrder(ip) {
             return a.index - b.index;
         })
         .map((item) => item.character);
+}
+
+// IPs that list `events` can be browsed by event as well as by character.
+function ipModes(ip) {
+    if (!ip || !Array.isArray(ip.events) || !ip.events.length) return ['character'];
+    const modes = Array.isArray(ip.modes) && ip.modes.length ? ip.modes : ['character', 'event'];
+    return modes.filter((mode) => mode !== 'character' || (ip.characters && ip.characters.length));
+}
+
+// Events newest first (date, then catalog order).
+function eventsInListOrder(ip) {
+    if (!ip || !Array.isArray(ip.events)) return [];
+    return ip.events
+        .map((event, index) => ({ event, index }))
+        .sort((a, b) => String(b.event.date || '').localeCompare(String(a.event.date || '')) || a.index - b.index)
+        .map((item) => item.event);
+}
+
+function getEvent(ip, eventId) {
+    if (!ip || !Array.isArray(ip.events)) return null;
+    return ip.events.find((event) => event.id === eventId) || null;
+}
+
+function eventTitle(event) {
+    const title = event && event.title;
+    if (!title) return event ? event.id : '';
+    return typeof title === 'string' ? title : (title.ja || title.en || event.id);
 }
 
 function getVariant(character, variantId) {
@@ -170,6 +203,22 @@ function renderVariantMenu(character) {
 function writeUrl() {
     const params = new URLSearchParams(location.search);
     params.set('ip', state.ipId);
+    if (state.animation) params.set('anim', state.animation);
+    else params.delete('anim');
+    if (state.mode === 'event') {
+        params.set('mode', 'event');
+        params.set('event', state.eventId);
+        params.set('model', state.modelId);
+        params.delete('character');
+        params.delete('variant');
+        params.delete('set');
+        const eventQuery = params.toString();
+        history.replaceState(null, '', `${location.pathname}${eventQuery ? `?${eventQuery}` : ''}`);
+        return;
+    }
+    params.delete('mode');
+    params.delete('event');
+    params.delete('model');
     params.set('character', state.characterId);
     const ip = getIp(state.ipId);
     const character = getCharacter(ip, state.characterId);
@@ -310,12 +359,44 @@ async function loadNamesForIp(ip) {
 // their parents: limbs, hair and cloth bend the wrong way while animating.
 // Several ZZZ web exports are 4.1 JSON ("4.1.24", "4.1-from-4.2-from-4.3.x").
 // The official site's 4.2 reader prefers "transform" when present; do the same.
-function normalizeSkeletonJson(json) {
+//
+// `reader: "4.0"` (catalog variants from Genshin event pages that shipped spine-threejs
+// 4.0) reads the data the way that page's 4.0 SkeletonJson did, so the viewer shows what
+// the official page showed. That reader only knows bone "transform" (a 4.2 "inherit" is
+// ignored), has no physics, no sequences and no inherit timelines, and reads attachment
+// deform timelines from the pre-4.1 animations.*.deform section, so 4.1+ timelines under
+// animations.*.attachments never played there.
+function normalizeSkeletonJson(json, reader) {
     const data = typeof json === 'string' ? JSON.parse(json) : json;
+    const legacy40 = reader === '4.0';
     for (const bone of (data && data.bones) || []) {
         if (bone.transform) {
             bone.inherit = bone.transform;
             delete bone.transform;
+        } else if (legacy40 && bone.inherit) {
+            delete bone.inherit;
+        }
+    }
+    if (legacy40 && data) {
+        delete data.physics;
+        for (const skin of Array.isArray(data.skins) ? data.skins : []) {
+            delete skin.physics;
+            for (const slot of Object.values(skin.attachments || {})) {
+                for (const attachment of Object.values(slot || {})) {
+                    if (!attachment || typeof attachment !== 'object') continue;
+                    delete attachment.sequence;
+                    // 4.0 linked meshes inherit deform via "deform" (4.1+: "timelines").
+                    if (attachment.type === 'linkedmesh') attachment.timelines = attachment.deform !== undefined ? attachment.deform : true;
+                }
+            }
+        }
+        for (const animation of Object.values(data.animations || {})) {
+            if (!animation || typeof animation !== 'object') continue;
+            delete animation.physics;
+            delete animation.attachments;
+            for (const timelines of Object.values(animation.bones || {})) {
+                if (timelines) delete timelines.inherit;
+            }
         }
     }
     return data;
@@ -369,6 +450,41 @@ function framingCamera(framing, cssW, cssH, stage) {
     };
 }
 
+// Event models that are not characters store `framing.source: "bounds"`: (x, y) is the
+// centre and width/height the size of the skeleton's bounds over its animation. The whole
+// box is shown, centred in the free stage, with FRAMING_BOUNDS_MARGIN around it.
+const FRAMING_BOUNDS_MARGIN = 1.12;
+
+// Free area for a whole-skeleton fit: below the top controls, above the bottom bar.
+function boundsStage(cssW, cssH) {
+    const stage = framingStage(cssW, cssH);
+    let top = 0;
+    let bottom = cssH;
+    for (const selector of ['.ip-switcher', '#event-browser', '#variant-switcher']) {
+        const el = document.querySelector(selector);
+        if (!el || el.hidden) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.height > 0 && rect.bottom < cssH * 0.35) top = Math.max(top, rect.bottom + 8);
+    }
+    const bar = document.querySelector('.bottom-bar .controls-ui');
+    if (bar) {
+        const rect = bar.getBoundingClientRect();
+        if (rect.height > 0 && rect.top > cssH * 0.65) bottom = Math.min(bottom, rect.top - 8);
+    }
+    return { left: stage.left, top, width: stage.width, height: Math.max(1, bottom - top) };
+}
+
+function boundsCamera(framing, cssW, cssH, stage) {
+    const perPx = Math.max(framing.width / stage.width, framing.height / stage.height) * FRAMING_BOUNDS_MARGIN;
+    const centerX = stage.left + stage.width / 2;
+    const centerY = stage.top + stage.height / 2;
+    return {
+        x: framing.x - (centerX - cssW / 2) * perPx,
+        y: framing.y + (centerY - cssH / 2) * perPx,
+        perPx
+    };
+}
+
 class CharacterApp {
     constructor(character, set) {
         this.characterKey = character.id;
@@ -377,9 +493,12 @@ class CharacterApp {
             jsonUrl: set.skeleton,
             atlasUrl: set.atlas,
             animation: set.animation,
-            format: set.format || (String(set.skeleton).toLowerCase().endsWith('.skel') ? 'skel' : 'json')
+            format: set.format || (String(set.skeleton).toLowerCase().endsWith('.skel') ? 'skel' : 'json'),
+            reader: set.reader || null
         };
         this.framing = validFraming(set.framing);
+        this.framingMode = set.framing && set.framing.source === 'bounds' ? 'bounds' : 'face';
+        this.preferredAnimation = state.animation;
         this.skeleton = null;
         this.animationState = null;
         this.cameraController = null;
@@ -419,7 +538,7 @@ class CharacterApp {
             skeletonData = skeletonBinary.readSkeletonData(bytes);
         } else {
             var skeletonJson = new spine.SkeletonJson(atlasLoader);
-            skeletonData = skeletonJson.readSkeletonData(normalizeSkeletonJson(assetManager.require(this.character.jsonUrl)));
+            skeletonData = skeletonJson.readSkeletonData(normalizeSkeletonJson(assetManager.require(this.character.jsonUrl), this.character.reader));
         }
         this.skeleton = new spine.Skeleton(skeletonData);
 
@@ -428,8 +547,10 @@ class CharacterApp {
 
         var animationStateData = new spine.AnimationStateData(skeletonData);
         this.animationState = new spine.AnimationState(animationStateData);
-        var animName = this.character.animation;
         var available = (skeletonData.animations || []).map((animation) => animation.name);
+        var animName = this.preferredAnimation && available.includes(this.preferredAnimation)
+            ? this.preferredAnimation
+            : this.character.animation;
         if (available.length && !available.includes(animName)) {
             console.warn(`Animation "${animName}" missing for ${this.characterKey}; using a fallback`);
             animName = available.find((name) => /^idle$/i.test(name))
@@ -437,6 +558,8 @@ class CharacterApp {
                 || available[0];
         }
         if (animName) this.animationState.setAnimation(0, animName, true);
+        this.animationName = animName || null;
+        this.animationNames = available;
 
         this.skeleton.setToSetupPose();
         this.skeleton.updateWorldTransform(spine.Physics.update);
@@ -467,7 +590,14 @@ class CharacterApp {
             this.showBones = checkbox.checked;
         }
 
+        renderAnimationPicker(this);
         hideLoading();
+    }
+
+    setAnimation(name) {
+        if (!this.animationState || !this.animationNames.includes(name)) return;
+        this.animationState.setAnimation(0, name, true);
+        this.animationName = name;
     }
 
     // Camera framing. With a catalog `framing` (world units, see validFraming) the face
@@ -485,7 +615,9 @@ class CharacterApp {
         const cssW = htmlCanvas.clientWidth || window.innerWidth;
         const cssH = htmlCanvas.clientHeight || window.innerHeight;
         const dpr = camera.viewportWidth / cssW || 1;
-        const view = framingCamera(framing, cssW, cssH, framingStage(cssW, cssH));
+        const view = this.framingMode === 'bounds'
+            ? boundsCamera(framing, cssW, cssH, boundsStage(cssW, cssH))
+            : framingCamera(framing, cssW, cssH, framingStage(cssW, cssH));
         camera.position.x = view.x;
         camera.position.y = view.y;
         camera.zoom = view.perPx / dpr;
@@ -523,8 +655,14 @@ class CharacterApp {
         const camera = renderer.camera;
         // Re-frame when the canvas or the stage changes (resize, rotation, DPR, and the icon
         // column settling after its CSS transition). Pan/zoom by the user is kept until then.
-        const stageLeft = this.framing ? Math.round(framingStage(window.innerWidth, window.innerHeight).left) : 0;
-        const viewportKey = `${camera.viewportWidth}x${camera.viewportHeight}@${window.innerWidth}x${window.innerHeight}+${stageLeft}`;
+        let stageKey = 0;
+        if (this.framing) {
+            const stage = this.framingMode === 'bounds'
+                ? boundsStage(window.innerWidth, window.innerHeight)
+                : framingStage(window.innerWidth, window.innerHeight);
+            stageKey = `${Math.round(stage.left)},${Math.round(stage.top)},${Math.round(stage.height)}`;
+        }
+        const viewportKey = `${camera.viewportWidth}x${camera.viewportHeight}@${window.innerWidth}x${window.innerHeight}+${stageKey}`;
         if (this.framedViewport !== viewportKey) {
             this.framedViewport = viewportKey;
             this.frameCamera(canvas);
@@ -568,11 +706,14 @@ function loadCharacter(character, set) {
     });
 }
 
-function switchTo(character, set, { updateUrl = false, force = false } = {}) {
+function switchTo(character, set, { updateUrl = false, force = false, keepAnimation = false } = {}) {
     if (!character || !set) return;
-    if (!force && state.characterId === character.id && state.setId === set.id) return;
+    if (!force && state.mode === 'character' && state.characterId === character.id && state.setId === set.id) return;
 
     showLoading();
+    if (!keepAnimation) state.animation = null;
+    state.mode = 'character';
+    document.body.classList.remove('mode-event');
     state.characterId = character.id;
     state.setId = set.id;
     markActiveIcon(character.id);
@@ -580,6 +721,11 @@ function switchTo(character, set, { updateUrl = false, force = false } = {}) {
     updateNameDisplay(character.id);
     if (updateUrl) writeUrl();
 
+    startLoad(character, set);
+}
+
+function startLoad(character, set) {
+    renderAnimationPicker(null);
     const delay = spineCanvas ? 100 : 0;
     if (spineCanvas) replaceCanvasElement();
 
@@ -590,7 +736,151 @@ function switchTo(character, set, { updateUrl = false, force = false } = {}) {
     }, delay);
 }
 
-function selectIp(ipId, { characterId = null, setId = null, updateUrl = false } = {}) {
+// ---- Animation picker (IPs with `animationPicker`) ----
+
+function renderAnimationPicker(app) {
+    const wrap = document.getElementById('animation-picker');
+    const select = document.getElementById('animation-select');
+    if (!wrap || !select) return;
+    const ip = getIp(state.ipId);
+    const names = app ? app.animationNames : [];
+    const show = Boolean(ip && ip.animationPicker && names.length > 1);
+    wrap.hidden = !show;
+    select.replaceChildren();
+    if (!show) return;
+    for (const name of names) {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+    }
+    select.value = app.animationName || names[0];
+}
+
+// ---- Event mode ----
+
+function modelDisplayName(ip, model) {
+    const character = model.character ? getCharacter(ip, model.character) : null;
+    if (character) {
+        const name = (character.names && (character.names.ja || character.names.en)) || character.name || character.id;
+        return `${name} — ${model.label || model.set || model.id}`;
+    }
+    return model.label || model.set || model.id;
+}
+
+function renderModeSwitch(ip) {
+    const wrap = document.getElementById('mode-switch');
+    if (!wrap) return;
+    const modes = ipModes(ip);
+    wrap.hidden = modes.length < 2;
+    wrap.querySelectorAll('[data-mode]').forEach((button) => {
+        button.hidden = !modes.includes(button.dataset.mode);
+        const active = button.dataset.mode === state.mode;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+}
+
+function renderEventBrowser(ip) {
+    const browser = document.getElementById('event-browser');
+    if (!browser) return;
+    const show = state.mode === 'event';
+    browser.hidden = !show;
+    if (!show) return;
+    const eventSelect = document.getElementById('event-select');
+    const modelSelect = document.getElementById('model-select');
+    const counter = document.getElementById('model-counter');
+    eventSelect.replaceChildren();
+    for (const event of eventsInListOrder(ip)) {
+        const option = document.createElement('option');
+        option.value = event.id;
+        option.textContent = `${event.date || ''} ${eventTitle(event)} (${event.models.length})`.trim();
+        eventSelect.appendChild(option);
+    }
+    eventSelect.value = state.eventId;
+    const event = getEvent(ip, state.eventId);
+    modelSelect.replaceChildren();
+    const models = (event && event.models) || [];
+    models.forEach((model, index) => {
+        const option = document.createElement('option');
+        option.value = model.id;
+        option.textContent = `${index + 1}. ${modelDisplayName(ip, model)}`;
+        modelSelect.appendChild(option);
+    });
+    modelSelect.value = state.modelId;
+    const index = models.findIndex((model) => model.id === state.modelId);
+    if (counter) counter.textContent = models.length ? `${index + 1} / ${models.length}` : '';
+}
+
+function showModelNames(ip, event, model) {
+    const container = document.getElementById('character-name-container');
+    if (!container) return;
+    const character = model.character ? getCharacter(ip, model.character) : null;
+    const jaEl = container.querySelector('.name-line.ja');
+    const enEl = container.querySelector('.name-line.en');
+    const cnEl = container.querySelector('.name-line.cn');
+    if (character) {
+        const names = character.names || {};
+        if (jaEl) jaEl.textContent = names.ja || character.name || character.id;
+        if (enEl) enEl.textContent = names.en || '';
+        if (cnEl) cnEl.textContent = `${model.set || model.id} · ${eventTitle(event)}`;
+    } else {
+        if (jaEl) jaEl.textContent = model.label || model.set || model.id;
+        if (enEl) enEl.textContent = eventTitle(event);
+        if (cnEl) cnEl.textContent = event.date || '';
+    }
+}
+
+function showEventModel(eventId, modelId, { updateUrl = false, force = false, keepAnimation = false } = {}) {
+    const ip = getIp(state.ipId);
+    const events = eventsInListOrder(ip);
+    const event = getEvent(ip, eventId) || events[0];
+    if (!event || !event.models || !event.models.length) {
+        showLoading('No event models');
+        return;
+    }
+    const model = event.models.find((item) => item.id === modelId) || event.models[0];
+    if (!force && state.mode === 'event' && state.eventId === event.id && state.modelId === model.id) return;
+    showLoading();
+    if (!keepAnimation) state.animation = null;
+    state.mode = 'event';
+    state.eventId = event.id;
+    state.modelId = model.id;
+    document.body.classList.add('mode-event');
+    document.body.classList.remove('has-variants');
+    const variantWrap = document.getElementById('variant-switcher');
+    if (variantWrap) variantWrap.hidden = true;
+    renderModeSwitch(ip);
+    renderEventBrowser(ip);
+    showModelNames(ip, event, model);
+    if (updateUrl) writeUrl();
+    const pseudo = { id: `event:${event.id}`, name: model.label || model.id };
+    startLoad(pseudo, model);
+}
+
+function stepModel(delta) {
+    if (state.mode !== 'event') return;
+    const ip = getIp(state.ipId);
+    const event = getEvent(ip, state.eventId);
+    if (!event || !event.models.length) return;
+    const index = event.models.findIndex((model) => model.id === state.modelId);
+    const next = event.models[(index + delta + event.models.length) % event.models.length];
+    showEventModel(event.id, next.id, { updateUrl: true });
+}
+
+function enterCharacterMode({ updateUrl = false } = {}) {
+    const ip = getIp(state.ipId);
+    document.body.classList.remove('mode-event');
+    state.mode = 'character';
+    renderModeSwitch(ip);
+    renderEventBrowser(ip);
+    const ordered = charactersInListOrder(ip);
+    const character = getCharacter(ip, state.characterId) || ordered[0];
+    if (!character) return;
+    switchTo(character, getVariant(character, state.setId), { updateUrl, force: true });
+}
+
+function selectIp(ipId, { characterId = null, setId = null, mode = null, eventId = null, modelId = null, updateUrl = false, keepAnimation = false } = {}) {
     const ip = getIp(ipId) || (state.catalog.ips.length ? state.catalog.ips[0] : null);
     if (!ip) {
         showLoading('No IPs in catalog');
@@ -602,6 +892,16 @@ function selectIp(ipId, { characterId = null, setId = null, updateUrl = false } 
     applyIpTheme(ip);
     renderIcons(ip);
     loadNamesForIp(ip);
+
+    const modes = ipModes(ip);
+    state.mode = modes.includes(mode) ? mode : modes[0];
+    if (characterId && modes.includes('character') && mode !== 'event') state.mode = 'character';
+    renderModeSwitch(ip);
+    if (state.mode === 'event') {
+        showEventModel(eventId, modelId, { updateUrl, force: true, keepAnimation });
+        return;
+    }
+    renderEventBrowser(ip);
 
     const ordered = charactersInListOrder(ip);
     const character = (characterId && getCharacter(ip, characterId)) || ordered[0];
@@ -617,7 +917,7 @@ function selectIp(ipId, { characterId = null, setId = null, updateUrl = false } 
         showLoading('No spine set');
         return;
     }
-    switchTo(character, set, { updateUrl, force: true });
+    switchTo(character, set, { updateUrl, force: true, keepAnimation });
 }
 
 function bindStaticControls() {
@@ -664,6 +964,49 @@ function bindStaticControls() {
         });
     }
 
+    const modeSwitch = document.getElementById('mode-switch');
+    if (modeSwitch) {
+        modeSwitch.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-mode]');
+            if (!button || button.dataset.mode === state.mode) return;
+            if (button.dataset.mode === 'event') showEventModel(state.eventId, state.modelId, { updateUrl: true, force: true });
+            else enterCharacterMode({ updateUrl: true });
+        });
+    }
+    const eventSelect = document.getElementById('event-select');
+    if (eventSelect) {
+        eventSelect.addEventListener('change', () => showEventModel(eventSelect.value, null, { updateUrl: true }));
+    }
+    const modelSelect = document.getElementById('model-select');
+    if (modelSelect) {
+        modelSelect.addEventListener('change', () => showEventModel(state.eventId, modelSelect.value, { updateUrl: true }));
+    }
+    const prev = document.getElementById('model-prev');
+    const next = document.getElementById('model-next');
+    if (prev) prev.addEventListener('click', () => stepModel(-1));
+    if (next) next.addEventListener('click', () => stepModel(1));
+    document.addEventListener('keydown', (event) => {
+        if (state.mode !== 'event' || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.target && event.target.closest && event.target.closest('select, input, textarea')) return;
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            stepModel(-1);
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            stepModel(1);
+        }
+    });
+    const animationSelect = document.getElementById('animation-select');
+    if (animationSelect) {
+        animationSelect.addEventListener('change', () => {
+            if (!currentApp) return;
+            const name = animationSelect.value;
+            currentApp.setAnimation(name);
+            state.animation = name === currentApp.character.animation ? null : name;
+            writeUrl();
+        });
+    }
+
     const bonesToggle = document.getElementById('toggle-bones');
     if (bonesToggle) {
         bonesToggle.addEventListener('change', function () {
@@ -692,9 +1035,14 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     renderIpSelect();
     const params = new URLSearchParams(location.search);
+    state.animation = params.get('anim') || null;
     selectIp(params.get('ip') || state.catalog.defaultIp, {
         characterId: params.get('character'),
         setId: params.get('variant') || params.get('set'),
+        mode: params.get('mode'),
+        eventId: params.get('event'),
+        modelId: params.get('model'),
+        keepAnimation: true,
         updateUrl: false
     });
 });

@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "pages": {
+    "20240927gift-delivery-xmyq9b": {
+      "url": "https://act.hoyoverse.com/ys/event/20240927gift-delivery-xmyq9b/vendors_c2174bc46327edbfd481.js",
+      "sha256": "f544f89c4b38b002a817c7bb6a4228568b841eb98b605583eb0617105f8b0b5a",
+      "core": "9639b44de5de80ec05c1e02a80e71f6f0fa622364224e2e46c6457519daaf12e",
+      "runtime": "4.2"
+    },
+    "e20220722dream-6bgs": {
+      "url": "https://act.hoyoverse.com/ys/event/e20220722dream-6bgs/vendors_2f6c3e74eba97abaffbd.js",
+      "sha256": "1d1da7453e8fd2f223949621df0d0070b924899eb76afd94acc432407cc247df",
+      "core": "08fc11d87f7ca446e21340603739a077c6aac1e633f1793f61eaf641f0bf1802",
+      "runtime": "4.0"
+    },
+    "e20230809-photo": {
+      "url": "https://act.hoyoverse.com/ys/event/e20230809-photo/vendors_e70f58858116a7c51d4e.js",
+      "sha256": "66bfde8ec940cb0619a2920e97a0664b93e104d9a4c8920ebb38e8182c615e08",
+      "core": "b78e406347dfb280ca328a4cd9419166d4124c9584b401e9a7e645ca3c328234",
+      "runtime": "4.0"
+    },
+    "e20230827exhibition": {
+      "url": "https://act.hoyoverse.com/ys/event/e20230827exhibition/vendors_926e8f355e758cc65d3b.js",
+      "sha256": "f770bd798008f01d4a5e5f5af1e5acfd3dd4be541d85b6df70248d08aefdcce0",
+      "core": "393a78db2c11025fb330660b4b5c22a97fde68cd97c79deef2442471fb19677e",
+      "runtime": "4.0"
+    },
+    "e20230922neuvillette": {
+      "url": "https://act.hoyoverse.com/ys/event/e20230922neuvillette/vendors_6e03790fc89805ff17b7.js",
+      "sha256": "7c8b67a25923b118ccf47fbd1ba8ea08111f339bb333b890d63e981f5c7b6c8d",
+      "core": "b06bdf36b22db4e8eae8a61310ad4c147cb27ddf1654fd1bc507bd5c83515817",
+      "runtime": "4.0"
+    },
+    "e20230928review": {
+      "url": "https://act.hoyoverse.com/ys/event/e20230928review/vendors_5994d5e5b194a475c381.js",
+      "sha256": "d90a902100e81d463b4834a865501deb348d917a91f054458d706f864372b1d7",
+      "core": "4529c7566c6ac8ddd1d77bfb4d6117900308351b570cc56252f4ae2506a580ff",
+      "runtime": "4.0"
+    },
+    "e20231012wriothesley": {
+      "url": "https://act.hoyoverse.com/ys/event/e20231012wriothesley/vendors_2687d8f8bb81cc91e5ba.js",
+      "sha256": "85d8de5b78244d5e46349c83a05ebc44ae1962d1934b04d690b2a72f5bc96de0",
+      "core": "2cbe00af7e167a370d1fb727acbfcb4f52c44017cb8dc0865168b41fb47d9f54",
+      "runtime": "4.0"
+    },
+    "e20231220sanxingdui": {
+      "url": "https://act.hoyoverse.com/ys/event/e20231220sanxingdui/vendors_e30b728840b9fa26bce3.js",
+      "sha256": "150f1142630477eccef869d8e1dba92b3b49e44a1517201d7bb0e8e7c5982d3e",
+      "core": "004318a2eeb6cfd86eaa2340a9c07d5021880318c6e1d61e66b688377c6c548f",
+      "runtime": "4.0"
+    },
+    "e20240126xianyun-yzdnly": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240126xianyun-yzdnly/vendors_af5237dd17ee66cc6a3b.js",
+      "sha256": "e9725a164683806f701df9894e28c37c69158f2db354a29a0c85e37dd67ddb74",
+      "core": "32930e0d0ca6fb9f706ea6fdb0b5f1ae23b1a3b3c5b9f0925e47b12fa35f2e48",
+      "runtime": "4.0"
+    },
+    "e20240208lantern-vc7vnh": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240208lantern-vc7vnh/vendors_702a20f60429416a4c43.js",
+      "sha256": "8b0990083fdbe6887dc12b82cf13797cc54a487d51152f27b8a6bb7c578d6e25",
+      "core": "fe0d66900df87511f71a575af39bcecc259711b761bd7895db023ea4de314571",
+      "runtime": "4.0"
+    },
+    "e20240308chiori-cuesme": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240308chiori-cuesme/vendors_4192ad100a5fdfb4b6e4.js",
+      "sha256": "84cddad305abedbe7a2d5b50933abee0376b138243c40fa1451de762e5dd95f2",
+      "core": "bb1a81b718d920987dd8c7a5e1a01da3f161409b4144f4e6582d74e3d32efd40",
+      "runtime": "4.0"
+    },
+    "e20240316discovery": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240316discovery/vendors_ac39db2a654490689ead.js",
+      "sha256": "9f9ddf80ed4c115a3ea2e53c1b4920701ebfce7f8994abafed85967bb291d0f3",
+      "core": "da3c5799b24cff61c154e21c9861b075d1556e65a25809349be1d0b6fdbcb80e",
+      "runtime": "4.0"
+    },
+    "e20240419arlecchino-vn0wpz": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240419arlecchino-vn0wpz/vendors_67c3674d8f7da7f673b1.js",
+      "sha256": "ebfd6b930628128a8617d1d14b80630694e5445e88f2b70361fe548e36d37941",
+      "core": "0a78cb32b0d294ed566e7eb54db7933e2f145d95174bf9f19173d9ec666e931d",
+      "runtime": "4.0"
+    },
+    "e20240429business-ad4okq": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240429business-ad4okq/vendors_ef2a219e5e7d261e01dc.js",
+      "sha256": "eb2d575cd39f61c57ce4ae53fef73bd787eb52421300f41df1420cc8473c5458",
+      "core": "cf9f92fe75c007371686eaeec77869de64a655b5925d105b83bffcf7ffbb0d8e",
+      "runtime": "4.0"
+    },
+    "e20240531clorinde-5k96dd": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240531clorinde-5k96dd/vendors_ec05f60df69734b2a223.js",
+      "sha256": "d7dfe22a72035b60db4dc9c3d001248783918b90c2ca65adf2bbab41c800d378",
+      "core": "ef7512e2a9fb81cd1a638947e5b892c835ebce546f1b544fe70f35fb17de770f",
+      "runtime": "4.0"
+    },
+    "e20240620sigewinne-ktlz9u": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240620sigewinne-ktlz9u/vendors_b946f30d841ec4f5f482.js",
+      "sha256": "949f65973b9477430b4302b8162525d83b0ea6e242ff23d8878267ae36cf8243",
+      "core": "513290ba3cb40bf46b29a4f9e673876d3f9b4b80f5b75ecc3df91ab2f5a2a7a4",
+      "runtime": "4.2"
+    },
+    "e20240710perfume-f65h6y": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240710perfume-f65h6y/vendors_6a43dd9bfed8d708c819.js",
+      "sha256": "8021d5049883d3cf74b37a712e2131d54b1fa7fa317453eb436e74460be52ff2",
+      "core": "5439ee2ff696aa172cb42c672627cfffe0c029a2c3aca9e6697a50e1f3dc7100",
+      "runtime": "4.2"
+    },
+    "e20240801emilie-kryavl": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240801emilie-kryavl/vendors_58164823d99135101014.js",
+      "sha256": "4248e492f6a98896ac1e41e5f55c33b907510b73ed085f5329d85a5fe00da3f7",
+      "core": "3743652b09ca83e5abeb527d782bd73ef0502e024bedaf09efdd02389d5fd980",
+      "runtime": "4.2"
+    },
+    "e20240816natlan-iseatr": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240816natlan-iseatr/vendors_27f55bf71861d0ad9a0e.js",
+      "sha256": "1f8cb8385342d6fa026c86c250ec5b2484fdd6723fb95c3e8b64ef91f889c42c",
+      "core": "6cdf2271b91a0ffd65e904bb96b4f1a047e8e4e68d0f6644c489e76f2b86aba9",
+      "runtime": "4.2"
+    },
+    "e20240822new-w0suak": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240822new-w0suak/vendors_f07cfe100252008554f8.js",
+      "sha256": "9522585edb339d47756d752b6fa8dd1c8b1248b860f9e6d08ebd2543a5657152",
+      "core": "b39a4f8ddaeb5836994326d685938d681f514e8e6af2611dda5f89874ec30cb8",
+      "runtime": "4.2"
+    },
+    "e20240823mualani-1889o1": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240823mualani-1889o1/vendors_6b0861f46406a44d27e7.js",
+      "sha256": "e0f3856d1fee6ad5c3d5064230ae8ca7d29914793e70528ff6e22af593ecbd0f",
+      "core": "fdf3d5689427efa647e0789be7b5c11d0dced74e66da87f3097719091b9cd1a2",
+      "runtime": "4.2"
+    },
+    "e20240912kinich-c8eubx": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240912kinich-c8eubx/vendors_581d9838d96f0de046ac.js",
+      "sha256": "2f9162b91c1cdb63ab8c69d043512426e100ec035b5ee7bee1db1ef5620589d3",
+      "core": "24ab4c23668cb9f0cc192720560fd1c288bf9a8666fabdf7cc4ac7ebf250dd25",
+      "runtime": "4.2"
+    },
+    "e20240928review-k6pzqq": {
+      "url": "https://act.hoyoverse.com/ys/event/e20240928review-k6pzqq/vendors_72ea0c89dd1383277a5d.js",
+      "sha256": "2a90e433ab3767ad71f97f1957b549aa8ffb6ecc4e02bb90e005b2e9ef80af13",
+      "core": "b1b0f482ba6deb3ee4979f68b40ab3d69d522dda40d76707d78865cec76d4544",
+      "runtime": "4.2"
+    },
+    "e20241004xilonen-aevsua": {
+      "url": "https://act.hoyoverse.com/ys/event/e20241004xilonen-aevsua/vendors_4cc568253ca0314fb4b2.js",
+      "sha256": "d524e4ab1729bcd8f3cb687e09720b422debb2c3f2ad693dabea13a8a7d4b33a",
+      "core": "9586bab9b92a158a1574d8a9ebabab7f42c1b88a09890cb0160d7681bfbc1989",
+      "runtime": "4.2"
+    },
+    "e20241115chasca-yjiwkp": {
+      "url": "https://act.hoyoverse.com/ys/event/e20241115chasca-yjiwkp/vendors_540e5d63168c1f90ac16.js",
+      "sha256": "054fa38ec8231eb9e1c16be074b034e8fef1d55a8a0456ad4d37cffdc475f854",
+      "core": "3ef2aae137ecfbd249aef373346f46031a847a687dd5193bed7365c87e0640d8",
+      "runtime": "4.2"
+    },
+    "e20241220preheat-thygrj": {
+      "url": "https://act.hoyoverse.com/ys/event/e20241220preheat-thygrj/vendors_315bdbe239b15ab7badd.js",
+      "sha256": "e335dfe82a14da144de83d8d322754484875cd91d8b861c089df61726ecaeb92",
+      "core": "37a73545629a4896ecb9bd85ee957a2475613f47b46594111cd0c8873ade5898",
+      "runtime": "4.2"
+    },
+    "e20241227mavuika-gtblhu": {
+      "url": "https://act.hoyoverse.com/ys/event/e20241227mavuika-gtblhu/vendors_8214b7b149c9d3057e7f.js",
+      "sha256": "090ff7d2e22474a119a4602405ffb5592ef072450af2abc565aeb184c77ee55a",
+      "core": "a80b410a31f32aa5aef0d7005ab69f8c9142788f20dc458731d88c104b5ebf42",
+      "runtime": "4.2"
+    },
+    "e20250126lantern-a862tu": {
+      "url": "https://act.hoyoverse.com/ys/event/e20250126lantern-a862tu/vendors_15d73448b8c9f386ac18.js",
+      "sha256": "64ac000d549da849f5fb6e87241712ed3a8bbba4f45b40d7dd88f5450b95ef7a",
+      "core": "ff72733f78f195ef90f1466e8552fd490bedcf09aa6b78d8216e3300cd1cbd72",
+      "runtime": "4.2"
+    },
+    "e20250310nodkrai-skctj9": {
+      "url": "https://act.hoyoverse.com/ys/event/e20250310nodkrai-skctj9/vendors_3c19dbfdd57bec9e83ae.js",
+      "sha256": "6494c4d3f5583fd09cdc1354263cbf715e1d2cd8da6146e3a4341f2d67587060",
+      "core": "6d2b2b696d05316468d8de623b005cf1ae4194b4c64b98b7b31dc0c69a4d632c",
+      "runtime": "4.2"
+    },
+    "e20250326newland-8y7p93": {
+      "url": "https://act.hoyoverse.com/ys/event/e20250326newland-8y7p93/vendors_a39db06653c6aef58acd.js",
+      "sha256": "6d16db8c41528dcc1d7eca0bf65c782e320a865e8ac0bb63f8f49081f6282a80",
+      "core": "ddaa17984cef2adb5788a07e469b00d87b868893ad403711142b53b4906fecb1",
+      "runtime": "4.2"
+    },
+    "e20250618return-lw5jy8": {
+      "url": "https://act.hoyoverse.com/ys/event/e20250618return-lw5jy8/effect-pkg_a09721e39ea6284ed6e7.js",
+      "sha256": "6b2a40a1f7583f784640f9cd0c31977d5df2080a6d327703312ab17c2871736f",
+      "core": "b64cc662ad950c012b21e9e7f23c28e0cfbc6818fd8a3bb90325823015cc6ce0",
+      "runtime": "4.2"
+    },
+    "e20250829reserve-6htzhx": {
+      "url": "https://act.hoyoverse.com/ys/event/e20250829reserve-6htzhx/vendors_26abfe97519df84827b8.js",
+      "sha256": "749d392a67c830a16736fc11a962be3d30d95b044bf427d62a2b8869b7a5dd86",
+      "core": "d0e76f6c0f3b71bc57161e86c927a4d4f89da01916ad168246261e6ecf019ed9",
+      "runtime": "4.2"
+    },
+    "e20250928review-u3t1cg": {
+      "url": "https://act.hoyoverse.com/ys/event/e20250928review-u3t1cg/effect-pkg_d713bd86d8da5a21112a.js",
+      "sha256": "52643fb35c81293288fd885bfaa67a168fd2e70b29eabc8740cab58bf76a2c0c",
+      "core": "b3027f3441deddf3518c4df1b7f302b45ab23ac147013271c3adc604b25dc1c7",
+      "runtime": "4.2"
+    },
+    "e20251010ugc-4j4d66": {
+      "url": "https://act.hoyoverse.com/ys/event/e20251010ugc-4j4d66/vendors_80f816bddb10b0d2fafd.js",
+      "sha256": "0d43407145ac07fa2e00b47b8b4a8eab7d25d6fd288b3a635a4a7901f8993f92",
+      "core": "4ac5fd4c88ff2adaaaf71e040ecacf50b7df3baaa65f1b67bc392bd45a99061d",
+      "runtime": "4.2"
+    },
+    "e20251022ugc-9x16wi": {
+      "url": "https://act.hoyoverse.com/ys/event/e20251022ugc-9x16wi/vendors_f43184633d7f1f6527bd.js",
+      "sha256": "af7c5f2db32cf553380f201cff123ef7316f3343881d5633f3ffef28cf920229",
+      "core": "a12b35d83982cbd3913e3e46979a518824c7e2530514902586ee3d4d2d71da3a",
+      "runtime": "4.2"
+    },
+    "e20251203ugc-0315w9": {
+      "aliasOf": "e20251022ugc-9x16wi",
+      "runtime": "4.2",
+      "reason": "page chunk is a modern ESM build (spine-core 4.2 classes, minified export names) that the extractor cannot isolate; uses the 4.2 runtime of the sibling Miliastra UGC page e20251022ugc-9x16wi"
+    },
+    "e20251231reserve-ygor75": {
+      "url": "https://act.hoyoverse.com/ys/event/e20251231reserve-ygor75/vendors_50b76dc5258d250d16e4.js",
+      "sha256": "478e8ff5c28dda43d8035dd2ab6e60ee72ebb96eff1ce8d04a36a572febf4833",
+      "core": "f95a7cee6268d130deee045a42a300904608015cb2d0e869b617490c8493870c",
+      "runtime": "4.2"
+    },
+    "e20260114invite-kst075": {
+      "url": "https://act.hoyoverse.com/ys/event/e20260114invite-kst075/vendors_fc50780a7c426b2be3c9.js",
+      "sha256": "b9158dc83c83cfd899f2578990d139a19f275113e708f16af972223813089cb5",
+      "core": "2a1ca8505604467b070e404b5dd74f74a08e1fa298f7c7d8764ec6d73ff1b21c",
+      "runtime": "4.2"
+    },
+    "e20260408land-gmdt0n": {
+      "url": "https://act.hoyoverse.com/ys/event/e20260408land-gmdt0n/vendors_271216acbdc549339a3c.js",
+      "sha256": "de20d64fa2451a9abcbf279bd1d73e3816a5ca0ef00d7555c8e4754f80cacb99",
+      "core": "57ff8e25887383a46a03e662e4d384c3093c09a21dc722fccc573462d6197d97",
+      "runtime": "4.2"
+    },
+    "e20260520invite-19ccy4": {
+      "url": "https://act.hoyoverse.com/ys/event/e20260520invite-19ccy4/vendors_492fee120a4194233901.js",
+      "sha256": "c7c18fd31a513fbb3f5a80c77ffb867a4a249fe52e3bd24f8e88ec214e4a79b2",
+      "core": "06b8d7de38e7617d01b38bfaf6042e1d29a6134d01345e0f8e15220ed77c581b",
+      "runtime": "4.2"
+    },
+    "e20260731reserve-y2xckt": {
+      "url": "https://act.hoyoverse.com/ys/event/e20260731reserve-y2xckt/vendors_f7ef3467cf08412b8aa1.js",
+      "sha256": "5bc8ee6ff70483e0c42249b0af1c0c8afc2c8923d42ef63eb7ab60e5854a33f1",
+      "core": "d838e19eb24d94ddec15a6ca743b2b85946e987f0f1e5558a5e405e253e5d069",
+      "runtime": "4.2"
+    },
+    "e20260812winter-1npovj": {
+      "url": "https://act.hoyoverse.com/ys/event/e20260812winter-1npovj/vendors_32b50919582d1a0a9d5c.js",
+      "sha256": "fdece27b8f7b30d90d9e732d06dd79b863e6f503203281fa891d0be4a8a29a66",
+      "core": "2bc0246a49e92868221b5cf51a40347b695a24eba88a3c4877f7a0e6d6277ed1",
+      "runtime": "4.2"
+    },
+    "e20260928-review-kkmxf9": {
+      "url": "https://act.hoyoverse.com/ys/event/e20260928-review-kkmxf9/vendors_1f70cfa223bfb1045c74.js",
+      "sha256": "3bb8c11d12cff46aef81ed274a65aedd28af192237016ecf05fd235b661049dc",
+      "core": "79b1180b4806b07c0c5bc9a3de4e8b6d43ba110534d3d98725f06c0728f89b15",
+      "runtime": "4.2"
+    },
+    "e20261001ugc-ali0ea": {
+      "url": "https://act.hoyoverse.com/ys/event/e20261001ugc-ali0ea/vendors_29fff56410ccc7d2683b.js",
+      "sha256": "94b1ebe112b90b38a99e1e4148c78bc338dc9a3a044121bdc998cff6057ecb65",
+      "core": "286cdd956a0bfbbe1f871fa5e1054953464916f94bc704d2c2f0d19073606ea8",
+      "runtime": "4.2"
+    },
+    "e20261204album": {
+      "url": "https://act.hoyoverse.com/ys/event/e20261204album/vendors_38048183b28e0cc030b8.js",
+      "sha256": "a36431b889c80507e9b7b8a26a1e71ef14ac918fb1a38bfc77994a08ebd76c25",
+      "core": "2de77eda04831b264f13a6b32737c76e763877178887ff1c14abde5d78e333ab",
+      "runtime": "4.2"
+    },
+    "ys73preview7dlgjw": {
+      "url": "https://act.hoyoverse.com/ys/event/ys73preview7dlgjw/index_5e3fb510a572ec28dbd6.js",
+      "sha256": "fba119cc1b9d4e80d8052c27b268a81df52e76688b05be40397200130897ac26",
+      "core": "70033ec6cfbe0cf1561953f8f39d1d9ac73cea089e3dabab6fb92e04f52f3207",
+      "runtime": "4.2"
+    }
+  }
+}

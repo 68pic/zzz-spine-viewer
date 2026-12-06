@@ -1,0 +1,38 @@
+{
+  "skeleton": {
+    "hash": "Fh3P3HjvELc",
+    "spine": "4.2.33",
+    "x": -718,
+    "y": -269.5,
+    "width": 1436,
+    "height": 539
+  },
+  "bones": [
+    {
+      "name": "root"
+    }
+  ],
+  "slots": [
+    {
+      "name": "main_kv_a_ms",
+      "bone": "root",
+      "attachment": "main_kv_a_ms"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "main_kv_a_ms": {
+          "main_kv_a_ms": {
+            "width": 1436,
+            "height": 539
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  }
+}

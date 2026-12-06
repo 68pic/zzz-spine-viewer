@@ -1,0 +1,1479 @@
+{
+  "skeleton": {
+    "hash": "BBdB8ZV3mwA",
+    "spine": "4.2.33",
+    "x": -1129.5,
+    "y": -636.4,
+    "width": 2083,
+    "height": 1301,
+    "images": "./daoqi_p5_sun/tex/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "bone",
+      "parent": "root",
+      "x": -103.4,
+      "y": 76.12
+    },
+    {
+      "name": "x",
+      "parent": "bone"
+    },
+    {
+      "name": "x2",
+      "parent": "bone"
+    },
+    {
+      "name": "x3",
+      "parent": "bone"
+    },
+    {
+      "name": "x4",
+      "parent": "bone"
+    },
+    {
+      "name": "x5",
+      "parent": "bone"
+    },
+    {
+      "name": "x6",
+      "parent": "bone"
+    },
+    {
+      "name": "x7",
+      "parent": "bone"
+    },
+    {
+      "name": "x8",
+      "parent": "bone"
+    },
+    {
+      "name": "x9",
+      "parent": "bone"
+    },
+    {
+      "name": "x10",
+      "parent": "bone"
+    },
+    {
+      "name": "x11",
+      "parent": "bone"
+    },
+    {
+      "name": "x12",
+      "parent": "bone"
+    },
+    {
+      "name": "x13",
+      "parent": "bone"
+    },
+    {
+      "name": "lizi",
+      "parent": "root",
+      "x": -103.4,
+      "y": 76.12
+    },
+    {
+      "name": "l1",
+      "parent": "lizi"
+    },
+    {
+      "name": "l2",
+      "parent": "lizi"
+    },
+    {
+      "name": "l3",
+      "parent": "lizi"
+    },
+    {
+      "name": "l4",
+      "parent": "lizi"
+    },
+    {
+      "name": "l5",
+      "parent": "lizi"
+    },
+    {
+      "name": "l6",
+      "parent": "lizi"
+    },
+    {
+      "name": "l7",
+      "parent": "lizi"
+    },
+    {
+      "name": "l8",
+      "parent": "lizi"
+    },
+    {
+      "name": "l9",
+      "parent": "lizi"
+    },
+    {
+      "name": "l10",
+      "parent": "lizi"
+    },
+    {
+      "name": "l11",
+      "parent": "lizi"
+    }
+  ],
+  "slots": [
+    {
+      "name": "光圈",
+      "bone": "root",
+      "attachment": "光圈"
+    },
+    {
+      "name": "光xm",
+      "bone": "x13",
+      "attachment": "光xm"
+    },
+    {
+      "name": "光xl",
+      "bone": "x11",
+      "attachment": "光xl"
+    },
+    {
+      "name": "光xk",
+      "bone": "x12",
+      "attachment": "光xk"
+    },
+    {
+      "name": "光xj",
+      "bone": "x10",
+      "attachment": "光xj"
+    },
+    {
+      "name": "光xi",
+      "bone": "x9",
+      "attachment": "光xi"
+    },
+    {
+      "name": "光xh",
+      "bone": "x8",
+      "attachment": "光xh"
+    },
+    {
+      "name": "光xg",
+      "bone": "x7",
+      "attachment": "光xg"
+    },
+    {
+      "name": "光xf",
+      "bone": "x6",
+      "attachment": "光xf"
+    },
+    {
+      "name": "光xe",
+      "bone": "x5",
+      "attachment": "光xe"
+    },
+    {
+      "name": "光xd",
+      "bone": "x4",
+      "attachment": "光xd"
+    },
+    {
+      "name": "光xc",
+      "bone": "x3",
+      "attachment": "光xc"
+    },
+    {
+      "name": "光xb",
+      "bone": "x2",
+      "attachment": "光xb"
+    },
+    {
+      "name": "光xa",
+      "bone": "x",
+      "attachment": "光xa"
+    },
+    {
+      "name": "a",
+      "bone": "l1",
+      "attachment": "a"
+    },
+    {
+      "name": "b",
+      "bone": "l2",
+      "attachment": "b"
+    },
+    {
+      "name": "c",
+      "bone": "l3",
+      "attachment": "c"
+    },
+    {
+      "name": "d",
+      "bone": "l4",
+      "attachment": "d"
+    },
+    {
+      "name": "e",
+      "bone": "l5",
+      "attachment": "e"
+    },
+    {
+      "name": "f",
+      "bone": "l6",
+      "attachment": "f"
+    },
+    {
+      "name": "i",
+      "bone": "l8",
+      "attachment": "i"
+    },
+    {
+      "name": "l",
+      "bone": "l10",
+      "attachment": "l"
+    },
+    {
+      "name": "k",
+      "bone": "l9",
+      "attachment": "k"
+    },
+    {
+      "name": "n",
+      "bone": "l11",
+      "attachment": "n"
+    },
+    {
+      "name": "h",
+      "bone": "l7",
+      "attachment": "h"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "a": {
+          "a": {
+            "x": 558.4,
+            "y": -158.12,
+            "width": 127,
+            "height": 316
+          }
+        },
+        "b": {
+          "b": {
+            "x": 564.4,
+            "y": 174.88,
+            "width": 199,
+            "height": 124
+          }
+        },
+        "c": {
+          "c": {
+            "x": -407.1,
+            "y": -378.62,
+            "width": 242,
+            "height": 357
+          }
+        },
+        "d": {
+          "d": {
+            "x": -305.1,
+            "y": -377.62,
+            "width": 130,
+            "height": 171
+          }
+        },
+        "e": {
+          "e": {
+            "x": -841.1,
+            "y": 163.38,
+            "width": 128,
+            "height": 145
+          }
+        },
+        "f": {
+          "f": {
+            "x": -515.6,
+            "y": 132.88,
+            "width": 91,
+            "height": 298
+          }
+        },
+        "h": {
+          "h": {
+            "x": -566.1,
+            "y": -84.62,
+            "width": 116,
+            "height": 95
+          }
+        },
+        "i": {
+          "i": {
+            "x": 876.4,
+            "y": -273.12,
+            "width": 159,
+            "height": 130
+          }
+        },
+        "k": {
+          "k": {
+            "x": 560.4,
+            "y": -183.12,
+            "width": 123,
+            "height": 190
+          }
+        },
+        "l": {
+          "l": {
+            "x": 377.4,
+            "y": -389.62,
+            "width": 77,
+            "height": 65
+          }
+        },
+        "n": {
+          "n": {
+            "x": 638.9,
+            "y": 75.88,
+            "width": 120,
+            "height": 180
+          }
+        },
+        "光xa": {
+          "光xa": {
+            "x": 799.4,
+            "y": 223.38,
+            "width": 515,
+            "height": 195
+          }
+        },
+        "光xb": {
+          "光xb": {
+            "x": 754.4,
+            "y": 62.38,
+            "width": 323,
+            "height": 249
+          }
+        },
+        "光xc": {
+          "光xc": {
+            "x": 746.9,
+            "y": -176.12,
+            "width": 262,
+            "height": 140
+          }
+        },
+        "光xd": {
+          "光xd": {
+            "x": 622.4,
+            "y": -362.62,
+            "width": 271,
+            "height": 121
+          }
+        },
+        "光xe": {
+          "光xe": {
+            "x": 407.9,
+            "y": -569.12,
+            "width": 94,
+            "height": 88
+          }
+        },
+        "光xf": {
+          "光xf": {
+            "x": 770.4,
+            "y": -80.12,
+            "width": 393,
+            "height": 84
+          }
+        },
+        "光xg": {
+          "光xg": {
+            "x": 677.4,
+            "y": -310.62,
+            "width": 279,
+            "height": 131
+          }
+        },
+        "光xh": {
+          "光xh": {
+            "x": -542.6,
+            "y": -440.12,
+            "width": 259,
+            "height": 204
+          }
+        },
+        "光xi": {
+          "光xi": {
+            "x": -718.1,
+            "y": -360.62,
+            "width": 472,
+            "height": 307
+          }
+        },
+        "光xj": {
+          "光xj": {
+            "x": -787.6,
+            "y": -146.12,
+            "width": 477,
+            "height": 170
+          }
+        },
+        "光xk": {
+          "光xk": {
+            "x": -679.1,
+            "y": 72.88,
+            "width": 370,
+            "height": 254
+          }
+        },
+        "光xl": {
+          "光xl": {
+            "x": -687.6,
+            "y": 230.38,
+            "width": 381,
+            "height": 203
+          }
+        },
+        "光xm": {
+          "光xm": {
+            "x": -605.6,
+            "y": 284.38,
+            "width": 149,
+            "height": 81
+          }
+        },
+        "光圈": {
+          "光圈": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              736.45,
+              -636.4,
+              -959.55,
+              -636.4,
+              -959.55,
+              664.6,
+              736.45,
+              664.6
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 1696,
+            "height": 1301
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {
+      "slots": {
+        "a": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.4667,
+              "color": "ffffffff"
+            },
+            {
+              "time": 2.9,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "b": {
+          "rgba": [
+            {
+              "color": "ffffff23"
+            },
+            {
+              "time": 0.3333,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.4333,
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.9,
+              "color": "ffffffff"
+            },
+            {
+              "time": 3,
+              "color": "ffffff23"
+            }
+          ]
+        },
+        "c": {
+          "rgba": [
+            {
+              "color": "ffffff54"
+            },
+            {
+              "time": 0.8,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.9,
+              "color": "ffffff00"
+            },
+            {
+              "time": 1.3667,
+              "color": "ffffffff"
+            },
+            {
+              "time": 3,
+              "color": "ffffff54"
+            }
+          ]
+        },
+        "d": {
+          "rgba": [
+            {
+              "color": "ffffff73"
+            },
+            {
+              "time": 1.1,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 1.2,
+              "color": "ffffff00"
+            },
+            {
+              "time": 1.6667,
+              "color": "ffffffff"
+            },
+            {
+              "time": 3,
+              "color": "ffffff73"
+            }
+          ]
+        },
+        "e": {
+          "rgba": [
+            {
+              "color": "ffffff8f"
+            },
+            {
+              "time": 1.3667,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 1.4667,
+              "color": "ffffff00"
+            },
+            {
+              "time": 1.9333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 3,
+              "color": "ffffff8f"
+            }
+          ]
+        },
+        "f": {
+          "rgba": [
+            {
+              "color": "ffffffb9"
+            },
+            {
+              "time": 1.7667,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 1.8667,
+              "color": "ffffff00"
+            },
+            {
+              "time": 2.3333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 3,
+              "color": "ffffffb9"
+            }
+          ]
+        },
+        "h": {
+          "rgba": [
+            {
+              "color": "ffffff0e"
+            },
+            {
+              "time": 0.1333,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.2333,
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.7,
+              "color": "ffffffff"
+            },
+            {
+              "time": 3,
+              "color": "ffffff0e"
+            }
+          ]
+        },
+        "i": {
+          "rgba": [
+            {
+              "color": "ffffffe7"
+            },
+            {
+              "time": 2.2,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 2.3,
+              "color": "ffffff00"
+            },
+            {
+              "time": 2.7667,
+              "color": "ffffffff"
+            },
+            {
+              "time": 3,
+              "color": "ffffffe7"
+            }
+          ]
+        },
+        "k": {
+          "rgba": [
+            {
+              "color": "ffffffce"
+            },
+            {
+              "time": 1.9667,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 2.0667,
+              "color": "ffffff00"
+            },
+            {
+              "time": 2.5333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 3,
+              "color": "ffffffce"
+            }
+          ]
+        },
+        "l": {
+          "rgba": [
+            {
+              "color": "ffffff6d"
+            },
+            {
+              "time": 0.2667,
+              "color": "ffffffff"
+            },
+            {
+              "time": 2.7,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 2.8,
+              "color": "ffffff00"
+            },
+            {
+              "time": 3,
+              "color": "ffffff6d"
+            }
+          ]
+        },
+        "n": {
+          "rgba": [
+            {
+              "color": "ffffff4d"
+            },
+            {
+              "time": 0.7333,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.8333,
+              "color": "ffffff00"
+            },
+            {
+              "time": 1.3,
+              "color": "ffffffff"
+            },
+            {
+              "time": 3,
+              "color": "ffffff4d"
+            }
+          ]
+        }
+      },
+      "bones": {
+        "l1": {
+          "scale": [
+            {
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 0.7333,
+              "x": 1.039,
+              "y": 1.039
+            },
+            {
+              "time": 2.9,
+              "x": 1.313,
+              "y": 1.313,
+              "curve": "stepped"
+            },
+            {
+              "time": 3,
+              "x": 0.917,
+              "y": 0.917
+            }
+          ]
+        },
+        "l2": {
+          "scale": [
+            {
+              "x": 1.268,
+              "y": 1.268
+            },
+            {
+              "time": 0.3333,
+              "x": 1.313,
+              "y": 1.313,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.4333,
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 0.7333,
+              "x": 0.979,
+              "y": 0.979
+            },
+            {
+              "time": 3,
+              "x": 1.268,
+              "y": 1.268
+            }
+          ]
+        },
+        "l3": {
+          "scale": [
+            {
+              "x": 1.204,
+              "y": 1.204
+            },
+            {
+              "time": 0.7333,
+              "x": 1.333,
+              "y": 1.333
+            },
+            {
+              "time": 0.8,
+              "x": 1.313,
+              "y": 1.313,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.9,
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 3,
+              "x": 1.204,
+              "y": 1.204
+            }
+          ]
+        },
+        "l4": {
+          "scale": [
+            {
+              "x": 1.163,
+              "y": 1.163
+            },
+            {
+              "time": 0.7333,
+              "x": 1.291,
+              "y": 1.291
+            },
+            {
+              "time": 1.1,
+              "x": 1.313,
+              "y": 1.313,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.2,
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 3,
+              "x": 1.163,
+              "y": 1.163
+            }
+          ]
+        },
+        "l5": {
+          "scale": [
+            {
+              "x": 1.127,
+              "y": 1.127
+            },
+            {
+              "time": 0.7333,
+              "x": 1.253,
+              "y": 1.253
+            },
+            {
+              "time": 1.3667,
+              "x": 1.313,
+              "y": 1.313,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.4667,
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 3,
+              "x": 1.127,
+              "y": 1.127
+            }
+          ]
+        },
+        "l6": {
+          "scale": [
+            {
+              "x": 1.072,
+              "y": 1.072
+            },
+            {
+              "time": 0.7333,
+              "x": 1.198,
+              "y": 1.198
+            },
+            {
+              "time": 1.7667,
+              "x": 1.313,
+              "y": 1.313,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.8667,
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 3,
+              "x": 1.072,
+              "y": 1.072
+            }
+          ]
+        },
+        "l7": {
+          "scale": [
+            {
+              "x": 1.295,
+              "y": 1.295
+            },
+            {
+              "time": 0.1333,
+              "x": 1.313,
+              "y": 1.313,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.2333,
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 0.7333,
+              "x": 1.007,
+              "y": 1.007
+            },
+            {
+              "time": 3,
+              "x": 1.295,
+              "y": 1.295
+            }
+          ]
+        },
+        "l8": {
+          "scale": [
+            {
+              "x": 1.013,
+              "y": 1.013
+            },
+            {
+              "time": 0.7333,
+              "x": 1.137,
+              "y": 1.137
+            },
+            {
+              "time": 2.2,
+              "x": 1.313,
+              "y": 1.313,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.3,
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 3,
+              "x": 1.013,
+              "y": 1.013
+            }
+          ]
+        },
+        "l9": {
+          "scale": [
+            {
+              "x": 1.045,
+              "y": 1.045
+            },
+            {
+              "time": 0.7333,
+              "x": 1.17,
+              "y": 1.17
+            },
+            {
+              "time": 1.9667,
+              "x": 1.313,
+              "y": 1.313,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.0667,
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 3,
+              "x": 1.045,
+              "y": 1.045
+            }
+          ]
+        },
+        "l10": {
+          "scale": [
+            {
+              "x": 0.944,
+              "y": 0.944
+            },
+            {
+              "time": 0.7333,
+              "x": 1.067,
+              "y": 1.067
+            },
+            {
+              "time": 2.7,
+              "x": 1.313,
+              "y": 1.313,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.8,
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 3,
+              "x": 0.944,
+              "y": 0.944
+            }
+          ]
+        },
+        "l11": {
+          "scale": [
+            {
+              "x": 1.213,
+              "y": 1.213
+            },
+            {
+              "time": 0.7333,
+              "x": 1.342,
+              "y": 1.342,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.8333,
+              "x": 0.917,
+              "y": 0.917
+            },
+            {
+              "time": 3,
+              "x": 1.213,
+              "y": 1.213
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extra": {
+    "x": {
+      "rootBoneName": "x",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -1.3675883339274268,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x2": {
+      "rootBoneName": "x2",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -0.1926974757387589,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x3": {
+      "rootBoneName": "x3",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -1.419639211554938,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x4": {
+      "rootBoneName": "x4",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -4.573463301527173,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x5": {
+      "rootBoneName": "x5",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 1.306999792100604,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x6": {
+      "rootBoneName": "x6",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 3.495310996451303,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x7": {
+      "rootBoneName": "x7",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -2.770357178717841,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x8": {
+      "rootBoneName": "x8",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -4.516650456260538,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x9": {
+      "rootBoneName": "x9",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 1.679715625248677,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x10": {
+      "rootBoneName": "x10",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -3.6432348344274317,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x11": {
+      "rootBoneName": "x11",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0.142927784558883,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x12": {
+      "rootBoneName": "x12",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 5.48186515610844,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "x13": {
+      "rootBoneName": "x13",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.005,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -1.422882972656305,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {
+    "光xm": {
+      "slotName": "光xm",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xl": {
+      "slotName": "光xl",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0.17615204715314325,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xk": {
+      "slotName": "光xk",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": -0.03136356944564178,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xj": {
+      "slotName": "光xj",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": -0.19126903993119782,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xh": {
+      "slotName": "光xh",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0.16965803595419904,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xi": {
+      "slotName": "光xi",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0.2698352135617994,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xg": {
+      "slotName": "光xg",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0.7303512715371965,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xf": {
+      "slotName": "光xf",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0.6962146311703108,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xe": {
+      "slotName": "光xe",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0.22039784701690945,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xd": {
+      "slotName": "光xd",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0.2611932901374281,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xc": {
+      "slotName": "光xc",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0.7450960386369883,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xb": {
+      "slotName": "光xb",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0.7637746988372396,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    },
+    "光xa": {
+      "slotName": "光xa",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 1.1098934655099564,
+          "min": 0.5,
+          "max": 1
+        }
+      }
+    }
+  },
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "skeleton": {
+    "hash": "GdiR4y7wVTI",
+    "spine": "4.2.43",
+    "x": -131.25,
+    "y": -462.09,
+    "width": 262.5,
+    "height": 925.5
+  },
+  "bones": [
+    {
+      "name": "root",
+      "scaleX": 0.25,
+      "scaleY": 0.25
+    },
+    {
+      "name": "点_c",
+      "parent": "root",
+      "x": -5.55,
+      "y": 434.37
+    },
+    {
+      "name": "点_b",
+      "parent": "root",
+      "x": -3.08,
+      "y": 1187.33
+    }
+  ],
+  "slots": [
+    {
+      "name": "点_c",
+      "bone": "点_c",
+      "attachment": "点_c"
+    },
+    {
+      "name": "点_d",
+      "bone": "root",
+      "attachment": "点_d"
+    },
+    {
+      "name": "点_b",
+      "bone": "点_b",
+      "attachment": "点_b"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "点_b": {
+          "点_b": {
+            "x": -3.92,
+            "y": -26.2,
+            "width": 576,
+            "height": 1385
+          }
+        },
+        "点_c": {
+          "点_c": {
+            "x": 5.55,
+            "y": 696.76,
+            "width": 418,
+            "height": 1425
+          }
+        },
+        "点_d": {
+          "点_d": {
+            "y": -688.37,
+            "width": 1050,
+            "height": 2320
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  },
+  "extra": {
+    "点_b": {
+      "rootBoneName": "点_b",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveYFreq": 4,
+          "moveYAmp": 10,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0
+        }
+      }
+    },
+    "点_c": {
+      "rootBoneName": "点_c",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "scaleYFreq": 4.5,
+          "scaleYAmp": 0.1,
+          "scaleYOctaves": 0,
+          "scaleYDelay": 0,
+          "scaleYCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {
+    "点_c": {
+      "slotName": "点_c",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 1,
+          "blinkTime": 1,
+          "delay": 0,
+          "min": 0.8,
+          "max": 1
+        }
+      }
+    }
+  },
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

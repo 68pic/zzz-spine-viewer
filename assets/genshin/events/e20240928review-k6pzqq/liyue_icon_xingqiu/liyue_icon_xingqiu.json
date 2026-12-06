@@ -1,0 +1,365 @@
+{
+  "skeleton": {
+    "hash": "vDCSTuS/8PA",
+    "spine": "4.2.33",
+    "x": -176.62,
+    "y": -194.15,
+    "width": 353.25,
+    "height": 388.29,
+    "images": "./liyue_icon_xingqiu/tex/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root",
+      "scaleX": 0.215,
+      "scaleY": 0.215
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "length": 186.08,
+      "rotation": 88.11,
+      "x": -10.75,
+      "y": -713.94
+    },
+    {
+      "name": "头",
+      "parent": "body",
+      "length": 388.61,
+      "rotation": -10.44,
+      "x": 197.76,
+      "y": 18.84
+    },
+    {
+      "name": "a",
+      "parent": "body",
+      "length": 575.53,
+      "rotation": 49.31,
+      "x": 68.54,
+      "y": 112.99
+    },
+    {
+      "name": "c_bai",
+      "parent": "a",
+      "length": 201.44,
+      "rotation": -19.68,
+      "x": 584.07,
+      "y": -1.78
+    }
+  ],
+  "slots": [
+    {
+      "name": "c_bai",
+      "bone": "c_bai",
+      "attachment": "c_bai"
+    },
+    {
+      "name": "body_bai",
+      "bone": "body",
+      "attachment": "body_bai"
+    },
+    {
+      "name": "a_bai",
+      "bone": "a",
+      "attachment": "a_bai"
+    },
+    {
+      "name": "头_bai",
+      "bone": "头",
+      "attachment": "头_bai"
+    },
+    {
+      "name": "c",
+      "bone": "c_bai",
+      "attachment": "c"
+    },
+    {
+      "name": "body",
+      "bone": "body",
+      "attachment": "body"
+    },
+    {
+      "name": "a",
+      "bone": "a",
+      "attachment": "a"
+    },
+    {
+      "name": "头",
+      "bone": "头",
+      "attachment": "头"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "a": {
+          "a": {
+            "x": 385.78,
+            "y": 30.37,
+            "rotation": -137.41,
+            "width": 589,
+            "height": 598
+          }
+        },
+        "a_bai": {
+          "a_bai": {
+            "x": 385.78,
+            "y": 30.37,
+            "rotation": -137.41,
+            "width": 649,
+            "height": 658
+          }
+        },
+        "body": {
+          "body": {
+            "x": 8.02,
+            "y": -17.49,
+            "rotation": -88.11,
+            "width": 453,
+            "height": 333
+          }
+        },
+        "body_bai": {
+          "body_bai": {
+            "x": 8.02,
+            "y": -17.49,
+            "rotation": -88.11,
+            "width": 513,
+            "height": 393
+          }
+        },
+        "c": {
+          "c": {
+            "x": 427.38,
+            "y": -275.85,
+            "rotation": -117.74,
+            "width": 573,
+            "height": 1223
+          }
+        },
+        "c_bai": {
+          "c_bai": {
+            "x": 427.38,
+            "y": -275.85,
+            "rotation": -117.74,
+            "width": 633,
+            "height": 1283
+          }
+        },
+        "头": {
+          "头": {
+            "x": 449.6,
+            "y": -79.86,
+            "rotation": -77.67,
+            "width": 1281,
+            "height": 1215
+          }
+        },
+        "头_bai": {
+          "头_bai": {
+            "x": 449.6,
+            "y": -79.86,
+            "rotation": -77.67,
+            "width": 1341,
+            "height": 1275
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {
+      "bones": {
+        "body": {
+          "rotate": [
+            {
+              "value": -0.67,
+              "curve": [
+                0.144,
+                -0.43,
+                0.289,
+                0
+              ]
+            },
+            {
+              "time": 0.4333,
+              "curve": [
+                0.767,
+                0,
+                1.1,
+                -1.68
+              ]
+            },
+            {
+              "time": 1.4333,
+              "value": -1.68,
+              "curve": [
+                1.622,
+                -1.68,
+                1.811,
+                -0.99
+              ]
+            },
+            {
+              "time": 2,
+              "value": -0.67
+            }
+          ],
+          "translate": [
+            {
+              "curve": [
+                0.333,
+                0,
+                0.667,
+                0,
+                0.333,
+                0,
+                0.667,
+                56.49
+              ]
+            },
+            {
+              "time": 1,
+              "y": 56.49,
+              "curve": [
+                1.333,
+                0,
+                1.667,
+                0,
+                1.333,
+                56.49,
+                1.667,
+                0
+              ]
+            },
+            {
+              "time": 2
+            }
+          ]
+        },
+        "头": {
+          "rotate": [
+            {
+              "value": -1.51,
+              "curve": [
+                0.267,
+                -1.06,
+                0.533,
+                0
+              ]
+            },
+            {
+              "time": 0.8,
+              "curve": [
+                1.133,
+                0,
+                1.467,
+                -1.68
+              ]
+            },
+            {
+              "time": 1.8,
+              "value": -1.68,
+              "curve": [
+                1.867,
+                -1.68,
+                1.933,
+                -1.62
+              ]
+            },
+            {
+              "time": 2,
+              "value": -1.51
+            }
+          ]
+        },
+        "a": {
+          "rotate": [
+            {
+              "value": 0.09,
+              "curve": [
+                0.167,
+                1.96,
+                0.334,
+                5.71
+              ]
+            },
+            {
+              "time": 0.5,
+              "value": 5.71,
+              "curve": [
+                0.833,
+                5.71,
+                1.167,
+                -5.53
+              ]
+            },
+            {
+              "time": 1.5,
+              "value": -5.53,
+              "curve": [
+                1.667,
+                -5.53,
+                1.833,
+                -1.78
+              ]
+            },
+            {
+              "time": 2,
+              "value": 0.09
+            }
+          ]
+        },
+        "c_bai": {
+          "rotate": [
+            {
+              "value": -3.87,
+              "curve": [
+                0.167,
+                -1.78,
+                0.333,
+                1.18
+              ]
+            },
+            {
+              "time": 0.5,
+              "value": 3.7,
+              "curve": [
+                0.589,
+                4.7,
+                0.679,
+                5.71
+              ]
+            },
+            {
+              "time": 0.7667,
+              "value": 5.71,
+              "curve": [
+                1.1,
+                5.71,
+                1.433,
+                -5.53
+              ]
+            },
+            {
+              "time": 1.7667,
+              "value": -5.53,
+              "curve": [
+                1.844,
+                -5.53,
+                1.922,
+                -4.85
+              ]
+            },
+            {
+              "time": 2,
+              "value": -3.87
+            }
+          ]
+        }
+      }
+    }
+  }
+}

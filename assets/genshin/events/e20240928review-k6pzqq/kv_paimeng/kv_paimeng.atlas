@@ -1,0 +1,57 @@
+kv_paimeng.webp
+size:296,84
+filter:Linear,Linear
+scale:0.3
+b
+bounds:204,6,32,34
+rotate:90
+htf - 1
+bounds:163,11,35,46
+offsets:1,1,36,47
+rotate:90
+htf - 2
+bounds:203,50,30,33
+offsets:1,1,31,35
+rotate:180
+图层 1
+bounds:1,4,16,15
+offsets:1,1,18,16
+图层 2
+bounds:278,22,17,15
+offsets:0,1,18,17
+图层45
+bounds:256,6,36,15
+offsets:0,0,37,16
+图层46
+bounds:128,26,57,36
+rotate:90
+左手
+bounds:239,11,34,28
+offsets:0,1,34,29
+rotate:90
+文件夹11
+bounds:119,5,42,19
+offsets:0,2,43,21
+文件夹12
+bounds:263,36,26,33
+offsets:1,0,27,34
+rotate:180
+文件夹13
+bounds:160,37,46,41
+offsets:0,0,47,42
+rotate:270
+文件夹37
+bounds:90,21,62,35
+rotate:90
+文件夹9
+bounds:1,7,86,76
+腿1
+bounds:227,39,34,36
+offsets:1,1,35,38
+rotate:270
+腿2
+bounds:95,1,18,17
+offsets:1,1,20,19
+腿3
+bounds:71,3,23,21
+offsets:0,1,23,22

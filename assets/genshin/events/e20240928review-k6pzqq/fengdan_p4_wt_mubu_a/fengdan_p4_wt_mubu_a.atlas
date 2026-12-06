@@ -1,0 +1,16 @@
+fengdan_p4_wt_mubu_a.webp
+size:1986,1245
+filter:Linear,Linear
+前幕布l
+bounds:1385,226,476,601
+rotate:270
+前幕布r
+bounds:0,0,517,591
+offsets:320,0,837,591
+rotate:90
+右边幕布
+bounds:850,520,849,562
+左边幕布
+bounds:0,519,848,563
+顶帘
+bounds:0,1084,1564,161

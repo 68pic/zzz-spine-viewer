@@ -183,14 +183,14 @@ function webpSize(buf) {
   return null;
 }
 
-function animationNames(data) {
+export function animationNames(data) {
   const anims = data && data.animations;
   if (!anims) return [];
   if (Array.isArray(anims)) return anims.map((item) => item && item.name).filter(Boolean);
   return Object.keys(anims);
 }
 
-function chooseAnimation(names, preferred) {
+export function chooseAnimation(names, preferred) {
   if (preferred && names.includes(preferred)) return preferred;
   if (preferred && names.length === 0) return preferred;
   const ranked = ["idle", "Idle", "loop", "Loop", "loop3", "Loop3"];
@@ -220,7 +220,7 @@ function realInside(parent, target) {
   return targetReal;
 }
 
-function relPosix(root, absPath) {
+export function relPosix(root, absPath) {
   return path.relative(root, absPath).split(path.sep).join("/");
 }
 
@@ -228,7 +228,7 @@ function emptyCatalog() {
   return { version: 1, defaultIp: null, ips: [] };
 }
 
-function readJson(file) {
+export function readJson(file) {
   const text = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "");
   return JSON.parse(text);
 }
@@ -243,7 +243,7 @@ export function loadCatalog(catalogPath) {
   return data;
 }
 
-function writeCatalog(catalogPath, catalog) {
+export function writeCatalog(catalogPath, catalog) {
   fs.mkdirSync(path.dirname(catalogPath), { recursive: true });
   const text = `${JSON.stringify(catalog, null, 2)}\n`;
   const current = fs.existsSync(catalogPath) ? fs.readFileSync(catalogPath, "utf8") : null;
@@ -506,7 +506,7 @@ function groupCharacters(sets, { character, name, summary }) {
   }));
 }
 
-function pickSkeleton(dir) {
+export function pickSkeleton(dir) {
   const names = skeletonFiles(dir);
   if (names.length === 0) throw new Error(`No .json or .skel skeleton in ${dir}`);
   const atlases = fs.readdirSync(dir).filter((name) => name.toLowerCase().endsWith(".atlas"));
@@ -526,7 +526,7 @@ function pickSkeleton(dir) {
   return path.join(dir, preferred[0]);
 }
 
-function pickAtlas(dir, skeletonPath) {
+export function pickAtlas(dir, skeletonPath) {
   const atlases = fs
     .readdirSync(dir)
     .filter((name) => name.toLowerCase().endsWith(".atlas"));
@@ -1046,13 +1046,13 @@ export function importSpine(options) {
   };
 }
 
-const FRAMING_SOURCES = ["face", "manual", "auto"];
+const FRAMING_SOURCES = ["face", "manual", "auto", "bounds"];
 const FRAMING_KEYS = ["x", "y", "height", "width", "source"];
 
 /**
  * Problems with a variant's optional `framing` (written by scripts/compute-framing.py):
  * { x, y, height, width, source } with finite numbers in skeleton units, height/width > 0,
- * source "face" | "manual" | "auto". An absent framing is fine (the viewer falls back to bounds).
+ * source "face" | "manual" | "auto" | "bounds" (whole-skeleton fit for event models). An absent framing is fine (the viewer falls back to bounds).
  */
 export function framingErrors(framing) {
   if (framing === undefined) return [];
@@ -1073,6 +1073,19 @@ export function framingErrors(framing) {
   return errors;
 }
 
+/**
+ * A page image smaller than its atlas `size:` is accepted only for an entry that declares
+ * `textureScale` (Genshin pages served downscaled): both sides must be the atlas size times
+ * one factor (up to 1.5 px of rounding), and that factor must be >= textureScale.
+ */
+function scaledPageOk(size, page, textureScale) {
+  if (typeof textureScale !== "number" || !(textureScale > 0 && textureScale < 1)) return false;
+  const rx = size.width / page.width;
+  const ry = size.height / page.height;
+  if (Math.min(rx, ry) < textureScale - 0.002 || rx >= 1 || ry >= 1) return false;
+  return Math.abs(rx - ry) <= 1.5 / Math.min(size.width, size.height);
+}
+
 export function validateCatalog(catalog, root) {
   const errors = [];
   if (!catalog || !Array.isArray(catalog.ips)) {
@@ -1083,6 +1096,83 @@ export function validateCatalog(catalog, root) {
   }
   const ipIds = new Set();
   const textureHashes = new Map();
+  // Skeleton, atlas, pages, Spine version, animation and framing of one variant / event model.
+  // Files may be shared between entries (Genshin event models and character variants);
+  // byte-identical textures under *different paths* are reported below.
+  const cached = new Map();
+  const once = (kind, file, fn) => {
+    const k = `${kind}:${file}`;
+    if (!cached.has(k)) cached.set(k, fn());
+    return cached.get(k);
+  };
+  const checkSet = (set, setKey) => {
+        for (const error of framingErrors(set.framing)) errors.push(`${setKey} framing ${error}`);
+        const skeletonPath = set.skeleton ? path.join(root, set.skeleton) : "";
+        const atlasPath = set.atlas ? path.join(root, set.atlas) : "";
+        if (!set.skeleton || !fs.existsSync(skeletonPath)) {
+          errors.push(`${setKey} skeleton missing: ${set.skeleton}`);
+        } else {
+          const info = once("spine", skeletonPath, () => analyzeSkeletonFile(skeletonPath));
+          const key = setKey;
+          for (const error of info.errors) errors.push(`${key} ${set.skeleton}: ${error}`);
+          if (info.ok && set.spineVersion !== info.spineVersion) {
+            errors.push(
+              set.spineVersion == null
+                ? `${key} spineVersion missing (skeleton is ${info.spineVersion}); run --record-spine-versions`
+                : `${key} spineVersion ${JSON.stringify(set.spineVersion)} does not match skeleton ${JSON.stringify(info.spineVersion)}; run --record-spine-versions`
+            );
+          }
+        }
+        if (set.skeleton && fs.existsSync(skeletonPath) && (set.format || "json") !== "skel") {
+          try {
+            const names = once("anims", skeletonPath, () => animationNames(readJson(skeletonPath)));
+            if (set.animation && names.length && !names.includes(set.animation)) {
+              errors.push(
+                `${setKey} animation ${JSON.stringify(set.animation)} not in ${set.skeleton} (${names.join(", ")})`
+              );
+            }
+          } catch (error) {
+            errors.push(`${setKey} skeleton JSON unreadable: ${error.message}`);
+          }
+        }
+        if (!set.atlas || !fs.existsSync(atlasPath)) {
+          errors.push(`${setKey} atlas missing: ${set.atlas}`);
+          return;
+        }
+                let pages = [];
+        try {
+          pages = atlasPages(fs.readFileSync(atlasPath, "utf8"));
+        } catch (error) {
+          errors.push(`${setKey} atlas unreadable: ${error.message}`);
+        }
+        if (pages.length === 0) errors.push(`${setKey} atlas has no texture pages: ${set.atlas}`);
+        for (const page of pages) {
+          const pagePath = path.resolve(path.dirname(atlasPath), page.name);
+          if (!fs.existsSync(pagePath)) {
+            errors.push(`${setKey} texture missing: ${page.name} (from ${set.atlas})`);
+            continue;
+          }
+          let buf;
+          try {
+            buf = once("page", pagePath, () => fs.readFileSync(pagePath));
+          } catch (error) {
+            errors.push(`${setKey} texture unreadable: ${page.name} (${error.message})`);
+            continue;
+          }
+          const size = imageSize(buf);
+          if (!size) {
+            errors.push(`${setKey} texture size unreadable: ${page.name}`);
+          } else if ((size.width !== page.width || size.height !== page.height) && !scaledPageOk(size, page, set.textureScale)) {
+            errors.push(
+              `${setKey} texture ${page.name} is ${size.width}x${size.height}, atlas size is ${page.width}x${page.height}`
+            );
+          }
+          const hash = crypto.createHash("sha256").update(buf).digest("hex");
+          const hit = { key: setKey, page: page.name, file: pagePath };
+          if (!textureHashes.has(hash)) textureHashes.set(hash, []);
+          textureHashes.get(hash).push(hit);
+        }
+  };
   for (const ip of catalog.ips) {
     if (!ip || !ip.id) {
       errors.push("IP is missing id");
@@ -1125,83 +1215,46 @@ export function validateCatalog(catalog, root) {
         }
         if (setIds.has(set.id)) errors.push(`${ip.id}/${character.id} duplicate set ${set.id}`);
         setIds.add(set.id);
-        for (const error of framingErrors(set.framing)) errors.push(`${ip.id}/${character.id}/${set.id} framing ${error}`);
-        const skeletonPath = set.skeleton ? path.join(root, set.skeleton) : "";
-        const atlasPath = set.atlas ? path.join(root, set.atlas) : "";
-        if (!set.skeleton || !fs.existsSync(skeletonPath)) {
-          errors.push(`${ip.id}/${character.id}/${set.id} skeleton missing: ${set.skeleton}`);
-        } else {
-          const info = analyzeSkeletonFile(skeletonPath);
-          const key = `${ip.id}/${character.id}/${set.id}`;
-          for (const error of info.errors) errors.push(`${key} ${set.skeleton}: ${error}`);
-          if (info.ok && set.spineVersion !== info.spineVersion) {
-            errors.push(
-              set.spineVersion == null
-                ? `${key} spineVersion missing (skeleton is ${info.spineVersion}); run --record-spine-versions`
-                : `${key} spineVersion ${JSON.stringify(set.spineVersion)} does not match skeleton ${JSON.stringify(info.spineVersion)}; run --record-spine-versions`
-            );
-          }
-        }
-        if (set.skeleton && fs.existsSync(skeletonPath) && (set.format || "json") !== "skel") {
-          try {
-            const names = animationNames(readJson(skeletonPath));
-            if (set.animation && names.length && !names.includes(set.animation)) {
-              errors.push(
-                `${ip.id}/${character.id}/${set.id} animation ${JSON.stringify(set.animation)} not in ${set.skeleton} (${names.join(", ")})`
-              );
-            }
-          } catch (error) {
-            errors.push(`${ip.id}/${character.id}/${set.id} skeleton JSON unreadable: ${error.message}`);
-          }
-        }
-        if (!set.atlas || !fs.existsSync(atlasPath)) {
-          errors.push(`${ip.id}/${character.id}/${set.id} atlas missing: ${set.atlas}`);
+        checkSet(set, `${ip.id}/${character.id}/${set.id}`);
+      }
+    }
+    if (ip.events !== undefined && !Array.isArray(ip.events)) errors.push(`${ip.id} events must be an array`);
+    const eventIds = new Set();
+    for (const ev of Array.isArray(ip.events) ? ip.events : []) {
+      if (!ev || !ev.id) {
+        errors.push(`${ip.id} has an event without id`);
+        continue;
+      }
+      if (eventIds.has(ev.id)) errors.push(`${ip.id} duplicate event ${ev.id}`);
+      eventIds.add(ev.id);
+      if (ev.date && !/^\d{4}-\d{2}-\d{2}$/.test(ev.date)) errors.push(`${ip.id}/events/${ev.id} date must be YYYY-MM-DD`);
+      if (!Array.isArray(ev.models) || !ev.models.length) {
+        errors.push(`${ip.id}/events/${ev.id} has no models`);
+        continue;
+      }
+      const modelIds = new Set();
+      for (const model of ev.models) {
+        if (!model || !model.id) {
+          errors.push(`${ip.id}/events/${ev.id} has a model without id`);
           continue;
         }
-        const setKey = `${ip.id}/${character.id}/${set.id}`;
-        let pages = [];
-        try {
-          pages = atlasPages(fs.readFileSync(atlasPath, "utf8"));
-        } catch (error) {
-          errors.push(`${setKey} atlas unreadable: ${error.message}`);
+        if (modelIds.has(model.id)) errors.push(`${ip.id}/events/${ev.id} duplicate model ${model.id}`);
+        modelIds.add(model.id);
+        if (model.character && !characterIds.has(model.character)) {
+          errors.push(`${ip.id}/events/${ev.id}/${model.id} character ${model.character} is not in the character list`);
         }
-        if (pages.length === 0) errors.push(`${setKey} atlas has no texture pages: ${set.atlas}`);
-        for (const page of pages) {
-          const pagePath = path.resolve(path.dirname(atlasPath), page.name);
-          if (!fs.existsSync(pagePath)) {
-            errors.push(`${setKey} texture missing: ${page.name} (from ${set.atlas})`);
-            continue;
-          }
-          let buf;
-          try {
-            buf = fs.readFileSync(pagePath);
-          } catch (error) {
-            errors.push(`${setKey} texture unreadable: ${page.name} (${error.message})`);
-            continue;
-          }
-          const size = imageSize(buf);
-          if (!size) {
-            errors.push(`${setKey} texture size unreadable: ${page.name}`);
-          } else if (size.width !== page.width || size.height !== page.height) {
-            errors.push(
-              `${setKey} texture ${page.name} is ${size.width}x${size.height}, atlas size is ${page.width}x${page.height}`
-            );
-          }
-          const hash = crypto.createHash("sha256").update(buf).digest("hex");
-          const hit = { key: setKey, page: page.name };
-          if (!textureHashes.has(hash)) textureHashes.set(hash, []);
-          textureHashes.get(hash).push(hit);
-        }
+        checkSet(model, `${ip.id}/events/${ev.id}/${model.id}`);
       }
     }
   }
   for (const hits of textureHashes.values()) {
-    const bySet = new Map();
+    // One file shared by several entries is fine; the same bytes stored twice is not.
+    const byFile = new Map();
     for (const hit of hits) {
-      if (!bySet.has(hit.key)) bySet.set(hit.key, hit);
+      if (!byFile.has(hit.file)) byFile.set(hit.file, hit);
     }
-    if (bySet.size < 2) continue;
-    const [first, ...rest] = [...bySet.values()];
+    if (byFile.size < 2) continue;
+    const [first, ...rest] = [...byFile.values()];
     for (const other of rest) {
       errors.push(
         `${other.key} texture ${other.page} is byte-identical to ${first.key} texture ${first.page}`

@@ -1,0 +1,75 @@
+{
+  "skeleton": {
+    "hash": "PQ4AGOxyDCw",
+    "spine": "4.2.33",
+    "x": -535.5,
+    "y": -206.5,
+    "width": 1071,
+    "height": 413
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "main_kv_a_line_b",
+      "parent": "root",
+      "x": -3.46,
+      "y": -173.48
+    }
+  ],
+  "slots": [
+    {
+      "name": "main_kv_a_line_b",
+      "bone": "main_kv_a_line_b",
+      "attachment": "main_kv_a_line_b"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "main_kv_a_line_b": {
+          "main_kv_a_line_b": {
+            "x": 3.46,
+            "y": 173.48,
+            "width": 1071,
+            "height": 413
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  },
+  "extra": {
+    "main_kv_a_line_b": {
+      "rootBoneName": "main_kv_a_line_b",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveYFreq": 2,
+          "moveYAmp": 3,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 15,
+          "scaleXFreq": 3,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 1,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

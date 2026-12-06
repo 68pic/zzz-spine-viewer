@@ -1,0 +1,15 @@
+liyue_p4_xianyun.webp
+size:280,546
+filter:Linear,Linear
+scale:0.215
+头
+bounds:0,57,267,237
+头_bai
+bounds:0,296,280,250
+手
+bounds:170,3,42,52
+手_bai
+bounds:103,0,55,65
+rotate:90
+眼镜
+bounds:0,11,101,44

@@ -1,0 +1,713 @@
+{
+  "skeleton": {
+    "hash": "Gzcpk+GmLsw",
+    "spine": "4.2.33",
+    "x": -158.78,
+    "y": -205,
+    "width": 317.34,
+    "height": 403.56,
+    "images": "./liyue_icon_xinyan/tex/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root",
+      "scaleX": 0.215,
+      "scaleY": 0.215
+    },
+    {
+      "name": "体_bai",
+      "parent": "root",
+      "length": 231.66,
+      "rotation": 100.76,
+      "x": -135.62,
+      "y": -706.7
+    },
+    {
+      "name": "头",
+      "parent": "体_bai",
+      "length": 270.85,
+      "rotation": -10.36,
+      "x": 237.55,
+      "y": 0.79
+    },
+    {
+      "name": "音符a",
+      "parent": "root",
+      "x": -69.77,
+      "y": 304.63
+    },
+    {
+      "name": "音符a2",
+      "parent": "音符a",
+      "x": 3.76,
+      "y": 421.31
+    },
+    {
+      "name": "音符b",
+      "parent": "音符a",
+      "x": -522.88,
+      "y": 314.1
+    },
+    {
+      "name": "音符a3",
+      "parent": "音符a",
+      "x": 3.76,
+      "y": 421.31
+    },
+    {
+      "name": "音符b2",
+      "parent": "音符a",
+      "x": -522.88,
+      "y": 314.1
+    }
+  ],
+  "slots": [
+    {
+      "name": "音符a",
+      "bone": "音符a2",
+      "attachment": "音符a"
+    },
+    {
+      "name": "音符a2",
+      "bone": "音符a3",
+      "attachment": "音符a"
+    },
+    {
+      "name": "音符b",
+      "bone": "音符b",
+      "attachment": "音符b"
+    },
+    {
+      "name": "音符b2",
+      "bone": "音符b2",
+      "attachment": "音符b"
+    },
+    {
+      "name": "体_bai",
+      "bone": "体_bai",
+      "attachment": "体_bai"
+    },
+    {
+      "name": "头_bai",
+      "bone": "头",
+      "attachment": "头_bai"
+    },
+    {
+      "name": "体",
+      "bone": "体_bai",
+      "attachment": "体"
+    },
+    {
+      "name": "头",
+      "bone": "头",
+      "attachment": "头"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "体": {
+          "体": {
+            "x": 24.61,
+            "y": -32.29,
+            "rotation": -100.76,
+            "width": 752,
+            "height": 494
+          }
+        },
+        "体_bai": {
+          "体_bai": {
+            "x": 24.61,
+            "y": -32.29,
+            "rotation": -100.76,
+            "width": 812,
+            "height": 554
+          }
+        },
+        "头": {
+          "头": {
+            "x": 463.21,
+            "y": -183.48,
+            "rotation": -90.4,
+            "width": 1416,
+            "height": 1135
+          }
+        },
+        "头_bai": {
+          "头_bai": {
+            "x": 463.21,
+            "y": -183.48,
+            "rotation": -90.4,
+            "width": 1476,
+            "height": 1195
+          }
+        },
+        "音符a": {
+          "音符a": {
+            "x": -5.99,
+            "y": 5.06,
+            "width": 259,
+            "height": 385
+          }
+        },
+        "音符a2": {
+          "音符a": {
+            "x": -5.99,
+            "y": 5.06,
+            "width": 259,
+            "height": 385
+          }
+        },
+        "音符b": {
+          "音符b": {
+            "x": -0.35,
+            "y": 17.77,
+            "width": 175,
+            "height": 220
+          }
+        },
+        "音符b2": {
+          "音符b": {
+            "x": -0.35,
+            "y": 17.77,
+            "width": 175,
+            "height": 220
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {
+      "slots": {
+        "音符a": {
+          "attachment": [
+            {}
+          ]
+        },
+        "音符a2": {
+          "attachment": [
+            {}
+          ]
+        },
+        "音符b": {
+          "attachment": [
+            {}
+          ]
+        },
+        "音符b2": {
+          "attachment": [
+            {}
+          ]
+        }
+      },
+      "bones": {
+        "体_bai": {
+          "rotate": [
+            {
+              "value": 0.79,
+              "curve": [
+                0.051,
+                0.38,
+                0.116,
+                0
+              ]
+            },
+            {
+              "time": 0.1667,
+              "curve": [
+                0.255,
+                0,
+                0.345,
+                1.89
+              ]
+            },
+            {
+              "time": 0.4333,
+              "value": 1.89,
+              "curve": [
+                0.497,
+                1.89,
+                0.537,
+                1.31
+              ]
+            },
+            {
+              "time": 0.6,
+              "value": 0.79
+            }
+          ],
+          "translate": [
+            {
+              "curve": [
+                0.053,
+                0,
+                0.235,
+                0,
+                0.053,
+                0,
+                0.235,
+                -20.06
+              ]
+            },
+            {
+              "time": 0.2667,
+              "y": -20.06,
+              "curve": [
+                0.38,
+                0,
+                0.486,
+                0,
+                0.38,
+                -20.06,
+                0.486,
+                0
+              ]
+            },
+            {
+              "time": 0.6
+            }
+          ]
+        },
+        "头": {
+          "rotate": [
+            {
+              "value": 1.4,
+              "curve": [
+                0.013,
+                1.31,
+                0.021,
+                1.21
+              ]
+            },
+            {
+              "time": 0.0333,
+              "value": 1.1,
+              "curve": [
+                0.097,
+                0.58,
+                0.17,
+                0
+              ]
+            },
+            {
+              "time": 0.2333,
+              "curve": [
+                0.322,
+                0,
+                0.412,
+                1.89
+              ]
+            },
+            {
+              "time": 0.5,
+              "value": 1.89,
+              "curve": [
+                0.538,
+                1.89,
+                0.563,
+                1.68
+              ]
+            },
+            {
+              "time": 0.6,
+              "value": 1.4
+            }
+          ],
+          "translate": [
+            {
+              "x": -5.15,
+              "y": 0.98,
+              "curve": [
+                0.039,
+                -2.27,
+                0.063,
+                0,
+                0.039,
+                0.43,
+                0.063,
+                0
+              ]
+            },
+            {
+              "time": 0.1,
+              "curve": [
+                0.153,
+                0,
+                0.335,
+                -19.71,
+                0.153,
+                0,
+                0.335,
+                3.75
+              ]
+            },
+            {
+              "time": 0.3667,
+              "x": -19.71,
+              "y": 3.75,
+              "curve": [
+                0.443,
+                -19.71,
+                0.525,
+                -10.99,
+                0.443,
+                3.75,
+                0.525,
+                2.09
+              ]
+            },
+            {
+              "time": 0.6,
+              "x": -5.15,
+              "y": 0.98
+            }
+          ]
+        }
+      }
+    },
+    "yinfu": {
+      "slots": {
+        "体": {
+          "attachment": [
+            {}
+          ]
+        },
+        "体_bai": {
+          "attachment": [
+            {}
+          ]
+        },
+        "头": {
+          "attachment": [
+            {}
+          ]
+        },
+        "头_bai": {
+          "attachment": [
+            {}
+          ]
+        },
+        "音符a": {
+          "rgba": [
+            {
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 2,
+              "color": "ffffff00"
+            },
+            {
+              "time": 2.5,
+              "color": "ffffffff",
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "color": "ffffffff"
+            },
+            {
+              "time": 4,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "音符a2": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.5,
+              "color": "ffffffff",
+              "curve": "stepped"
+            },
+            {
+              "time": 1.4,
+              "color": "ffffffff"
+            },
+            {
+              "time": 2,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "音符b": {
+          "rgba": [
+            {
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 1,
+              "color": "ffffff00"
+            },
+            {
+              "time": 1.5,
+              "color": "ffffffff",
+              "curve": "stepped"
+            },
+            {
+              "time": 2.4,
+              "color": "ffffffff"
+            },
+            {
+              "time": 3,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "音符b2": {
+          "rgba": [
+            {
+              "time": 0.4,
+              "color": "ffffffff"
+            },
+            {
+              "time": 1,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 3,
+              "color": "ffffff00"
+            },
+            {
+              "time": 3.5,
+              "color": "ffffffff"
+            }
+          ]
+        }
+      },
+      "bones": {
+        "音符a2": {
+          "rotate": [
+            {
+              "value": 27.81,
+              "curve": "stepped"
+            },
+            {
+              "time": 1,
+              "value": 27.81,
+              "curve": "stepped"
+            },
+            {
+              "time": 2,
+              "value": -46.63
+            },
+            {
+              "time": 4,
+              "value": 27.81
+            }
+          ],
+          "translate": [
+            {
+              "y": 346.12,
+              "curve": "stepped"
+            },
+            {
+              "time": 1,
+              "y": 346.12,
+              "curve": "stepped"
+            },
+            {
+              "time": 2,
+              "x": 10.18,
+              "y": -587.04
+            },
+            {
+              "time": 4,
+              "y": 346.12
+            }
+          ],
+          "scale": [
+            {
+              "time": 1,
+              "curve": "stepped"
+            },
+            {
+              "time": 2,
+              "x": 0.575,
+              "y": 0.575
+            },
+            {
+              "time": 4
+            }
+          ]
+        },
+        "音符b": {
+          "rotate": [
+            {
+              "value": 27.81,
+              "curve": "stepped"
+            },
+            {
+              "time": 1,
+              "value": -46.63
+            },
+            {
+              "time": 3,
+              "value": 27.81
+            }
+          ],
+          "translate": [
+            {
+              "y": 346.12,
+              "curve": "stepped"
+            },
+            {
+              "time": 1,
+              "x": 308.79,
+              "y": -570.07
+            },
+            {
+              "time": 3,
+              "y": 346.12
+            }
+          ],
+          "scale": [
+            {
+              "curve": "stepped"
+            },
+            {
+              "time": 1,
+              "x": 0.575,
+              "y": 0.575
+            },
+            {
+              "time": 3
+            }
+          ]
+        },
+        "音符a3": {
+          "rotate": [
+            {
+              "value": -46.63
+            },
+            {
+              "time": 2,
+              "value": 27.81,
+              "curve": "stepped"
+            },
+            {
+              "time": 3,
+              "value": 27.81,
+              "curve": "stepped"
+            },
+            {
+              "time": 4,
+              "value": -46.63
+            }
+          ],
+          "translate": [
+            {
+              "x": 10.18,
+              "y": -587.04
+            },
+            {
+              "time": 2,
+              "x": -383.44,
+              "y": 464.88,
+              "curve": "stepped"
+            },
+            {
+              "time": 3,
+              "x": -383.44,
+              "y": 464.88,
+              "curve": "stepped"
+            },
+            {
+              "time": 4,
+              "x": 10.18,
+              "y": -587.04
+            }
+          ],
+          "scale": [
+            {
+              "x": 0.575,
+              "y": 0.575
+            },
+            {
+              "time": 2,
+              "curve": "stepped"
+            },
+            {
+              "time": 3,
+              "curve": "stepped"
+            },
+            {
+              "time": 4,
+              "x": 0.575,
+              "y": 0.575
+            }
+          ]
+        },
+        "音符b2": {
+          "rotate": [
+            {
+              "value": -9.41
+            },
+            {
+              "time": 1,
+              "value": 27.81,
+              "curve": "stepped"
+            },
+            {
+              "time": 3,
+              "value": -46.63
+            },
+            {
+              "time": 4,
+              "value": -9.41
+            }
+          ],
+          "translate": [
+            {
+              "x": 405.5,
+              "y": -120.46
+            },
+            {
+              "time": 1,
+              "x": 502.21,
+              "y": 329.15,
+              "curve": "stepped"
+            },
+            {
+              "time": 3,
+              "x": 308.79,
+              "y": -570.07
+            },
+            {
+              "time": 4,
+              "x": 405.5,
+              "y": -120.46
+            }
+          ],
+          "scale": [
+            {
+              "x": 0.787,
+              "y": 0.787
+            },
+            {
+              "time": 1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3,
+              "x": 0.575,
+              "y": 0.575
+            },
+            {
+              "time": 4,
+              "x": 0.787,
+              "y": 0.787
+            }
+          ]
+        }
+      }
+    }
+  }
+}

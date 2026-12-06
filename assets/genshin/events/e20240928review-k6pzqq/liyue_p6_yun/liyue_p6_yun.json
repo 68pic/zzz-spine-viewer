@@ -1,0 +1,1113 @@
+{
+  "skeleton": {
+    "hash": "6PFsN8zTIaw",
+    "spine": "4.2.33",
+    "images": "./liyue_p6_yun/tex/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "liyue_p6_yun_a",
+      "parent": "root",
+      "x": 406.77,
+      "y": -261.57
+    },
+    {
+      "name": "liyue_p6_yun_b",
+      "parent": "root",
+      "x": -308.42,
+      "y": -193.52
+    },
+    {
+      "name": "liyue_p6_yun_c",
+      "parent": "root",
+      "x": 409.73,
+      "y": -129.12
+    },
+    {
+      "name": "liyue_p6_yun_d",
+      "parent": "root",
+      "x": -350.95,
+      "y": -242.13
+    },
+    {
+      "name": "liyue_p6_yun_e",
+      "parent": "root",
+      "x": -353.38,
+      "y": -170.43
+    },
+    {
+      "name": "liyue_p6_yun_f",
+      "parent": "root",
+      "x": -308.42,
+      "y": -123.04
+    },
+    {
+      "name": "liyue_p6_yun_g",
+      "parent": "root",
+      "x": -399.55,
+      "y": -148.56
+    },
+    {
+      "name": "liyue_p6_yun_h",
+      "parent": "root",
+      "x": 76.78,
+      "y": -31.91
+    },
+    {
+      "name": "liyue_p6_yun_hou",
+      "parent": "root",
+      "x": 1.44,
+      "y": -24.62
+    }
+  ],
+  "slots": [
+    {
+      "name": "liyue_p6_yun_a",
+      "bone": "liyue_p6_yun_a"
+    },
+    {
+      "name": "liyue_p6_yun_b",
+      "bone": "liyue_p6_yun_b"
+    },
+    {
+      "name": "liyue_p6_yun_c",
+      "bone": "liyue_p6_yun_c"
+    },
+    {
+      "name": "liyue_p6_yun_d",
+      "bone": "liyue_p6_yun_d"
+    },
+    {
+      "name": "liyue_p6_yun_e",
+      "bone": "liyue_p6_yun_e"
+    },
+    {
+      "name": "liyue_p6_yun_f",
+      "bone": "liyue_p6_yun_f"
+    },
+    {
+      "name": "liyue_p6_yun_g",
+      "bone": "liyue_p6_yun_g"
+    },
+    {
+      "name": "liyue_p6_yun_h",
+      "bone": "liyue_p6_yun_h"
+    },
+    {
+      "name": "liyue_p6_yun_hou",
+      "bone": "liyue_p6_yun_hou"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "liyue_p6_yun_a": {
+          "liyue_p6_yun_a": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.41906,
+              0.43888,
+              0,
+              1,
+              0,
+              1,
+              0.52357,
+              0.62747,
+              1,
+              0.45402,
+              0.99898,
+              0,
+              0.53586
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              6,
+              0,
+              1,
+              4,
+              5,
+              1,
+              6,
+              1,
+              5,
+              3,
+              4,
+              1
+            ],
+            "vertices": [
+              -31.18,
+              -10.05,
+              -457.87,
+              33.4,
+              -856.08,
+              304.97,
+              -712.13,
+              516.06,
+              -316.76,
+              527.85,
+              -193.94,
+              443.49,
+              0.94,
+              37.04
+            ],
+            "hull": 7,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8,
+              10,
+              10,
+              12,
+              0,
+              12
+            ],
+            "width": 859,
+            "height": 488
+          }
+        },
+        "liyue_p6_yun_b": {
+          "liyue_p6_yun_b": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.40112,
+              0.50939,
+              0,
+              0.83191,
+              0,
+              1,
+              0.34142,
+              1,
+              0.76679,
+              0.78584,
+              1,
+              0.20563,
+              1,
+              0,
+              0.85261
+            ],
+            "triangles": [
+              5,
+              2,
+              3,
+              6,
+              7,
+              0,
+              1,
+              6,
+              0,
+              5,
+              1,
+              2,
+              4,
+              5,
+              3,
+              6,
+              1,
+              5
+            ],
+            "vertices": [
+              38.6,
+              56.24,
+              222.54,
+              314.74,
+              377.81,
+              422.5,
+              510.9,
+              403.49,
+              575.9,
+              309.83,
+              508.43,
+              186.93,
+              229.1,
+              -6.92,
+              107.59,
+              -43.17
+            ],
+            "hull": 8,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8,
+              10,
+              10,
+              12,
+              12,
+              14,
+              0,
+              14
+            ],
+            "width": 586,
+            "height": 268
+          }
+        },
+        "liyue_p6_yun_c": {
+          "liyue_p6_yun_c": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.44444,
+              0.29816,
+              0,
+              0.90061,
+              0,
+              1,
+              0.52444,
+              1,
+              1,
+              0.75828,
+              1,
+              0.35583,
+              0.58222,
+              0,
+              0.88889
+            ],
+            "triangles": [
+              6,
+              1,
+              2,
+              0,
+              1,
+              6,
+              7,
+              0,
+              6,
+              5,
+              6,
+              2,
+              5,
+              2,
+              3,
+              5,
+              3,
+              4
+            ],
+            "vertices": [
+              -40.71,
+              -54.53,
+              -303.15,
+              -67.79,
+              -766.06,
+              95.92,
+              -803.08,
+              234.17,
+              -767.4,
+              335.05,
+              -581.68,
+              269.37,
+              -303.78,
+              71.38,
+              -7.37,
+              39.74
+            ],
+            "hull": 8,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8,
+              10,
+              10,
+              12,
+              12,
+              14,
+              0,
+              14
+            ],
+            "width": 815,
+            "height": 225
+          }
+        },
+        "liyue_p6_yun_d": {
+          "liyue_p6_yun_d": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.21076,
+              0.36839,
+              0.24215,
+              0.5636,
+              0,
+              0.96537,
+              0,
+              1,
+              0.3139,
+              1,
+              0.77578,
+              0.69081,
+              1,
+              0.32305,
+              1,
+              0,
+              0.65919
+            ],
+            "triangles": [
+              8,
+              0,
+              1,
+              6,
+              3,
+              4,
+              7,
+              8,
+              1,
+              6,
+              2,
+              3,
+              5,
+              6,
+              4,
+              1,
+              2,
+              6,
+              7,
+              1,
+              6
+            ],
+            "vertices": [
+              13.2,
+              24.09,
+              247.28,
+              199.62,
+              335.61,
+              337.96,
+              586.17,
+              535.39,
+              651.1,
+              497.42,
+              714.84,
+              416.52,
+              552.95,
+              225.31,
+              323.6,
+              44.59,
+              75.09,
+              -54.46
+            ],
+            "hull": 9,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8,
+              10,
+              10,
+              12,
+              12,
+              14,
+              14,
+              16,
+              0,
+              16
+            ],
+            "width": 794,
+            "height": 223
+          }
+        },
+        "liyue_p6_yun_e": {
+          "liyue_p6_yun_e": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              715.16,
+              239.18,
+              72.73,
+              -70.08,
+              1.59,
+              77.69,
+              644.03,
+              386.95
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 713,
+            "height": 164
+          }
+        },
+        "liyue_p6_yun_f": {
+          "liyue_p6_yun_f": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.37989,
+              0.52957,
+              0,
+              0.96326,
+              0.07263,
+              1,
+              0.56425,
+              0.90233,
+              1,
+              0.3629,
+              1,
+              0,
+              0.75978
+            ],
+            "triangles": [
+              5,
+              6,
+              0,
+              1,
+              5,
+              0,
+              4,
+              1,
+              2,
+              4,
+              2,
+              3,
+              5,
+              1,
+              4
+            ],
+            "vertices": [
+              41.7,
+              32.4,
+              290.17,
+              206.2,
+              519.4,
+              284.86,
+              571.39,
+              210.96,
+              550.1,
+              118.21,
+              271.04,
+              5.39,
+              67.19,
+              -30.64
+            ],
+            "hull": 7,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8,
+              10,
+              10,
+              12,
+              0,
+              12
+            ],
+            "width": 558,
+            "height": 179
+          }
+        },
+        "liyue_p6_yun_g": {
+          "liyue_p6_yun_g": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.28996,
+              0.27572,
+              0.60223,
+              0.66922,
+              0.37918,
+              0.88493,
+              0,
+              1,
+              0,
+              0.99323,
+              0.46097,
+              0.51489,
+              1,
+              0.16742,
+              1,
+              0,
+              0.75465
+            ],
+            "triangles": [
+              5,
+              3,
+              4,
+              7,
+              8,
+              0,
+              1,
+              7,
+              0,
+              6,
+              1,
+              2,
+              5,
+              6,
+              2,
+              5,
+              2,
+              3,
+              7,
+              1,
+              6
+            ],
+            "vertices": [
+              -144.66,
+              51.65,
+              171.96,
+              39.87,
+              582.62,
+              198.15,
+              791.9,
+              352.18,
+              916.01,
+              381.39,
+              937.12,
+              258.97,
+              454.43,
+              -3.58,
+              79.66,
+              -91.78,
+              -116.02,
+              -70.03
+            ],
+            "hull": 9,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8,
+              10,
+              10,
+              12,
+              12,
+              14,
+              14,
+              16,
+              0,
+              16
+            ],
+            "width": 1108,
+            "height": 269
+          }
+        },
+        "liyue_p6_yun_h": {
+          "liyue_p6_yun_h": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              -513.48,
+              151.02,
+              362.97,
+              72.03,
+              345.92,
+              -117.2,
+              -530.53,
+              -38.22
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 880,
+            "height": 190
+          }
+        },
+        "liyue_p6_yun_hou": {
+          "liyue_p6_yun_hou": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              -197.04,
+              155.51,
+              239.54,
+              38.48,
+              192.16,
+              -138.28,
+              -244.43,
+              -21.25
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 452,
+            "height": 183
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "a": {
+      "slots": {
+        "liyue_p6_yun_a": {
+          "attachment": [
+            {
+              "name": "liyue_p6_yun_a"
+            }
+          ]
+        }
+      }
+    },
+    "b": {
+      "slots": {
+        "liyue_p6_yun_b": {
+          "attachment": [
+            {
+              "name": "liyue_p6_yun_b"
+            }
+          ]
+        }
+      }
+    },
+    "c": {
+      "slots": {
+        "liyue_p6_yun_c": {
+          "attachment": [
+            {
+              "name": "liyue_p6_yun_c"
+            }
+          ]
+        }
+      }
+    },
+    "d": {
+      "slots": {
+        "liyue_p6_yun_d": {
+          "attachment": [
+            {
+              "name": "liyue_p6_yun_d"
+            }
+          ]
+        }
+      }
+    },
+    "e": {
+      "slots": {
+        "liyue_p6_yun_e": {
+          "attachment": [
+            {
+              "name": "liyue_p6_yun_e"
+            }
+          ]
+        }
+      }
+    },
+    "f": {
+      "slots": {
+        "liyue_p6_yun_f": {
+          "attachment": [
+            {
+              "name": "liyue_p6_yun_f"
+            }
+          ]
+        }
+      }
+    },
+    "g": {
+      "slots": {
+        "liyue_p6_yun_g": {
+          "attachment": [
+            {
+              "name": "liyue_p6_yun_g"
+            }
+          ]
+        }
+      }
+    },
+    "h": {
+      "slots": {
+        "liyue_p6_yun_h": {
+          "attachment": [
+            {
+              "name": "liyue_p6_yun_h"
+            }
+          ]
+        }
+      }
+    },
+    "hou": {
+      "slots": {
+        "liyue_p6_yun_hou": {
+          "attachment": [
+            {
+              "name": "liyue_p6_yun_hou"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extra": {
+    "liyue_p6_yun_a": {
+      "rootBoneName": "liyue_p6_yun_a",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "a": {
+          "name": "a",
+          "mode": 3,
+          "moveXFreq": 12,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveYFreq": 10,
+          "moveYAmp": 8,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "liyue_p6_yun_b": {
+      "rootBoneName": "liyue_p6_yun_b",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "b": {
+          "name": "b",
+          "mode": 3,
+          "moveXFreq": 12,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": -4.587207530054273,
+          "moveXCenter": 0,
+          "moveYFreq": 10,
+          "moveYAmp": 8,
+          "moveYOctaves": 0,
+          "moveYDelay": -2.0561655835119423,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -2.791170487371784,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "liyue_p6_yun_c": {
+      "rootBoneName": "liyue_p6_yun_c",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "c": {
+          "name": "c",
+          "mode": 3,
+          "moveXFreq": 12,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": 0.8424091358116643,
+          "moveXCenter": 0,
+          "moveYFreq": 10,
+          "moveYAmp": 8,
+          "moveYOctaves": 0,
+          "moveYDelay": 5.19112414317897,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -4.286639496736268,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "liyue_p6_yun_d": {
+      "rootBoneName": "liyue_p6_yun_d",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "d": {
+          "name": "d",
+          "mode": 3,
+          "moveXFreq": 12,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": -6.088407613551245,
+          "moveXCenter": 0,
+          "moveYFreq": 10,
+          "moveYAmp": 8,
+          "moveYOctaves": 0,
+          "moveYDelay": -3.834997357764472,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 3.2565128992446506,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "liyue_p6_yun_e": {
+      "rootBoneName": "liyue_p6_yun_e",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 12,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": -1.4632397623675504,
+          "moveXCenter": 0,
+          "moveYFreq": 10,
+          "moveYAmp": 8,
+          "moveYOctaves": 0,
+          "moveYDelay": -4.926448336432622,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -4.896736922196014,
+          "scaleXCenter": 0
+        },
+        "f": {
+          "name": "f",
+          "mode": 0
+        },
+        "g": {
+          "name": "g",
+          "mode": 0
+        },
+        "h": {
+          "name": "h",
+          "mode": 0
+        },
+        "hou": {
+          "name": "hou",
+          "mode": 0
+        }
+      }
+    },
+    "liyue_p6_yun_f": {
+      "rootBoneName": "liyue_p6_yun_f",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "f": {
+          "name": "f",
+          "mode": 3,
+          "moveXFreq": 12,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": 4.372891463300209,
+          "moveXCenter": 0,
+          "moveYFreq": 10,
+          "moveYAmp": 8,
+          "moveYOctaves": 0,
+          "moveYDelay": 0.6088940292494446,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 3.5835805017000277,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "liyue_p6_yun_g": {
+      "rootBoneName": "liyue_p6_yun_g",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "g": {
+          "name": "g",
+          "mode": 3,
+          "moveXFreq": 12,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": -0.7890980291313116,
+          "moveXCenter": 0,
+          "moveYFreq": 10,
+          "moveYAmp": 8,
+          "moveYOctaves": 0,
+          "moveYDelay": 4.970292556865336,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -3.5423659464934993,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "liyue_p6_yun_h": {
+      "rootBoneName": "liyue_p6_yun_h",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "h": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 12,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": -5.577391013484791,
+          "moveXCenter": 0,
+          "moveYFreq": 10,
+          "moveYAmp": 8,
+          "moveYOctaves": 0,
+          "moveYDelay": 0.9249635360773443,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 3.2049679039523147,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "liyue_p6_yun_hou": {
+      "rootBoneName": "liyue_p6_yun_hou",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "hou": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 12,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": -5.358185036023488,
+          "moveXCenter": 0,
+          "moveYFreq": 10,
+          "moveYAmp": 8,
+          "moveYOctaves": 0,
+          "moveYDelay": 3.529037957826897,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 3.0305637783961696,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

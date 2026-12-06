@@ -1,0 +1,114 @@
+{
+  "skeleton": {
+    "hash": "vTnctmCoGk0",
+    "spine": "4.2.33",
+    "x": -582,
+    "y": -260.5,
+    "width": 1235,
+    "height": 444,
+    "images": "./mengde_bg_yun/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "mengde_bg_yun_a_",
+      "parent": "root",
+      "x": 190.5,
+      "y": -106.5
+    }
+  ],
+  "slots": [
+    {
+      "name": "mengde_bg_yun_a_",
+      "bone": "mengde_bg_yun_a_",
+      "attachment": "mengde_bg_yun_b_"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "mengde_bg_yun_a_": {
+          "mengde_bg_yun_a_": {
+            "x": -165,
+            "y": 49,
+            "width": 1110,
+            "height": 552
+          },
+          "mengde_bg_yun_b_": {
+            "x": -155,
+            "y": 68,
+            "width": 1235,
+            "height": 444
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "a": {
+      "slots": {
+        "mengde_bg_yun_a_": {
+          "attachment": [
+            {
+              "name": "mengde_bg_yun_b_"
+            }
+          ]
+        }
+      }
+    },
+    "b": {
+      "slots": {
+        "mengde_bg_yun_a_": {
+          "attachment": [
+            {
+              "name": "mengde_bg_yun_a_"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extra": {
+    "mengde_bg_yun_a_": {
+      "rootBoneName": "mengde_bg_yun_a_",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 20,
+          "moveXOctaves": 0,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveYFreq": 8,
+          "moveYAmp": 15,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0
+        },
+        "b": {
+          "name": "b",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 20,
+          "moveXOctaves": 0,
+          "moveXDelay": 4.2594720418437015,
+          "moveXCenter": 0,
+          "moveYFreq": 8,
+          "moveYAmp": 15,
+          "moveYOctaves": 0,
+          "moveYDelay": -0.8837053470717071,
+          "moveYCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "skeleton": {
+    "hash": "NyVhuX5R4Kg",
+    "spine": "4.2.33",
+    "x": -805.5,
+    "y": -177,
+    "width": 1611,
+    "height": 354,
+    "images": "./liyue_p7_dao/tex/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "a",
+      "parent": "root",
+      "length": 109.65,
+      "rotation": -17.23,
+      "x": -729.12,
+      "y": 125.42
+    },
+    {
+      "name": "b",
+      "parent": "root",
+      "length": 122.39,
+      "rotation": -12.99,
+      "x": -686.7,
+      "y": 124.27
+    },
+    {
+      "name": "f",
+      "parent": "root",
+      "rotation": -12.99,
+      "x": -381.71,
+      "y": 35.83
+    },
+    {
+      "name": "g",
+      "parent": "root",
+      "rotation": -12.99,
+      "x": -344.37,
+      "y": 25.09
+    },
+    {
+      "name": "c",
+      "parent": "root",
+      "rotation": -12.99,
+      "x": 13.25,
+      "y": -45.77
+    }
+  ],
+  "slots": [
+    {
+      "name": "a",
+      "bone": "a",
+      "attachment": "a"
+    },
+    {
+      "name": "b",
+      "bone": "b",
+      "attachment": "b"
+    },
+    {
+      "name": "c",
+      "bone": "c",
+      "attachment": "c"
+    },
+    {
+      "name": "d",
+      "bone": "root",
+      "attachment": "d"
+    },
+    {
+      "name": "e",
+      "bone": "root",
+      "attachment": "e"
+    },
+    {
+      "name": "f",
+      "bone": "f",
+      "attachment": "f"
+    },
+    {
+      "name": "g",
+      "bone": "g",
+      "attachment": "g"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "a": {
+          "a": {
+            "type": "mesh",
+            "uvs": [
+              0.03039,
+              0.26741,
+              0.07674,
+              0.46448,
+              0.57289,
+              0.82071,
+              0.55926,
+              0.41142,
+              0.11218,
+              0.01729
+            ],
+            "triangles": [
+              1,
+              0,
+              4,
+              1,
+              4,
+              3,
+              1,
+              3,
+              2
+            ],
+            "vertices": [
+              -55.49,
+              -7.5,
+              -31.54,
+              -27.3,
+              156.3,
+              -18.26,
+              135.52,
+              31.85,
+              -36.61,
+              32.93
+            ],
+            "hull": 5,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              0,
+              8
+            ],
+            "width": 367,
+            "height": 132
+          }
+        },
+        "b": {
+          "b": {
+            "type": "mesh",
+            "uvs": [
+              0.04287,
+              0.04694,
+              0,
+              0.55699,
+              0.90833,
+              0.9101,
+              0.97916,
+              0.53738
+            ],
+            "triangles": [
+              2,
+              1,
+              0,
+              3,
+              2,
+              0
+            ],
+            "vertices": [
+              -34.35,
+              23.82,
+              -32.09,
+              -29.05,
+              176.03,
+              -17.98,
+              183.08,
+              22.66
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 226,
+            "height": 102
+          }
+        },
+        "c": {
+          "c": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.37935,
+              0.59314,
+              1,
+              1,
+              1,
+              1,
+              0.54364,
+              0.154,
+              0,
+              0,
+              0
+            ],
+            "triangles": [
+              0,
+              5,
+              4,
+              1,
+              4,
+              3,
+              0,
+              4,
+              1,
+              1,
+              3,
+              2
+            ],
+            "vertices": [
+              -36,
+              -38.53,
+              470.05,
+              -26.21,
+              801.47,
+              50.27,
+              784.65,
+              123.2,
+              75.45,
+              51.04,
+              -49.99,
+              22.09
+            ],
+            "hull": 6,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8,
+              10,
+              0,
+              10
+            ],
+            "width": 836,
+            "height": 164
+          }
+        },
+        "d": {
+          "d": {
+            "x": -721.5,
+            "y": 130.5,
+            "width": 168,
+            "height": 93
+          }
+        },
+        "e": {
+          "e": {
+            "x": -505,
+            "y": 75.5,
+            "width": 335,
+            "height": 129
+          }
+        },
+        "f": {
+          "f": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              72.12,
+              -18.08,
+              -62.34,
+              -49.11,
+              -78.08,
+              19.1,
+              56.38,
+              50.13
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 138,
+            "height": 70
+          }
+        },
+        "g": {
+          "g": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              66.75,
+              -18.55,
+              -54.07,
+              -46.44,
+              -68.91,
+              17.87,
+              51.91,
+              45.76
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 124,
+            "height": 66
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  },
+  "extra": {
+    "c": {
+      "rootBoneName": "c",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 2,
+          "moveXAmp": 2,
+          "moveXOctaves": 0,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveXSeed": 8586,
+          "scaleXFreq": 3,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "a": {
+      "rootBoneName": "a",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 0.5,
+          "moveXAmp": 1,
+          "moveXOctaves": 0,
+          "moveXDelay": -4.446185403652362,
+          "moveXCenter": 0,
+          "moveXSeed": 8591.69150199313,
+          "scaleXFreq": 2,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -1.3637515347910087,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "b": {
+      "rootBoneName": "b",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 0.5,
+          "moveXAmp": 1,
+          "moveXOctaves": 0,
+          "moveXDelay": -1.7991128209307716,
+          "moveXCenter": 0,
+          "moveXSeed": 8590.156685717482,
+          "scaleXFreq": 2,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -0.823072689918104,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

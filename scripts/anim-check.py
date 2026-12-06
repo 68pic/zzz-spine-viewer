@@ -89,12 +89,42 @@ def official_runtime(path):
     return res.stdout.strip().splitlines()[-1]
 
 
+def genshin_runtime(slug, cache):
+    """Pinned runtime of the Genshin event page that played this skeleton (scripts/genshin-runtime.mjs)."""
+    if slug not in cache:
+        try:
+            res = subprocess.run(["node", os.path.join(HERE, "genshin-runtime.mjs"), "--event", slug], check=True,
+                                 capture_output=True, text=True)
+        except subprocess.CalledProcessError as e:
+            sys.stderr.write(e.stderr)
+            raise SystemExit(f"anim-check: no verified reference runtime for Genshin event {slug}")
+        cache[slug] = open(res.stdout.strip().splitlines()[-1], encoding="utf-8").read()
+    return cache[slug]
+
+
+def entry_query(ip_id, ch, v):
+    if ch.get("_event"):
+        return urllib.parse.urlencode({"ip": ip_id, "mode": "event", "event": ch["_event"], "model": v["id"]})
+    return urllib.parse.urlencode({"ip": ip_id, "character": ch["id"], "variant": v["id"]})
+
+
 def select_jobs(catalog, only, ip_filter):
+    """Character variants, then event models (ids `<event>` or `<event>/<model>` in --only)."""
     want = [x.strip() for x in only.split(",") if x.strip()]
     jobs, used = [], set()
     for ip in catalog["ips"]:
         if ip_filter and ip["id"] != ip_filter:
             continue
+        for ev in ip.get("events") or []:
+            for m in ev.get("models") or []:
+                hit = None
+                for w in want:
+                    if w == ev["id"] or w == f"{ev['id']}/{m['id']}":
+                        hit = w
+                if want and not hit:
+                    continue
+                used.add(hit)
+                jobs.append((ip["id"], {"id": "event-" + ev["id"], "_event": ev["id"]}, m))
         for ch in ip["characters"]:
             variants = ch.get("variants") or ch.get("sets") or []
             for v in variants:
@@ -124,7 +154,7 @@ def check_variant(page, base, ip_id, ch, v, args, fractions, official_src, page_
     runtime_urls = []
     page.on("response", lambda r: runtime_urls.append(r.url) if "spine-webgl@" in r.url else None)
     page.on("pageerror", lambda e: rec["errors"].append(str(e)))
-    q = urllib.parse.urlencode({"ip": ip_id, "character": ch["id"], "variant": v["id"]})
+    q = entry_query(ip_id, ch, v)
     page.goto(base + "index.html?" + q, wait_until="load", timeout=120000)
     page.wait_for_function(
         "typeof currentApp !== 'undefined' && currentApp && currentApp.skeleton && currentApp.character.jsonUrl === %s"
@@ -138,7 +168,8 @@ def check_variant(page, base, ip_id, ch, v, args, fractions, official_src, page_
     rec["viewerRuntime"] = next((x for x in vers if "*" not in x), vers[0] if vers else None)
 
     fail = rec["failures"]
-    if not info["duration"] > 0:
+    if not info["duration"] > 0 and any(d > 0 for _, d in info.get("animations") or []):
+        # A static pose is fine only when the skeleton has no moving animation at all.
         fail.append(f"animation {info['animName']!r} has zero duration")
     if v.get("animation") and info["animName"] != v["animation"]:
         fail.append(f"viewer plays {info['animName']!r}, catalog asks for {v['animation']!r}")
@@ -237,7 +268,8 @@ def main(argv=None):
         sys.stderr.write("anim-check: no variants selected\n")
         return 2
 
-    official_src = open(official_runtime(args.official), encoding="utf-8").read()
+    need_zzz = any(not (ip_id == "genshin" and (ch.get("_event") or v.get("event"))) for ip_id, ch, v in jobs)
+    official_src = open(official_runtime(args.official), encoding="utf-8").read() if need_zzz else ""
     page_src = open(os.path.join(HERE, "anim-check-page.js"), encoding="utf-8").read()
     print(f"anim-check: {len(jobs)} variant(s) at {', '.join(f'{f:.0%}' for f in fractions)} against {base}", flush=True)
 
@@ -247,20 +279,31 @@ def main(argv=None):
         browser = p.chromium.launch(headless=True, args=[
             "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--renderer-process-limit=1"])
         ctx = browser.new_context(viewport={"width": args.width, "height": args.height})
+        genshin_cache = {}
         for ip_id, ch, v in jobs:
-            page = ctx.new_page()
-            try:
-                rec = check_variant(page, base, ip_id, ch, v, args, fractions, official_src, page_src, frames_dir)
-            except Exception as e:  # noqa: BLE001
-                rec = {"ip": ip_id, "character": ch["id"], "variant": v["id"], "skeleton": v.get("skeleton"),
-                       "errors": [repr(e)], "failures": []}
-            page.close()
+            slug = ch.get("_event") or v.get("event")
+            ref_src = genshin_runtime(slug, genshin_cache) if (ip_id == "genshin" and slug) else official_src
+            for attempt in (1, 2):
+                # A busy machine can time out a load or screenshot; try once more before failing.
+                page = ctx.new_page()
+                page.set_default_timeout(120000)
+                try:
+                    rec = check_variant(page, base, ip_id, ch, v, args, fractions, ref_src, page_src, frames_dir)
+                    retry = False
+                except Exception as e:  # noqa: BLE001
+                    rec = {"ip": ip_id, "character": ch["id"], "variant": v["id"], "skeleton": v.get("skeleton"),
+                           "errors": [repr(e)], "failures": []}
+                    retry = "Timeout" in repr(e)
+                page.close()
+                if not retry:
+                    break
             if rec["errors"]:
                 rec["failures"].append("page error: " + rec["errors"][0][:300])
             rec["pass"] = not rec["failures"]
             results.append(rec)
             w = rec.get("worst", {})
             print(("PASS" if rec["pass"] else "FAIL"), f"{rec['character']}/{rec['variant']}", rec.get("dataVersion"),
+                  f"ref={rec.get('officialRuntime')}",
                   f"{rec.get('animName')} ({rec.get('duration', 0) or 0:.2f}s)",
                   "maxPos=%.4g" % w.get("maxPos", -1), "unpatchedMaxPos=%.4g" % rec.get("unpatched", {}).get("maxPos", -1),
                   "pixel=%.2f" % rec.get("pixelDiffMax", -1),
@@ -288,15 +331,15 @@ def main(argv=None):
 
 
 def write_table(results, path, max_pos):
-    lines = ["| character | variant | `skeleton.spine` | 4.1 `transform` bones | animation (s) | viewer runtime | "
+    lines = ["| character | variant | `skeleton.spine` | 4.1 `transform` bones | animation (s) | viewer runtime vs reference | "
              "viewer vs official max bone pos / mat | stock 4.2 (no normalise) vs official | max motion | pixel diff | result |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in results:
         w, u = r.get("worst", {}), r.get("unpatched", {})
         res = "PASS" if r["pass"] else "FAIL: " + "; ".join(r["failures"]).replace("|", "/")[:200]
-        lines.append("| {c} | {v} | {sv} | {lb} | {an} ({d:.2f}) | spine-webgl {vr} | {p:.3g} / {m:.2g} | {up:.3g}{ub} | {mo:.3g} | {px:.2f} | {res} |".format(
+        lines.append("| {c} | {v} | {sv} | {lb} | {an} ({d:.2f}) | spine-webgl {vr} vs {ref} | {p:.3g} / {m:.2g} | {up:.3g}{ub} | {mo:.3g} | {px:.2f} | {res} |".format(
             c=r["character"], v=r["variant"], sv=r.get("dataVersion"), lb=r.get("legacyBones"), an=r.get("animName"),
-            d=r.get("duration", 0) or 0, vr=r.get("viewerRuntime"), p=w.get("maxPos", -1), m=w.get("maxMat", -1),
+            d=r.get("duration", 0) or 0, vr=r.get("viewerRuntime"), ref=r.get("officialRuntime"), p=w.get("maxPos", -1), m=w.get("maxMat", -1),
             up=u.get("maxPos", -1), ub=f" ({u.get('worstBone')})" if u.get("maxPos", 0) > max_pos else "",
             mo=r.get("motion", -1), px=r.get("pixelDiffMax", -1), res=res))
     open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")

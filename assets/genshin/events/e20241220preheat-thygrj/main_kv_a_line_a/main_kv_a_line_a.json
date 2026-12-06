@@ -1,0 +1,182 @@
+{
+  "skeleton": {
+    "hash": "FLRzBEoWXP4",
+    "spine": "4.2.33",
+    "x": -722.26,
+    "y": -412.08,
+    "width": 1324.01,
+    "height": 1022.23
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "bone",
+      "parent": "root",
+      "x": -532.7,
+      "y": -23.34,
+      "scaleX": 0.155,
+      "scaleY": 0.155
+    },
+    {
+      "name": "放射线2",
+      "parent": "bone",
+      "length": 1383.7,
+      "rotation": -87.29,
+      "x": -429.7,
+      "y": 3117.05
+    },
+    {
+      "name": "放射线",
+      "parent": "bone",
+      "length": 2739.81,
+      "rotation": -104.68,
+      "x": 546.03,
+      "y": 3425.93
+    },
+    {
+      "name": "右侧放射线",
+      "parent": "bone",
+      "length": 5584.7,
+      "rotation": 19.71,
+      "x": 270,
+      "y": 436.28
+    }
+  ],
+  "slots": [
+    {
+      "name": "右侧放射线",
+      "bone": "右侧放射线",
+      "attachment": "右侧放射线"
+    },
+    {
+      "name": "放射线2",
+      "bone": "放射线2",
+      "attachment": "放射线2"
+    },
+    {
+      "name": "放射线",
+      "bone": "放射线",
+      "attachment": "放射线"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "右侧放射线": {
+          "右侧放射线": {
+            "x": 3590.55,
+            "y": -911.38,
+            "rotation": -19.71,
+            "width": 6723,
+            "height": 6595,
+            "scaleX": 7.142857142857142,
+            "scaleY": 7.142857142857142
+          }
+        },
+        "放射线": {
+          "放射线": {
+            "x": 1051.86,
+            "y": 21.34,
+            "rotation": 104.68,
+            "width": 3046,
+            "height": 3172,
+            "scaleX": 7.142857142857142,
+            "scaleY": 7.142857142857142
+          }
+        },
+        "放射线2": {
+          "放射线2": {
+            "x": 837.55,
+            "y": -8.92,
+            "rotation": 87.29,
+            "width": 282,
+            "height": 1562,
+            "scaleX": 7.142857142857142,
+            "scaleY": 7.142857142857142
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  },
+  "extra": {
+    "放射线": {
+      "rootBoneName": "放射线",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveYFreq": 3,
+          "moveYAmp": 2.5,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 23,
+          "scaleXFreq": 3,
+          "scaleXAmp": 0.01,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "放射线2": {
+      "rootBoneName": "放射线2",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveYFreq": 3,
+          "moveYAmp": 2.5,
+          "moveYOctaves": 0,
+          "moveYDelay": -4.20801344918417,
+          "moveYCenter": 0,
+          "scaleXFreq": 3,
+          "scaleXAmp": 0.01,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 4.17435415014331,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "右侧放射线": {
+      "rootBoneName": "右侧放射线",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveYFreq": 3,
+          "moveYAmp": 2.5,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 74,
+          "scaleXFreq": 3,
+          "scaleXAmp": 0.03,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

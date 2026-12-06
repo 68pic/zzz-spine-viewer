@@ -1,0 +1,14 @@
+loading_star_b.webp
+size:252,356
+filter:Linear,Linear
+scale:0.35
+b1
+bounds:0,0,211,137
+rotate:180
+b2
+bounds:0,50,216,140
+b3
+bounds:0,228,252,128
+offsets:1,2,254,132
+b4
+bounds:0,100,251,126

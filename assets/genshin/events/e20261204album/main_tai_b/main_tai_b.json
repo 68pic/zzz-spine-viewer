@@ -1,0 +1,125 @@
+{
+  "skeleton": {
+    "hash": "3vDC+RUaDFA",
+    "spine": "4.2.43",
+    "x": -168.26,
+    "y": -357.81,
+    "width": 335.16,
+    "height": 722.51
+  },
+  "bones": [
+    {
+      "name": "root",
+      "scaleX": 0.245,
+      "scaleY": 0.245
+    },
+    {
+      "name": "bone2",
+      "parent": "root",
+      "y": 32.01
+    },
+    {
+      "name": "bone",
+      "parent": "bone2",
+      "x": -155.53,
+      "y": 384.97
+    }
+  ],
+  "slots": [
+    {
+      "name": "轮_边",
+      "bone": "bone",
+      "attachment": "轮_边"
+    },
+    {
+      "name": "树",
+      "bone": "bone2",
+      "attachment": "树"
+    },
+    {
+      "name": "轮",
+      "bone": "bone",
+      "attachment": "轮"
+    },
+    {
+      "name": "建筑",
+      "bone": "bone2",
+      "attachment": "建筑"
+    },
+    {
+      "name": "底",
+      "bone": "root",
+      "attachment": "底"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "底": {
+          "底": {
+            "x": -2.8,
+            "y": -620.46,
+            "width": 1368,
+            "height": 1680
+          }
+        },
+        "建筑": {
+          "建筑": {
+            "x": -155.29,
+            "y": 430.54,
+            "width": 583,
+            "height": 528
+          }
+        },
+        "树": {
+          "树": {
+            "x": 112.21,
+            "y": 803.54,
+            "width": 1130,
+            "height": 1306
+          }
+        },
+        "轮": {
+          "轮": {
+            "x": -0.26,
+            "y": -3.93,
+            "width": 522,
+            "height": 523
+          }
+        },
+        "轮_边": {
+          "轮_边": {
+            "x": -0.26,
+            "y": -3.93,
+            "width": 528,
+            "height": 529
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  },
+  "extra": {
+    "bone": {
+      "rootBoneName": "bone",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "rotateSpeed": 0.05
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

@@ -1,0 +1,4868 @@
+{
+  "skeleton": {
+    "hash": "eusVzJhLs4Q",
+    "spine": "4.2.36",
+    "x": 201.68,
+    "y": -954.59,
+    "width": 701.34,
+    "height": 622.59
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "card_a",
+      "parent": "root",
+      "rotation": 20.46,
+      "x": -73.83,
+      "y": 252.72
+    },
+    {
+      "name": "card2",
+      "parent": "card_a",
+      "y": -1135.7,
+      "scaleX": -1
+    },
+    {
+      "name": "cardr2",
+      "parent": "card2",
+      "x": -80
+    },
+    {
+      "name": "cardl2",
+      "parent": "card2",
+      "x": 80
+    },
+    {
+      "name": "card_yy2",
+      "parent": "card_a",
+      "x": 8.83,
+      "y": -1146.65
+    },
+    {
+      "name": "card_a2",
+      "parent": "root",
+      "rotation": 25.51,
+      "x": -73.83,
+      "y": 252.72
+    },
+    {
+      "name": "card3",
+      "parent": "card_a2",
+      "y": -1135.7,
+      "scaleX": -1
+    },
+    {
+      "name": "cardr3",
+      "parent": "card3",
+      "x": -80
+    },
+    {
+      "name": "cardl3",
+      "parent": "card3",
+      "x": 80
+    },
+    {
+      "name": "card_yy3",
+      "parent": "card_a2",
+      "x": 8.83,
+      "y": -1146.65
+    },
+    {
+      "name": "card_a3",
+      "parent": "root",
+      "rotation": 30.27,
+      "x": -73.83,
+      "y": 252.72
+    },
+    {
+      "name": "card4",
+      "parent": "card_a3",
+      "y": -1135.7,
+      "scaleX": -1
+    },
+    {
+      "name": "cardr4",
+      "parent": "card4",
+      "x": -80
+    },
+    {
+      "name": "cardl4",
+      "parent": "card4",
+      "x": 80
+    },
+    {
+      "name": "card_yy4",
+      "parent": "card_a3",
+      "x": 8.83,
+      "y": -1146.65
+    },
+    {
+      "name": "card_a4",
+      "parent": "root",
+      "rotation": 35.79,
+      "x": -73.83,
+      "y": 252.72
+    },
+    {
+      "name": "card5",
+      "parent": "card_a4",
+      "y": -1135.7,
+      "scaleX": -1
+    },
+    {
+      "name": "cardr5",
+      "parent": "card5",
+      "x": -80
+    },
+    {
+      "name": "cardl5",
+      "parent": "card5",
+      "x": 80
+    },
+    {
+      "name": "card_yy5",
+      "parent": "card_a4",
+      "x": 8.83,
+      "y": -1146.65
+    },
+    {
+      "name": "card_a5",
+      "parent": "root",
+      "rotation": 41.49,
+      "x": -73.83,
+      "y": 252.72
+    },
+    {
+      "name": "card6",
+      "parent": "card_a5",
+      "y": -1135.7,
+      "scaleX": -1
+    },
+    {
+      "name": "cardr6",
+      "parent": "card6",
+      "x": -80
+    },
+    {
+      "name": "cardl6",
+      "parent": "card6",
+      "x": 80
+    },
+    {
+      "name": "card_yy6",
+      "parent": "card_a5",
+      "x": 8.83,
+      "y": -1146.65
+    },
+    {
+      "name": "card_a6",
+      "parent": "root",
+      "rotation": 46.32,
+      "x": -73.83,
+      "y": 252.72
+    },
+    {
+      "name": "card7",
+      "parent": "card_a6",
+      "y": -1135.7,
+      "scaleX": -1
+    },
+    {
+      "name": "cardr7",
+      "parent": "card7",
+      "x": -80
+    },
+    {
+      "name": "cardl7",
+      "parent": "card7",
+      "x": 80
+    },
+    {
+      "name": "card_yy7",
+      "parent": "card_a6",
+      "x": 8.83,
+      "y": -1146.65
+    },
+    {
+      "name": "bone",
+      "parent": "root",
+      "x": -58.66,
+      "y": 153.42
+    },
+    {
+      "name": "手",
+      "parent": "bone",
+      "length": 157.88,
+      "rotation": -26.01,
+      "x": 768.95,
+      "y": -520.04
+    }
+  ],
+  "slots": [
+    {
+      "name": "card_yy2",
+      "bone": "card_yy2",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy8",
+      "bone": "card_yy2",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy3",
+      "bone": "card_yy3",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy9",
+      "bone": "card_yy3",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy4",
+      "bone": "card_yy4",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy10",
+      "bone": "card_yy4",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy5",
+      "bone": "card_yy5",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy11",
+      "bone": "card_yy5",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy6",
+      "bone": "card_yy6",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy12",
+      "bone": "card_yy6",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy7",
+      "bone": "card_yy7",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_yy13",
+      "bone": "card_yy7",
+      "attachment": "card_yy"
+    },
+    {
+      "name": "card_a2",
+      "bone": "card2",
+      "attachment": "card_f"
+    },
+    {
+      "name": "card_a3",
+      "bone": "card3",
+      "attachment": "card_f"
+    },
+    {
+      "name": "card_a4",
+      "bone": "card4",
+      "attachment": "card_f"
+    },
+    {
+      "name": "card_a5",
+      "bone": "card5",
+      "attachment": "card_f"
+    },
+    {
+      "name": "card_a6",
+      "bone": "card6",
+      "attachment": "card_f"
+    },
+    {
+      "name": "card_a7",
+      "bone": "card7",
+      "attachment": "card_f"
+    },
+    {
+      "name": "卡背2",
+      "bone": "card2",
+      "attachment": "卡背"
+    },
+    {
+      "name": "卡背3",
+      "bone": "card3",
+      "attachment": "卡背"
+    },
+    {
+      "name": "卡背4",
+      "bone": "card4",
+      "attachment": "卡背"
+    },
+    {
+      "name": "卡背5",
+      "bone": "card5",
+      "attachment": "卡背"
+    },
+    {
+      "name": "卡背6",
+      "bone": "card6",
+      "attachment": "卡背"
+    },
+    {
+      "name": "卡背7",
+      "bone": "card7",
+      "attachment": "卡背"
+    },
+    {
+      "name": "手",
+      "bone": "手",
+      "attachment": "手"
+    }
+  ],
+  "transform": [
+    {
+      "name": "card2",
+      "order": 6,
+      "bones": [
+        "card_yy2"
+      ],
+      "target": "card2",
+      "local": true,
+      "mixRotate": 0,
+      "mixX": 0,
+      "mixShearY": 0
+    },
+    {
+      "name": "card3",
+      "order": 8,
+      "bones": [
+        "card_yy3"
+      ],
+      "target": "card3",
+      "local": true,
+      "mixRotate": 0,
+      "mixX": 0,
+      "mixShearY": 0
+    },
+    {
+      "name": "card4",
+      "order": 7,
+      "bones": [
+        "card_yy4"
+      ],
+      "target": "card4",
+      "local": true,
+      "mixRotate": 0,
+      "mixX": 0,
+      "mixShearY": 0
+    },
+    {
+      "name": "card5",
+      "order": 9,
+      "bones": [
+        "card_yy5"
+      ],
+      "target": "card5",
+      "local": true,
+      "mixRotate": 0,
+      "mixX": 0,
+      "mixShearY": 0
+    },
+    {
+      "name": "card6",
+      "order": 10,
+      "bones": [
+        "card_yy6"
+      ],
+      "target": "card6",
+      "local": true,
+      "mixRotate": 0,
+      "mixX": 0,
+      "mixShearY": 0
+    },
+    {
+      "name": "card7",
+      "order": 11,
+      "bones": [
+        "card_yy7"
+      ],
+      "target": "card7",
+      "local": true,
+      "mixRotate": 0,
+      "mixX": 0,
+      "mixShearY": 0
+    },
+    {
+      "name": "cardl2",
+      "order": 5,
+      "bones": [
+        "cardr2"
+      ],
+      "target": "cardl2",
+      "local": true,
+      "x": -160,
+      "mixRotate": 0,
+      "mixX": -1,
+      "mixScaleX": -1,
+      "mixShearY": 0
+    },
+    {
+      "name": "cardl3",
+      "order": 4,
+      "bones": [
+        "cardr3"
+      ],
+      "target": "cardl3",
+      "local": true,
+      "x": -160,
+      "mixRotate": 0,
+      "mixX": -1,
+      "mixScaleX": -1,
+      "mixShearY": 0
+    },
+    {
+      "name": "cardl4",
+      "order": 3,
+      "bones": [
+        "cardr4"
+      ],
+      "target": "cardl4",
+      "local": true,
+      "x": -160,
+      "mixRotate": 0,
+      "mixX": -1,
+      "mixScaleX": -1,
+      "mixShearY": 0
+    },
+    {
+      "name": "cardl5",
+      "order": 2,
+      "bones": [
+        "cardr5"
+      ],
+      "target": "cardl5",
+      "local": true,
+      "x": -160,
+      "mixRotate": 0,
+      "mixX": -1,
+      "mixScaleX": -1,
+      "mixShearY": 0
+    },
+    {
+      "name": "cardl6",
+      "order": 1,
+      "bones": [
+        "cardr6"
+      ],
+      "target": "cardl6",
+      "local": true,
+      "x": -160,
+      "mixRotate": 0,
+      "mixX": -1,
+      "mixScaleX": -1,
+      "mixShearY": 0
+    },
+    {
+      "name": "cardl7",
+      "bones": [
+        "cardr7"
+      ],
+      "target": "cardl7",
+      "local": true,
+      "x": -160,
+      "mixRotate": 0,
+      "mixX": -1,
+      "mixScaleX": -1,
+      "mixShearY": 0
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "card_a2": {
+          "card_a": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              4,
+              5,
+              -112,
+              1,
+              1,
+              3,
+              -5,
+              -112,
+              1,
+              1,
+              3,
+              -5,
+              112,
+              1,
+              1,
+              4,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_b": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              4,
+              6,
+              -113,
+              1,
+              1,
+              3,
+              -5,
+              -113,
+              1,
+              1,
+              3,
+              -5,
+              112,
+              1,
+              1,
+              4,
+              6,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_c": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              4,
+              5,
+              -113,
+              1,
+              1,
+              3,
+              -5,
+              -113,
+              1,
+              1,
+              3,
+              -5,
+              112,
+              1,
+              1,
+              4,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_d": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              4,
+              5,
+              -113,
+              1,
+              1,
+              3,
+              -5,
+              -113,
+              1,
+              1,
+              3,
+              -5,
+              112,
+              1,
+              1,
+              4,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_e": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              4,
+              5,
+              -113,
+              1,
+              1,
+              3,
+              -5,
+              -113,
+              1,
+              1,
+              3,
+              -5,
+              113,
+              1,
+              1,
+              4,
+              5,
+              113,
+              1
+            ],
+            "hull": 4
+          },
+          "card_f": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              4,
+              6,
+              -113,
+              1,
+              1,
+              3,
+              -5,
+              -113,
+              1,
+              1,
+              3,
+              -5,
+              113,
+              1,
+              1,
+              4,
+              6,
+              113,
+              1
+            ],
+            "hull": 4
+          }
+        },
+        "card_a3": {
+          "card_a": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              9,
+              5,
+              -112,
+              1,
+              1,
+              8,
+              -5,
+              -112,
+              1,
+              1,
+              8,
+              -5,
+              112,
+              1,
+              1,
+              9,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_b": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              9,
+              6,
+              -113,
+              1,
+              1,
+              8,
+              -5,
+              -113,
+              1,
+              1,
+              8,
+              -5,
+              112,
+              1,
+              1,
+              9,
+              6,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_c": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              9,
+              5,
+              -113,
+              1,
+              1,
+              8,
+              -5,
+              -113,
+              1,
+              1,
+              8,
+              -5,
+              112,
+              1,
+              1,
+              9,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_d": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              9,
+              5,
+              -113,
+              1,
+              1,
+              8,
+              -5,
+              -113,
+              1,
+              1,
+              8,
+              -5,
+              112,
+              1,
+              1,
+              9,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_e": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              9,
+              5,
+              -113,
+              1,
+              1,
+              8,
+              -5,
+              -113,
+              1,
+              1,
+              8,
+              -5,
+              113,
+              1,
+              1,
+              9,
+              5,
+              113,
+              1
+            ],
+            "hull": 4
+          },
+          "card_f": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              9,
+              6,
+              -113,
+              1,
+              1,
+              8,
+              -5,
+              -113,
+              1,
+              1,
+              8,
+              -5,
+              113,
+              1,
+              1,
+              9,
+              6,
+              113,
+              1
+            ],
+            "hull": 4
+          }
+        },
+        "card_a4": {
+          "card_a": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              14,
+              5,
+              -112,
+              1,
+              1,
+              13,
+              -5,
+              -112,
+              1,
+              1,
+              13,
+              -5,
+              112,
+              1,
+              1,
+              14,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_b": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              14,
+              6,
+              -113,
+              1,
+              1,
+              13,
+              -5,
+              -113,
+              1,
+              1,
+              13,
+              -5,
+              112,
+              1,
+              1,
+              14,
+              6,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_c": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              14,
+              5,
+              -113,
+              1,
+              1,
+              13,
+              -5,
+              -113,
+              1,
+              1,
+              13,
+              -5,
+              112,
+              1,
+              1,
+              14,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_d": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              14,
+              5,
+              -113,
+              1,
+              1,
+              13,
+              -5,
+              -113,
+              1,
+              1,
+              13,
+              -5,
+              112,
+              1,
+              1,
+              14,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_e": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              14,
+              5,
+              -113,
+              1,
+              1,
+              13,
+              -5,
+              -113,
+              1,
+              1,
+              13,
+              -5,
+              113,
+              1,
+              1,
+              14,
+              5,
+              113,
+              1
+            ],
+            "hull": 4
+          },
+          "card_f": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              14,
+              6,
+              -113,
+              1,
+              1,
+              13,
+              -5,
+              -113,
+              1,
+              1,
+              13,
+              -5,
+              113,
+              1,
+              1,
+              14,
+              6,
+              113,
+              1
+            ],
+            "hull": 4
+          }
+        },
+        "card_a5": {
+          "card_a": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              19,
+              5,
+              -112,
+              1,
+              1,
+              18,
+              -5,
+              -112,
+              1,
+              1,
+              18,
+              -5,
+              112,
+              1,
+              1,
+              19,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_b": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              19,
+              6,
+              -113,
+              1,
+              1,
+              18,
+              -5,
+              -113,
+              1,
+              1,
+              18,
+              -5,
+              112,
+              1,
+              1,
+              19,
+              6,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_c": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              19,
+              5,
+              -113,
+              1,
+              1,
+              18,
+              -5,
+              -113,
+              1,
+              1,
+              18,
+              -5,
+              112,
+              1,
+              1,
+              19,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_d": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              19,
+              5,
+              -113,
+              1,
+              1,
+              18,
+              -5,
+              -113,
+              1,
+              1,
+              18,
+              -5,
+              112,
+              1,
+              1,
+              19,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_e": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              19,
+              5,
+              -113,
+              1,
+              1,
+              18,
+              -5,
+              -113,
+              1,
+              1,
+              18,
+              -5,
+              113,
+              1,
+              1,
+              19,
+              5,
+              113,
+              1
+            ],
+            "hull": 4
+          },
+          "card_f": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              19,
+              6,
+              -113,
+              1,
+              1,
+              18,
+              -5,
+              -113,
+              1,
+              1,
+              18,
+              -5,
+              113,
+              1,
+              1,
+              19,
+              6,
+              113,
+              1
+            ],
+            "hull": 4
+          }
+        },
+        "card_a6": {
+          "card_a": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              24,
+              5,
+              -112,
+              1,
+              1,
+              23,
+              -5,
+              -112,
+              1,
+              1,
+              23,
+              -5,
+              112,
+              1,
+              1,
+              24,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_b": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              24,
+              6,
+              -113,
+              1,
+              1,
+              23,
+              -5,
+              -113,
+              1,
+              1,
+              23,
+              -5,
+              112,
+              1,
+              1,
+              24,
+              6,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_c": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              24,
+              5,
+              -113,
+              1,
+              1,
+              23,
+              -5,
+              -113,
+              1,
+              1,
+              23,
+              -5,
+              112,
+              1,
+              1,
+              24,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_d": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              24,
+              5,
+              -113,
+              1,
+              1,
+              23,
+              -5,
+              -113,
+              1,
+              1,
+              23,
+              -5,
+              112,
+              1,
+              1,
+              24,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_e": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              24,
+              5,
+              -113,
+              1,
+              1,
+              23,
+              -5,
+              -113,
+              1,
+              1,
+              23,
+              -5,
+              113,
+              1,
+              1,
+              24,
+              5,
+              113,
+              1
+            ],
+            "hull": 4
+          },
+          "card_f": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              24,
+              6,
+              -113,
+              1,
+              1,
+              23,
+              -5,
+              -113,
+              1,
+              1,
+              23,
+              -5,
+              113,
+              1,
+              1,
+              24,
+              6,
+              113,
+              1
+            ],
+            "hull": 4
+          }
+        },
+        "card_a7": {
+          "card_a": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              29,
+              5,
+              -112,
+              1,
+              1,
+              28,
+              -5,
+              -112,
+              1,
+              1,
+              28,
+              -5,
+              112,
+              1,
+              1,
+              29,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_b": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              29,
+              6,
+              -113,
+              1,
+              1,
+              28,
+              -5,
+              -113,
+              1,
+              1,
+              28,
+              -5,
+              112,
+              1,
+              1,
+              29,
+              6,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_c": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              29,
+              5,
+              -113,
+              1,
+              1,
+              28,
+              -5,
+              -113,
+              1,
+              1,
+              28,
+              -5,
+              112,
+              1,
+              1,
+              29,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_d": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              29,
+              5,
+              -113,
+              1,
+              1,
+              28,
+              -5,
+              -113,
+              1,
+              1,
+              28,
+              -5,
+              112,
+              1,
+              1,
+              29,
+              5,
+              112,
+              1
+            ],
+            "hull": 4
+          },
+          "card_e": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              29,
+              5,
+              -113,
+              1,
+              1,
+              28,
+              -5,
+              -113,
+              1,
+              1,
+              28,
+              -5,
+              113,
+              1,
+              1,
+              29,
+              5,
+              113,
+              1
+            ],
+            "hull": 4
+          },
+          "card_f": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              1,
+              29,
+              6,
+              -113,
+              1,
+              1,
+              28,
+              -5,
+              -113,
+              1,
+              1,
+              28,
+              -5,
+              113,
+              1,
+              1,
+              29,
+              6,
+              113,
+              1
+            ],
+            "hull": 4
+          }
+        },
+        "card_yy2": {
+          "card_yy": {
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy3": {
+          "card_yy": {
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy4": {
+          "card_yy": {
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy5": {
+          "card_yy": {
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy6": {
+          "card_yy": {
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy7": {
+          "card_yy": {
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy8": {
+          "card_yy": {
+            "scaleX": -1,
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy9": {
+          "card_yy": {
+            "scaleX": -1,
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy10": {
+          "card_yy": {
+            "scaleX": -1,
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy11": {
+          "card_yy": {
+            "scaleX": -1,
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy12": {
+          "card_yy": {
+            "scaleX": -1,
+            "width": 173,
+            "height": 226
+          }
+        },
+        "card_yy13": {
+          "card_yy": {
+            "scaleX": -1,
+            "width": 173,
+            "height": 226
+          }
+        },
+        "卡背2": {
+          "卡背": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              2,
+              4,
+              -167,
+              -115.44,
+              0.8203,
+              3,
+              -7,
+              -115.44,
+              0.1797,
+              2,
+              4,
+              7,
+              -115.44,
+              0.1752,
+              3,
+              167,
+              -115.44,
+              0.8248,
+              2,
+              4,
+              7,
+              114.56,
+              0.17749,
+              3,
+              167,
+              114.56,
+              0.82251,
+              2,
+              4,
+              -167,
+              114.56,
+              0.82182,
+              3,
+              -7,
+              114.56,
+              0.17818
+            ],
+            "hull": 4
+          }
+        },
+        "卡背3": {
+          "卡背": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              2,
+              9,
+              -167,
+              -115.44,
+              0.8203,
+              8,
+              -7,
+              -115.44,
+              0.1797,
+              2,
+              9,
+              7,
+              -115.44,
+              0.1752,
+              8,
+              167,
+              -115.44,
+              0.8248,
+              2,
+              9,
+              7,
+              114.56,
+              0.17749,
+              8,
+              167,
+              114.56,
+              0.82251,
+              2,
+              9,
+              -167,
+              114.56,
+              0.82182,
+              8,
+              -7,
+              114.56,
+              0.17818
+            ],
+            "hull": 4
+          }
+        },
+        "卡背4": {
+          "卡背": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              2,
+              14,
+              -167,
+              -115.44,
+              0.8203,
+              13,
+              -7,
+              -115.44,
+              0.1797,
+              2,
+              14,
+              7,
+              -115.44,
+              0.1752,
+              13,
+              167,
+              -115.44,
+              0.8248,
+              2,
+              14,
+              7,
+              114.56,
+              0.17749,
+              13,
+              167,
+              114.56,
+              0.82251,
+              2,
+              14,
+              -167,
+              114.56,
+              0.82182,
+              13,
+              -7,
+              114.56,
+              0.17818
+            ],
+            "hull": 4
+          }
+        },
+        "卡背5": {
+          "卡背": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              2,
+              19,
+              -167,
+              -115.44,
+              0.8203,
+              18,
+              -7,
+              -115.44,
+              0.1797,
+              2,
+              19,
+              7,
+              -115.44,
+              0.1752,
+              18,
+              167,
+              -115.44,
+              0.8248,
+              2,
+              19,
+              7,
+              114.56,
+              0.17749,
+              18,
+              167,
+              114.56,
+              0.82251,
+              2,
+              19,
+              -167,
+              114.56,
+              0.82182,
+              18,
+              -7,
+              114.56,
+              0.17818
+            ],
+            "hull": 4
+          }
+        },
+        "卡背6": {
+          "卡背": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              2,
+              24,
+              -167,
+              -115.44,
+              0.8203,
+              23,
+              -7,
+              -115.44,
+              0.1797,
+              2,
+              24,
+              7,
+              -115.44,
+              0.1752,
+              23,
+              167,
+              -115.44,
+              0.8248,
+              2,
+              24,
+              7,
+              114.56,
+              0.17749,
+              23,
+              167,
+              114.56,
+              0.82251,
+              2,
+              24,
+              -167,
+              114.56,
+              0.82182,
+              23,
+              -7,
+              114.56,
+              0.17818
+            ],
+            "hull": 4
+          }
+        },
+        "卡背7": {
+          "卡背": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              2,
+              29,
+              -167,
+              -115.44,
+              0.8203,
+              28,
+              -7,
+              -115.44,
+              0.1797,
+              2,
+              29,
+              7,
+              -115.44,
+              0.1752,
+              28,
+              167,
+              -115.44,
+              0.8248,
+              2,
+              29,
+              7,
+              114.56,
+              0.17749,
+              28,
+              167,
+              114.56,
+              0.82251,
+              2,
+              29,
+              -167,
+              114.56,
+              0.82182,
+              28,
+              -7,
+              114.56,
+              0.17818
+            ],
+            "hull": 4
+          }
+        },
+        "手": {
+          "手": {
+            "x": 104.11,
+            "y": -1.92,
+            "rotation": 26.01,
+            "width": 170,
+            "height": 164
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "a": {
+      "slots": {
+        "card_a2": {
+          "attachment": [
+            {
+              "name": "card_a"
+            }
+          ]
+        },
+        "card_a3": {
+          "attachment": [
+            {
+              "name": "card_b"
+            }
+          ]
+        },
+        "card_a4": {
+          "attachment": [
+            {
+              "name": "card_c"
+            }
+          ]
+        },
+        "card_a5": {
+          "attachment": [
+            {
+              "name": "card_d"
+            }
+          ]
+        },
+        "card_a6": {
+          "attachment": [
+            {
+              "name": "card_e"
+            }
+          ]
+        },
+        "card_a7": {
+          "attachment": [
+            {
+              "name": "card_f"
+            }
+          ]
+        }
+      },
+      "bones": {
+        "card_a": {
+          "rotate": [
+            {
+              "value": -8.47
+            }
+          ]
+        },
+        "card_a2": {
+          "rotate": [
+            {
+              "value": -13.44
+            }
+          ]
+        },
+        "card_a3": {
+          "rotate": [
+            {
+              "value": -18.2
+            }
+          ]
+        },
+        "card_a4": {
+          "rotate": [
+            {
+              "value": -23.68
+            }
+          ]
+        },
+        "card_a5": {
+          "rotate": [
+            {
+              "value": -29.32
+            }
+          ]
+        },
+        "card_a6": {
+          "rotate": [
+            {
+              "value": -34.21
+            }
+          ]
+        },
+        "bone": {
+          "rotate": [
+            {
+              "value": -46.66
+            }
+          ]
+        },
+        "card7": {
+          "scale": [
+            {}
+          ]
+        },
+        "card6": {
+          "scale": [
+            {}
+          ]
+        },
+        "card5": {
+          "scale": [
+            {}
+          ]
+        },
+        "card4": {
+          "scale": [
+            {}
+          ]
+        },
+        "card3": {
+          "scale": [
+            {}
+          ]
+        },
+        "card2": {
+          "scale": [
+            {}
+          ]
+        },
+        "cardl2": {
+          "scale": [
+            {}
+          ]
+        },
+        "cardl3": {
+          "scale": [
+            {}
+          ]
+        },
+        "cardl4": {
+          "scale": [
+            {}
+          ]
+        },
+        "cardl5": {
+          "scale": [
+            {}
+          ]
+        },
+        "cardl6": {
+          "scale": [
+            {}
+          ]
+        },
+        "cardl7": {
+          "scale": [
+            {}
+          ]
+        }
+      },
+      "drawOrder": [
+        {}
+      ]
+    },
+    "b": {
+      "slots": {
+        "card_a2": {
+          "attachment": [
+            {
+              "name": "card_a"
+            },
+            {
+              "time": 3.8667,
+              "name": "card_f"
+            }
+          ]
+        },
+        "card_a3": {
+          "attachment": [
+            {
+              "name": "card_b"
+            },
+            {
+              "time": 3.8667,
+              "name": "card_a"
+            }
+          ]
+        },
+        "card_a4": {
+          "attachment": [
+            {
+              "name": "card_c"
+            },
+            {
+              "time": 3.8667,
+              "name": "card_e"
+            }
+          ]
+        },
+        "card_a5": {
+          "attachment": [
+            {
+              "name": "card_d"
+            },
+            {
+              "time": 3.8667,
+              "name": "card_b"
+            }
+          ]
+        },
+        "card_a6": {
+          "attachment": [
+            {
+              "name": "card_e"
+            },
+            {
+              "time": 3.8667,
+              "name": "card_d"
+            }
+          ]
+        },
+        "card_a7": {
+          "attachment": [
+            {
+              "time": 3.8667,
+              "name": "card_c"
+            }
+          ]
+        }
+      },
+      "bones": {
+        "card_a": {
+          "rotate": [
+            {
+              "value": -8.47,
+              "curve": [
+                0.178,
+                -8.47,
+                0.356,
+                0
+              ]
+            },
+            {
+              "time": 0.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.3667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 5.7667,
+              "curve": [
+                5.922,
+                -2.82,
+                6.078,
+                -8.47
+              ]
+            },
+            {
+              "time": 6.2333,
+              "value": -8.47
+            }
+          ]
+        },
+        "card_a2": {
+          "rotate": [
+            {
+              "value": -13.44,
+              "curve": [
+                0.178,
+                -13.44,
+                0.356,
+                0
+              ]
+            },
+            {
+              "time": 0.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.3667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 5.7667,
+              "curve": [
+                5.922,
+                -4.48,
+                6.078,
+                -13.44
+              ]
+            },
+            {
+              "time": 6.2333,
+              "value": -13.44
+            }
+          ]
+        },
+        "card_a3": {
+          "rotate": [
+            {
+              "value": -18.2,
+              "curve": [
+                0.178,
+                -18.2,
+                0.356,
+                0
+              ]
+            },
+            {
+              "time": 0.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.3667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 5.7667,
+              "curve": [
+                5.922,
+                -6.07,
+                6.078,
+                -18.2
+              ]
+            },
+            {
+              "time": 6.2333,
+              "value": -18.2
+            }
+          ]
+        },
+        "card_a4": {
+          "rotate": [
+            {
+              "value": -23.68,
+              "curve": [
+                0.178,
+                -23.68,
+                0.356,
+                0
+              ]
+            },
+            {
+              "time": 0.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.3667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 5.7667,
+              "curve": [
+                5.922,
+                -7.89,
+                6.078,
+                -23.68
+              ]
+            },
+            {
+              "time": 6.2333,
+              "value": -23.68
+            }
+          ]
+        },
+        "card_a5": {
+          "rotate": [
+            {
+              "value": -29.32,
+              "curve": [
+                0.178,
+                -29.32,
+                0.356,
+                0
+              ]
+            },
+            {
+              "time": 0.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.3667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 5.7667,
+              "curve": [
+                5.922,
+                -9.77,
+                6.078,
+                -29.32
+              ]
+            },
+            {
+              "time": 6.2333,
+              "value": -29.32
+            }
+          ]
+        },
+        "card_a6": {
+          "rotate": [
+            {
+              "value": -34.21,
+              "curve": [
+                0.178,
+                -34.21,
+                0.356,
+                0
+              ]
+            },
+            {
+              "time": 0.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.3667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 5.7667,
+              "curve": [
+                5.922,
+                -11.4,
+                6.078,
+                -34.21
+              ]
+            },
+            {
+              "time": 6.2333,
+              "value": -34.21
+            }
+          ]
+        },
+        "bone": {
+          "rotate": [
+            {
+              "value": -46.66,
+              "curve": [
+                0.154,
+                -46.66,
+                0.267,
+                -16.15
+              ]
+            },
+            {
+              "time": 0.4,
+              "value": -8.9,
+              "curve": [
+                0.556,
+                -0.44,
+                0.711,
+                0.48
+              ]
+            },
+            {
+              "time": 0.8667,
+              "value": 0.48,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5,
+              "value": 0.48,
+              "curve": [
+                1.685,
+                0.48,
+                1.784,
+                -38.79
+              ]
+            },
+            {
+              "time": 1.9333,
+              "value": -38.79,
+              "curve": [
+                2.116,
+                -38.79,
+                2.318,
+                -2.24
+              ]
+            },
+            {
+              "time": 2.5,
+              "value": -2.24,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.3667,
+              "value": -2.24,
+              "curve": [
+                3.52,
+                -2.24,
+                3.68,
+                -38.79
+              ]
+            },
+            {
+              "time": 3.8333,
+              "value": -38.79,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.9667,
+              "value": -38.79,
+              "curve": [
+                4.149,
+                -38.79,
+                4.351,
+                -2.24
+              ]
+            },
+            {
+              "time": 4.5333,
+              "value": -2.24,
+              "curve": "stepped"
+            },
+            {
+              "time": 5.7333,
+              "value": -2.24,
+              "curve": [
+                5.9,
+                -2.24,
+                5.995,
+                -33.75
+              ]
+            },
+            {
+              "time": 6.2333,
+              "value": -41.86,
+              "curve": [
+                6.339,
+                -45.46,
+                6.389,
+                -46.66
+              ]
+            },
+            {
+              "time": 6.4667,
+              "value": -46.66
+            }
+          ]
+        },
+        "card7": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.2667,
+              "curve": [
+                2.341,
+                1,
+                2.425,
+                -1,
+                2.341,
+                1,
+                2.425,
+                1
+              ]
+            },
+            {
+              "time": 2.5,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "x": -1,
+              "curve": [
+                3.463,
+                -1,
+                3.537,
+                1,
+                3.463,
+                1,
+                3.537,
+                1
+              ]
+            },
+            {
+              "time": 3.6,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.3,
+              "curve": [
+                4.375,
+                1,
+                4.459,
+                -1,
+                4.375,
+                1,
+                4.459,
+                1
+              ]
+            },
+            {
+              "time": 4.5333,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2,
+              "x": -1,
+              "curve": [
+                6.256,
+                -1,
+                6.311,
+                1,
+                6.256,
+                1,
+                6.311,
+                1
+              ]
+            },
+            {
+              "time": 6.3667
+            }
+          ]
+        },
+        "card6": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.2,
+              "curve": [
+                2.275,
+                1,
+                2.359,
+                -1,
+                2.275,
+                1,
+                2.359,
+                1
+              ]
+            },
+            {
+              "time": 2.4333,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4333,
+              "x": -1,
+              "curve": [
+                3.497,
+                -1,
+                3.571,
+                1,
+                3.497,
+                1,
+                3.571,
+                1
+              ]
+            },
+            {
+              "time": 3.6333,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.2333,
+              "curve": [
+                4.308,
+                1,
+                4.392,
+                -1,
+                4.308,
+                1,
+                4.392,
+                1
+              ]
+            },
+            {
+              "time": 4.4667,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2,
+              "x": -1,
+              "curve": [
+                6.256,
+                -1,
+                6.311,
+                0.333,
+                6.256,
+                1,
+                6.311,
+                1
+              ]
+            },
+            {
+              "time": 6.3667
+            }
+          ]
+        },
+        "card5": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.1333,
+              "curve": [
+                2.208,
+                1,
+                2.259,
+                -1,
+                2.208,
+                1,
+                2.259,
+                1
+              ]
+            },
+            {
+              "time": 2.3333,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.5333,
+              "x": -1,
+              "curve": [
+                3.589,
+                -1,
+                3.637,
+                1,
+                3.589,
+                1,
+                3.637,
+                1
+              ]
+            },
+            {
+              "time": 3.7,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.1667,
+              "curve": [
+                4.241,
+                1,
+                4.292,
+                -1,
+                4.241,
+                1,
+                4.292,
+                1
+              ]
+            },
+            {
+              "time": 4.3667,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2,
+              "x": -1,
+              "curve": [
+                6.256,
+                -1,
+                6.311,
+                1,
+                6.256,
+                1,
+                6.311,
+                1
+              ]
+            },
+            {
+              "time": 6.3667
+            }
+          ]
+        },
+        "card4": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.0667,
+              "curve": [
+                2.141,
+                1,
+                2.225,
+                -1,
+                2.141,
+                1,
+                2.225,
+                1
+              ]
+            },
+            {
+              "time": 2.3,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.5667,
+              "x": -1,
+              "curve": [
+                3.63,
+                -1,
+                3.704,
+                1,
+                3.63,
+                1,
+                3.704,
+                1
+              ]
+            },
+            {
+              "time": 3.7667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.1,
+              "curve": [
+                4.175,
+                1,
+                4.259,
+                -1,
+                4.175,
+                1,
+                4.259,
+                1
+              ]
+            },
+            {
+              "time": 4.3333,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2,
+              "x": -1,
+              "curve": [
+                6.256,
+                -1,
+                6.311,
+                1,
+                6.256,
+                1,
+                6.311,
+                1
+              ]
+            },
+            {
+              "time": 6.3667
+            }
+          ]
+        },
+        "card3": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.0333,
+              "curve": [
+                2.108,
+                1,
+                2.192,
+                -1,
+                2.108,
+                1,
+                2.192,
+                1
+              ]
+            },
+            {
+              "time": 2.2667,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.6,
+              "x": -1,
+              "curve": [
+                3.663,
+                -1,
+                3.704,
+                1,
+                3.663,
+                1,
+                3.704,
+                1
+              ]
+            },
+            {
+              "time": 3.7667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.0667,
+              "curve": [
+                4.141,
+                1,
+                4.225,
+                -1,
+                4.141,
+                1,
+                4.225,
+                1
+              ]
+            },
+            {
+              "time": 4.3,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2,
+              "x": -1,
+              "curve": [
+                6.256,
+                -1,
+                6.311,
+                1,
+                6.256,
+                1,
+                6.311,
+                1
+              ]
+            },
+            {
+              "time": 6.3667
+            }
+          ]
+        },
+        "card2": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2,
+              "curve": [
+                2.075,
+                1,
+                2.159,
+                -1,
+                2.075,
+                1,
+                2.159,
+                1
+              ]
+            },
+            {
+              "time": 2.2333,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.6,
+              "x": -1,
+              "curve": [
+                3.663,
+                -1,
+                3.737,
+                1,
+                3.663,
+                1,
+                3.737,
+                1
+              ]
+            },
+            {
+              "time": 3.8,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.0333,
+              "curve": [
+                4.108,
+                1,
+                4.192,
+                -1,
+                4.108,
+                1,
+                4.192,
+                1
+              ]
+            },
+            {
+              "time": 4.2667,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "x": -1,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2,
+              "x": -1,
+              "curve": [
+                6.256,
+                -1,
+                6.311,
+                1,
+                6.256,
+                1,
+                6.311,
+                1
+              ]
+            },
+            {
+              "time": 6.3667
+            }
+          ]
+        },
+        "cardl2": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2,
+              "curve": [
+                2.018,
+                1,
+                2.082,
+                1,
+                2.018,
+                1,
+                2.082,
+                0.92
+              ]
+            },
+            {
+              "time": 2.1,
+              "y": 0.92,
+              "curve": [
+                2.141,
+                1,
+                2.192,
+                1,
+                2.141,
+                0.92,
+                2.192,
+                1
+              ]
+            },
+            {
+              "time": 2.2333,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.6,
+              "curve": [
+                3.64,
+                1,
+                3.698,
+                1,
+                3.64,
+                1,
+                3.698,
+                0.92
+              ]
+            },
+            {
+              "time": 3.7333,
+              "y": 0.92,
+              "curve": [
+                3.748,
+                1,
+                3.785,
+                1,
+                3.748,
+                0.92,
+                3.785,
+                1
+              ]
+            },
+            {
+              "time": 3.8,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.0333,
+              "curve": [
+                4.051,
+                1,
+                4.116,
+                1,
+                4.051,
+                1,
+                4.116,
+                0.92
+              ]
+            },
+            {
+              "time": 4.1333,
+              "y": 0.92,
+              "curve": [
+                4.175,
+                1,
+                4.225,
+                1,
+                4.175,
+                0.92,
+                4.225,
+                1
+              ]
+            },
+            {
+              "time": 4.2667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2333,
+              "curve": [
+                6.256,
+                1,
+                6.278,
+                1,
+                6.256,
+                1,
+                6.278,
+                1.106
+              ]
+            },
+            {
+              "time": 6.3,
+              "y": 1.106,
+              "curve": [
+                6.333,
+                1,
+                6.367,
+                1,
+                6.333,
+                1.106,
+                6.367,
+                1.035
+              ]
+            },
+            {
+              "time": 6.4
+            }
+          ]
+        },
+        "cardl3": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.0333,
+              "curve": [
+                2.07,
+                1,
+                2.097,
+                1,
+                2.07,
+                1,
+                2.097,
+                0.92
+              ]
+            },
+            {
+              "time": 2.1333,
+              "y": 0.92,
+              "curve": [
+                2.175,
+                1,
+                2.225,
+                1,
+                2.175,
+                0.92,
+                2.225,
+                1
+              ]
+            },
+            {
+              "time": 2.2667,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.6,
+              "curve": [
+                3.64,
+                1,
+                3.665,
+                1,
+                3.64,
+                1,
+                3.665,
+                0.92
+              ]
+            },
+            {
+              "time": 3.7,
+              "y": 0.92,
+              "curve": [
+                3.731,
+                1,
+                3.736,
+                1,
+                3.731,
+                0.92,
+                3.736,
+                1
+              ]
+            },
+            {
+              "time": 3.7667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.0667,
+              "curve": [
+                4.103,
+                1,
+                4.13,
+                1,
+                4.103,
+                1,
+                4.13,
+                0.92
+              ]
+            },
+            {
+              "time": 4.1667,
+              "y": 0.92,
+              "curve": [
+                4.208,
+                1,
+                4.259,
+                1,
+                4.208,
+                0.92,
+                4.259,
+                1
+              ]
+            },
+            {
+              "time": 4.3,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2333,
+              "curve": [
+                6.256,
+                1,
+                6.278,
+                1,
+                6.256,
+                1,
+                6.278,
+                1.106
+              ]
+            },
+            {
+              "time": 6.3,
+              "y": 1.106,
+              "curve": [
+                6.333,
+                1,
+                6.367,
+                1,
+                6.333,
+                1.106,
+                6.367,
+                1.035
+              ]
+            },
+            {
+              "time": 6.4
+            }
+          ]
+        },
+        "cardl4": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.0667,
+              "curve": [
+                2.1,
+                1,
+                2.134,
+                1,
+                2.1,
+                1,
+                2.134,
+                0.92
+              ]
+            },
+            {
+              "time": 2.1667,
+              "y": 0.92,
+              "curve": [
+                2.208,
+                1,
+                2.259,
+                1,
+                2.208,
+                0.92,
+                2.259,
+                1
+              ]
+            },
+            {
+              "time": 2.3,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.5667,
+              "curve": [
+                3.598,
+                1,
+                3.632,
+                1,
+                3.598,
+                1,
+                3.632,
+                0.92
+              ]
+            },
+            {
+              "time": 3.6667,
+              "y": 0.92,
+              "curve": [
+                3.695,
+                1,
+                3.739,
+                1,
+                3.695,
+                0.92,
+                3.739,
+                1
+              ]
+            },
+            {
+              "time": 3.7667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.1,
+              "curve": [
+                4.133,
+                1,
+                4.167,
+                1,
+                4.133,
+                1,
+                4.167,
+                0.92
+              ]
+            },
+            {
+              "time": 4.2,
+              "y": 0.92,
+              "curve": [
+                4.241,
+                1,
+                4.292,
+                1,
+                4.241,
+                0.92,
+                4.292,
+                1
+              ]
+            },
+            {
+              "time": 4.3333,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2333,
+              "curve": [
+                6.256,
+                1,
+                6.278,
+                1,
+                6.256,
+                1,
+                6.278,
+                1.106
+              ]
+            },
+            {
+              "time": 6.3,
+              "y": 1.106,
+              "curve": [
+                6.333,
+                1,
+                6.367,
+                1,
+                6.333,
+                1.106,
+                6.367,
+                1.035
+              ]
+            },
+            {
+              "time": 6.4
+            }
+          ]
+        },
+        "cardl5": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.1333,
+              "curve": [
+                2.166,
+                1,
+                2.2,
+                1,
+                2.166,
+                1,
+                2.2,
+                0.92
+              ]
+            },
+            {
+              "time": 2.2333,
+              "y": 0.92,
+              "curve": [
+                2.275,
+                1,
+                2.292,
+                1,
+                2.275,
+                0.92,
+                2.292,
+                1
+              ]
+            },
+            {
+              "time": 2.3333,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.5333,
+              "curve": [
+                3.557,
+                1,
+                3.565,
+                1,
+                3.557,
+                1,
+                3.565,
+                0.92
+              ]
+            },
+            {
+              "time": 3.6,
+              "y": 0.92,
+              "curve": [
+                3.628,
+                1,
+                3.672,
+                1,
+                3.628,
+                0.92,
+                3.672,
+                1
+              ]
+            },
+            {
+              "time": 3.7,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.1667,
+              "curve": [
+                4.2,
+                1,
+                4.234,
+                1,
+                4.2,
+                1,
+                4.234,
+                0.92
+              ]
+            },
+            {
+              "time": 4.2667,
+              "y": 0.92,
+              "curve": [
+                4.308,
+                1,
+                4.325,
+                1,
+                4.308,
+                0.92,
+                4.325,
+                1
+              ]
+            },
+            {
+              "time": 4.3667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2333,
+              "curve": [
+                6.256,
+                1,
+                6.278,
+                1,
+                6.256,
+                1,
+                6.278,
+                1.106
+              ]
+            },
+            {
+              "time": 6.3,
+              "y": 1.106,
+              "curve": [
+                6.333,
+                1,
+                6.367,
+                1,
+                6.333,
+                1.106,
+                6.367,
+                1.035
+              ]
+            },
+            {
+              "time": 6.4
+            }
+          ]
+        },
+        "cardl6": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.2,
+              "curve": [
+                2.233,
+                1,
+                2.267,
+                1,
+                2.233,
+                1,
+                2.267,
+                0.92
+              ]
+            },
+            {
+              "time": 2.3,
+              "y": 0.92,
+              "curve": [
+                2.341,
+                1,
+                2.392,
+                1,
+                2.341,
+                0.92,
+                2.392,
+                1
+              ]
+            },
+            {
+              "time": 2.4333,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4333,
+              "curve": [
+                3.473,
+                1,
+                3.532,
+                1,
+                3.473,
+                1,
+                3.532,
+                0.92
+              ]
+            },
+            {
+              "time": 3.5667,
+              "y": 0.92,
+              "curve": [
+                3.595,
+                1,
+                3.605,
+                1,
+                3.595,
+                0.92,
+                3.605,
+                1
+              ]
+            },
+            {
+              "time": 3.6333,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.2333,
+              "curve": [
+                4.266,
+                1,
+                4.3,
+                1,
+                4.266,
+                1,
+                4.3,
+                0.92
+              ]
+            },
+            {
+              "time": 4.3333,
+              "y": 0.92,
+              "curve": [
+                4.375,
+                1,
+                4.425,
+                1,
+                4.375,
+                0.92,
+                4.425,
+                1
+              ]
+            },
+            {
+              "time": 4.4667,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2333,
+              "curve": [
+                6.256,
+                1,
+                6.278,
+                1,
+                6.256,
+                1,
+                6.278,
+                1.106
+              ]
+            },
+            {
+              "time": 6.3,
+              "y": 1.106,
+              "curve": [
+                6.333,
+                1,
+                6.367,
+                1,
+                6.333,
+                1.106,
+                6.367,
+                1.035
+              ]
+            },
+            {
+              "time": 6.4
+            }
+          ]
+        },
+        "cardl7": {
+          "scale": [
+            {
+              "time": 1.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.2667,
+              "curve": [
+                2.3,
+                1,
+                2.334,
+                1,
+                2.3,
+                1,
+                2.334,
+                0.92
+              ]
+            },
+            {
+              "time": 2.3667,
+              "y": 0.92,
+              "curve": [
+                2.408,
+                1,
+                2.459,
+                1,
+                2.408,
+                0.92,
+                2.459,
+                1
+              ]
+            },
+            {
+              "time": 2.5,
+              "curve": "stepped"
+            },
+            {
+              "time": 3.4,
+              "curve": [
+                3.432,
+                1,
+                3.465,
+                1,
+                3.432,
+                1,
+                3.465,
+                0.92
+              ]
+            },
+            {
+              "time": 3.5,
+              "y": 0.92,
+              "curve": [
+                3.532,
+                1,
+                3.572,
+                1,
+                3.532,
+                0.92,
+                3.572,
+                1
+              ]
+            },
+            {
+              "time": 3.6,
+              "curve": "stepped"
+            },
+            {
+              "time": 4.3,
+              "curve": [
+                4.333,
+                1,
+                4.367,
+                1,
+                4.333,
+                1,
+                4.367,
+                0.92
+              ]
+            },
+            {
+              "time": 4.4,
+              "y": 0.92,
+              "curve": [
+                4.441,
+                1,
+                4.492,
+                1,
+                4.441,
+                0.92,
+                4.492,
+                1
+              ]
+            },
+            {
+              "time": 4.5333,
+              "curve": "stepped"
+            },
+            {
+              "time": 6.2333,
+              "curve": [
+                6.256,
+                1,
+                6.278,
+                1,
+                6.256,
+                1,
+                6.278,
+                1.106
+              ]
+            },
+            {
+              "time": 6.3,
+              "y": 1.106,
+              "curve": [
+                6.333,
+                1,
+                6.367,
+                1,
+                6.333,
+                1.106,
+                6.367,
+                1.035
+              ]
+            },
+            {
+              "time": 6.4
+            }
+          ]
+        }
+      },
+      "drawOrder": [
+        {
+          "time": 1.5
+        },
+        {
+          "time": 2.1333,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            }
+          ]
+        },
+        {
+          "time": 2.1667,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            }
+          ]
+        },
+        {
+          "time": 2.2,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            }
+          ]
+        },
+        {
+          "time": 2.2333,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            },
+            {
+              "slot": "card_a5",
+              "offset": -1
+            }
+          ]
+        },
+        {
+          "time": 2.2667,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            },
+            {
+              "slot": "card_a5",
+              "offset": -1
+            },
+            {
+              "slot": "card_a6",
+              "offset": -3
+            }
+          ]
+        },
+        {
+          "time": 2.5,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            },
+            {
+              "slot": "card_a5",
+              "offset": -1
+            },
+            {
+              "slot": "card_a6",
+              "offset": -3
+            }
+          ]
+        },
+        {
+          "time": 3.4,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            },
+            {
+              "slot": "card_a5",
+              "offset": -1
+            },
+            {
+              "slot": "card_a6",
+              "offset": -3
+            }
+          ]
+        },
+        {
+          "time": 3.6,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            },
+            {
+              "slot": "card_a5",
+              "offset": -1
+            }
+          ]
+        },
+        {
+          "time": 3.6333,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            }
+          ]
+        },
+        {
+          "time": 3.6667,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            }
+          ]
+        },
+        {
+          "time": 3.7,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            }
+          ]
+        },
+        {
+          "time": 4.1667,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            }
+          ]
+        },
+        {
+          "time": 4.2,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            }
+          ]
+        },
+        {
+          "time": 4.2333,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            }
+          ]
+        },
+        {
+          "time": 4.2667,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            },
+            {
+              "slot": "card_a5",
+              "offset": -1
+            }
+          ]
+        },
+        {
+          "time": 4.3,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            },
+            {
+              "slot": "card_a5",
+              "offset": -1
+            },
+            {
+              "slot": "card_a6",
+              "offset": -3
+            }
+          ]
+        },
+        {
+          "time": 4.5333,
+          "offsets": [
+            {
+              "slot": "card_a2",
+              "offset": 5
+            },
+            {
+              "slot": "card_a3",
+              "offset": 3
+            },
+            {
+              "slot": "card_a4",
+              "offset": 1
+            },
+            {
+              "slot": "card_a5",
+              "offset": -1
+            },
+            {
+              "slot": "card_a6",
+              "offset": -3
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

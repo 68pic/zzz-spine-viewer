@@ -1,0 +1,22 @@
+daoqi_icon_leishen.webp
+size:240,521
+filter:Linear,Linear
+scale:0.215
+eye_a
+bounds:207,18,72,33
+rotate:90
+eye_b
+bounds:0,495,76,14
+offsets:0,0,77,14
+icon
+bounds:184,208,53,65
+图层 6
+bounds:10,0,216,255
+眉毛
+bounds:0,511,80,10
+offsets:0,0,81,10
+睁眼微笑
+bounds:0,480,15,13
+雷神 副本 拷贝
+bounds:0,246,227,267
+rotate:180

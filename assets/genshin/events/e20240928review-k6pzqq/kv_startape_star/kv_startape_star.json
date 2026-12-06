@@ -1,0 +1,675 @@
+{
+  "skeleton": {
+    "hash": "fCQ5PHgzTkc",
+    "spine": "4.2.33",
+    "x": 1059,
+    "y": 82.42,
+    "width": 128.38,
+    "height": 121.08
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "bone",
+      "parent": "root",
+      "x": 1145.34,
+      "y": 79.68,
+      "scaleX": 0.2088,
+      "scaleY": 0.2088
+    },
+    {
+      "name": "星星",
+      "parent": "bone",
+      "x": -77.37,
+      "y": 310
+    },
+    {
+      "name": "lizi - 4",
+      "parent": "bone",
+      "length": 56.18,
+      "rotation": 119.36,
+      "x": -391.31,
+      "y": 288.87
+    },
+    {
+      "name": "lizi - 5",
+      "parent": "bone",
+      "x": -75.16,
+      "y": 305.47
+    },
+    {
+      "name": "lizi - 3",
+      "parent": "bone",
+      "length": 49.32,
+      "rotation": 114.1,
+      "x": 180.2,
+      "y": 299.76
+    },
+    {
+      "name": "lizi - 6",
+      "parent": "bone",
+      "length": 57.87,
+      "rotation": 112.89,
+      "x": -81.35,
+      "y": 125.49
+    },
+    {
+      "name": "文件夹94",
+      "parent": "bone",
+      "length": 364.06,
+      "rotation": 154.35,
+      "x": -70.98,
+      "y": 308.05
+    },
+    {
+      "name": "环前",
+      "parent": "bone",
+      "length": 412.75,
+      "rotation": 57.39,
+      "x": -63.23,
+      "y": 301.53
+    },
+    {
+      "name": "lizi - 7",
+      "parent": "bone",
+      "rotation": -200.93,
+      "x": -75.16,
+      "y": 305.47
+    },
+    {
+      "name": "bone2",
+      "parent": "bone",
+      "x": -74.61,
+      "y": 306.65
+    }
+  ],
+  "slots": [
+    {
+      "name": "文件夹93",
+      "bone": "环前",
+      "attachment": "文件夹93"
+    },
+    {
+      "name": "文件夹94",
+      "bone": "文件夹94",
+      "attachment": "文件夹94"
+    },
+    {
+      "name": "光环",
+      "bone": "bone2",
+      "attachment": "光环"
+    },
+    {
+      "name": "lizi - 6",
+      "bone": "lizi - 6",
+      "attachment": "lizi - 6"
+    },
+    {
+      "name": "lizi - 5",
+      "bone": "lizi - 5",
+      "attachment": "lizi - 5"
+    },
+    {
+      "name": "lizi - 7",
+      "bone": "lizi - 7",
+      "attachment": "lizi - 5"
+    },
+    {
+      "name": "lizi - 4",
+      "bone": "lizi - 4",
+      "attachment": "lizi - 4"
+    },
+    {
+      "name": "lizi - 3",
+      "bone": "lizi - 3",
+      "attachment": "lizi - 3"
+    },
+    {
+      "name": "lizi - 2",
+      "bone": "lizi - 5",
+      "attachment": "lizi - 2"
+    },
+    {
+      "name": "lizi - 8",
+      "bone": "lizi - 7",
+      "attachment": "lizi - 2"
+    },
+    {
+      "name": "lizi - 1",
+      "bone": "lizi - 5",
+      "attachment": "lizi - 1"
+    },
+    {
+      "name": "lizi - 9",
+      "bone": "lizi - 7",
+      "attachment": "lizi - 1"
+    },
+    {
+      "name": "星星",
+      "bone": "星星",
+      "attachment": "星星"
+    },
+    {
+      "name": "环前(2)",
+      "bone": "文件夹94",
+      "attachment": "环前(2)"
+    },
+    {
+      "name": "环前",
+      "bone": "环前",
+      "attachment": "环前"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "lizi - 1": {
+          "lizi - 1": {
+            "x": -3.43,
+            "y": 279.15,
+            "width": 16,
+            "height": 17
+          }
+        },
+        "lizi - 2": {
+          "lizi - 2": {
+            "x": 115.57,
+            "y": 109.15,
+            "width": 14,
+            "height": 21
+          }
+        },
+        "lizi - 3": {
+          "lizi - 3": {
+            "x": -6.46,
+            "y": -0.63,
+            "rotation": -114.1,
+            "width": 36,
+            "height": 52
+          }
+        },
+        "lizi - 4": {
+          "lizi - 4": {
+            "x": -4.63,
+            "y": 3.5,
+            "rotation": -119.36,
+            "width": 43,
+            "height": 46
+          }
+        },
+        "lizi - 5": {
+          "lizi - 5": {
+            "x": -219.93,
+            "y": -153.85,
+            "width": 11,
+            "height": 11
+          }
+        },
+        "lizi - 6": {
+          "lizi - 6": {
+            "x": -3.79,
+            "y": -0.31,
+            "rotation": -112.89,
+            "width": 28,
+            "height": 34
+          }
+        },
+        "lizi - 7": {
+          "lizi - 5": {
+            "x": -219.93,
+            "y": -153.85,
+            "width": 11,
+            "height": 11
+          }
+        },
+        "lizi - 8": {
+          "lizi - 2": {
+            "x": 115.57,
+            "y": 109.15,
+            "width": 14,
+            "height": 21
+          }
+        },
+        "lizi - 9": {
+          "lizi - 1": {
+            "x": -3.43,
+            "y": 279.15,
+            "width": 16,
+            "height": 17
+          }
+        },
+        "光环": {
+          "光环": {
+            "x": -2.48,
+            "y": 2.97,
+            "width": 375,
+            "height": 375
+          }
+        },
+        "文件夹93": {
+          "文件夹93": {
+            "x": 5.02,
+            "y": 0.67,
+            "rotation": -57.39,
+            "width": 411,
+            "height": 568
+          }
+        },
+        "文件夹94": {
+          "文件夹94": {
+            "x": 6.51,
+            "y": -6.38,
+            "rotation": -154.35,
+            "width": 547,
+            "height": 311
+          }
+        },
+        "星星": {
+          "星星": {
+            "x": -2.22,
+            "y": 5.12,
+            "width": 504,
+            "height": 544
+          }
+        },
+        "环前": {
+          "环前": {
+            "x": 7.7,
+            "y": -11.86,
+            "rotation": -57.39,
+            "width": 433,
+            "height": 577
+          }
+        },
+        "环前(2)": {
+          "环前(2)": {
+            "x": -1.44,
+            "y": 13.65,
+            "rotation": -154.35,
+            "width": 550,
+            "height": 324
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {
+      "slots": {
+        "lizi - 1": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.9333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 1.9333,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "lizi - 2": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.9333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 1.9333,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "lizi - 5": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.9333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 1.9333,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "lizi - 7": {
+          "rgba": [
+            {
+              "color": "ffffffff"
+            },
+            {
+              "time": 1,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 1.0667,
+              "color": "ffffff00"
+            },
+            {
+              "time": 2,
+              "color": "ffffffff"
+            }
+          ]
+        },
+        "lizi - 8": {
+          "rgba": [
+            {
+              "color": "ffffffff"
+            },
+            {
+              "time": 1,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 1.0667,
+              "color": "ffffff00"
+            },
+            {
+              "time": 2,
+              "color": "ffffffff"
+            }
+          ]
+        },
+        "lizi - 9": {
+          "rgba": [
+            {
+              "color": "ffffffff"
+            },
+            {
+              "time": 1,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 1.0667,
+              "color": "ffffff00"
+            },
+            {
+              "time": 2,
+              "color": "ffffffff"
+            }
+          ]
+        }
+      },
+      "bones": {
+        "lizi - 5": {
+          "scale": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "time": 1.9333,
+              "x": 1.212,
+              "y": 1.212,
+              "curve": "stepped"
+            },
+            {
+              "time": 2,
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        "lizi - 7": {
+          "scale": [
+            {
+              "x": 0.585,
+              "y": 0.585
+            },
+            {
+              "time": 1,
+              "x": 1.212,
+              "y": 1.212,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.0667,
+              "x": 0,
+              "y": 0
+            },
+            {
+              "time": 2,
+              "x": 0.585,
+              "y": 0.585
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extra": {
+    "星星": {
+      "rootBoneName": "星星",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveYFreq": 2,
+          "moveYAmp": 0,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0,
+          "scaleXFreq": 2.5,
+          "scaleXAmp": 0.08,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "bone": {
+      "rootBoneName": "bone",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 4,
+          "moveXAmp": 9,
+          "moveXOctaves": 1,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveYFreq": 4,
+          "moveYAmp": 18,
+          "moveYOctaves": 1,
+          "moveYDelay": 0,
+          "moveYCenter": 0
+        }
+      }
+    },
+    "lizi - 4": {
+      "rootBoneName": "lizi - 4",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 2,
+          "moveXAmp": 5,
+          "moveXOctaves": 0,
+          "moveXDelay": -3.310167031931567,
+          "moveXCenter": 0,
+          "moveYFreq": 2,
+          "moveYAmp": 19,
+          "moveYOctaves": 0,
+          "moveYDelay": 0.9827666302258729,
+          "moveYCenter": 0,
+          "scaleXFreq": 0.35,
+          "scaleXAmp": 0.3,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0.03879770637156627,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "lizi - 3": {
+      "rootBoneName": "lizi - 3",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 2,
+          "moveXAmp": 5,
+          "moveXOctaves": 0,
+          "moveXDelay": 5.3280386172435446,
+          "moveXCenter": 0,
+          "moveYFreq": 2,
+          "moveYAmp": 19,
+          "moveYOctaves": 0,
+          "moveYDelay": 16.048996119380718,
+          "moveYCenter": 0,
+          "scaleXFreq": 0.35,
+          "scaleXAmp": 0.3,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -4.232859256915733,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "lizi - 6": {
+      "rootBoneName": "lizi - 6",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 2,
+          "moveXAmp": 5,
+          "moveXOctaves": 0,
+          "moveXDelay": 4.550291985290923,
+          "moveXCenter": -19,
+          "moveYFreq": 2,
+          "moveYAmp": 19,
+          "moveYOctaves": 0,
+          "moveYDelay": 3.3776757454385007,
+          "moveYCenter": -29,
+          "scaleXFreq": 0.35,
+          "scaleXAmp": 0.3,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 2.779607329490944,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "文件夹94": {
+      "rootBoneName": "文件夹94",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 1.5,
+          "moveXAmp": 0.5,
+          "moveXOctaves": 0,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveYFreq": 1.5,
+          "moveYAmp": 3,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0,
+          "scaleXFreq": 2.5,
+          "scaleXAmp": 0.06,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 2.4,
+          "scaleXCenter": 0,
+          "rotateFreq": 3,
+          "rotateAmp": 2.5,
+          "rotateOctaves": 0,
+          "rotateDelay": -0.6100000000000003,
+          "rotateCenter": 1
+        }
+      }
+    },
+    "bone2": {
+      "rootBoneName": "bone2",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveYFreq": 3,
+          "moveYAmp": 0,
+          "moveYOctaves": 1,
+          "moveYDelay": 4.827134738509463,
+          "moveYCenter": 0,
+          "rotateSpeed": -0.03
+        }
+      }
+    },
+    "环前": {
+      "rootBoneName": "环前",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 1.5,
+          "moveXAmp": 0.5,
+          "moveXOctaves": 0,
+          "moveXDelay": -2.4983214828934184,
+          "moveXCenter": 0,
+          "moveYFreq": 1.5,
+          "moveYAmp": 3,
+          "moveYOctaves": 0,
+          "moveYDelay": -1.1202477290453876,
+          "moveYCenter": 0,
+          "scaleXFreq": 2.5,
+          "scaleXAmp": 0.06,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 3.0000000000000004,
+          "scaleXCenter": 0,
+          "rotateFreq": 3,
+          "rotateAmp": 2.5,
+          "rotateOctaves": 0,
+          "rotateDelay": -0.2063578643525449
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}
