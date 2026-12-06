@@ -165,7 +165,9 @@ function hashTree(dir) {
 test("legacy ZZZ catalog matches the original viewer and every file resolves", () => {
   const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, "data", "catalog.json"), "utf8"));
   assert.equal(catalog.defaultIp, "zzz");
-  assert.equal(catalog.ips.length, 1);
+  // ZZZ stays the first IP and the default; Genshin Impact follows it.
+  assert.equal(catalog.ips[0].id, "zzz");
+  assert.deepEqual(catalog.ips.map((ip) => ip.id), ["zzz", "genshin"]);
   const zzz = catalog.ips[0];
   assert.equal(zzz.namesFile, "zenless_zone_zero_characters.csv");
   assert.equal(zzz.characters.length, LEGACY.length + 15);
@@ -783,7 +785,7 @@ test("framingErrors accepts a compute-framing result and rejects malformed frami
     "y must be a finite number",
     "height must be > 0",
     "width must be > 0",
-    "source must be one of face, manual, auto",
+    "source must be one of face, manual, auto, bounds",
     'unknown key "zoom"',
   ]);
 });

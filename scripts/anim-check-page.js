@@ -1,6 +1,8 @@
 // Injected into the viewer page by scripts/anim-check.py.
 // Needs the viewer (globals `spine`, `currentApp`, `normalizeSkeletonJson`) and the
-// official ZZZ spine-core (global `officialSpine`, built by scripts/official-runtime.mjs).
+// official spine-core (global `officialSpine`): the ZZZ site's, built by
+// scripts/official-runtime.mjs, or a Genshin event page's (spine-core 4.0 or 4.2), built by
+// scripts/genshin-runtime.mjs. The 4.0 runtime has no physics and no sequences.
 (function () {
   const O = officialSpine.default;
 
@@ -21,7 +23,7 @@
     rig.skeleton.setToSetupPose();
     rig.entry.trackTime = t;
     rig.state.apply(rig.skeleton);
-    rig.skeleton.updateWorldTransform(rig.rt.Physics.pose);
+    rig.skeleton.updateWorldTransform(rig.rt.Physics ? rig.rt.Physics.pose : undefined);
   }
 
   function snapshot(skel) {
@@ -31,7 +33,7 @@
         att: s.attachment ? s.attachment.name : null,
         color: [s.color.r, s.color.g, s.color.b, s.color.a],
         deform: Array.from(s.deform || []),
-        seq: s.sequenceIndex,
+        seq: s.sequenceIndex === undefined ? -1 : s.sequenceIndex,
       })),
       order: skel.drawOrder.map((s) => s.data.index),
     };
@@ -90,6 +92,9 @@
     async setup() {
       const app = currentApp;
       app.update = function () {}; // freeze: we drive the pose ourselves
+      // The live viewer already ran frames with Physics.update; drop that simulation state so
+      // the viewer rig starts from the same state as the freshly built reference rigs.
+      for (const c of app.skeleton.physicsConstraints || []) c.reset();
       const track = app.animationState.tracks[0];
       const animName = track.animation.name;
       const duration = track.animation.duration;
@@ -104,6 +109,7 @@
       this.official = makeRig(O, this.officialData, animName);
       this.unpatched = makeRig(spine, loadData(spine, raw, atlasText), animName);
       return {
+        officialRuntime: officialSpine.runtime || 'zzz-4.2',
         animName, duration, dataVersion: parsed.skeleton && parsed.skeleton.spine, legacyBones,
         requestedAnimation: app.character.animation,
         animations: app.skeleton.data.animations.map((a) => [a.name, a.duration]),

@@ -14,6 +14,7 @@ This is a static site. GitHub Pages serves the repo root. Do not add a build ste
    Each variant records `spineVersion` (the skeleton's `skeleton.spine`, or the `.skel` header version). The importer fills it in; `--check` fails when it is missing or stale.
 7. If `character.names` has `ja` / `en` / `cn`, those are shown. Otherwise, when the IP has `namesFile`, the viewer loads that CSV. ZZZ still uses `zenless_zone_zero_characters.csv` and the original name matcher. The fallback label is `character.name`.
 8. Camera: each variant's `framing` (written by `scripts/compute-framing.py`, see below) places the face at 28 % of the stage height, with the same face size on every character, and recomputes on resize / rotation / DPR change. The stage is the viewport right of the icon column. Narrow screens zoom out until `framing.width` fits, at most 1.3×. A variant without `framing` uses the old setup-pose bounds rule.
+9. IPs with `events` (Genshin) get a キャラ / イベント switch next to the IP select, an event browser and an animation picker (`animationPicker: true`). See "Genshin Impact" below. ZZZ has neither and looks exactly as before.
 
 Do not move or rename anything under `assets/spine/` or `assets/ui/`. Those URLs are already public. Do not retarget a ZZZ `default` set unless you mean to stop using the legacy files. New imports write to `assets/<ip-id>/characters/<character-id>/<set-id>/` and leave the legacy files on disk.
 
@@ -163,16 +164,66 @@ How it works: it serves the repo, opens each variant in headless Chromium, and f
 - Exit 0 = every selected variant has a face or manual framing, 1 = some fell back to `auto`, 2 = setup error.
 - Needs Python Playwright (Chromium), Pillow, numpy and `opencv-python-headless<5` (OpenCV 5 removed `CascadeClassifier`). For example, use a venv with `--system-site-packages`. One Chromium process. Use `nice -n 10`.
 
+## Genshin Impact (`genshin`)
+
+Source: one extractor folder per official web event (`act.hoyoverse.com/ys/event/<slug>/`, older ones on `webstatic(-sea).mihoyo.com`), e.g. `/workspace/genshin-spine/out/<slug>/{result.json,organized/<set>/,bundle.js}`, plus `events.json` (`slug`, `url`, `en`, optional `ja`, `date`) and `characters.json` (which sets are playable characters). The pipeline is re-runnable over all event folders.
+
+Catalog shape (`ips[genshin]`, `modes: ["character", "event"]`, `animationPicker: true`):
+
+- `events[]`: `{ id: <slug>, date, title: { en, ja? }, url, models[] }`. Each model: `id` (safe slug of the set name), `set` (original name), `label`, `skeleton`, `atlas`, `animation`, `format`, `spineVersion`, `event`, `contentKey`, `framing`, optional `reader: "4.0"`, `character` (id when the model is a playable character), `sharedWith` (`<event>/<model>` whose files it reuses).
+- `characters[]`: from `characters.json` only (`[{ id, ja, en, cn, release_date, sets: [{ event, set, label }] }]`). Variants are those sets across events (`id` = `<event date>-<model id>`, label = `date title / label`) and point at the same files as the event models. Icons are generated face crops (`assets/genshin/characters/<id>/icon.webp`).
+
+### Import an event (or all of them again)
+
+```bash
+node scripts/genshin-runtime.mjs --pin-from /workspace/genshin-spine/out      # pin new pages' Spine runtimes (review!)
+node scripts/import-genshin-events.mjs --dry-run [--event slug,...] [--characters FILE]
+node scripts/import-genshin-events.mjs [--event slug,...]
+python3 scripts/genshin-textures.py              # PNG -> lossless WebP where pixel-identical and >=10 % smaller
+node scripts/import-genshin-events.mjs           # again, so the catalog/atlases use the WebP manifest (no-op otherwise)
+node scripts/import-spine.mjs --check
+```
+
+- A set is imported when skeleton + atlas + every page exist, every page has the pixel size its atlas declares, and `spine-version.mjs` supports it (4.1 / 4.2 JSON). Everything else goes to `data/genshin-skipped.json` with the reason: `_mismatch`, incomplete (missing / downscaled pages), unsupported (`4.0`, `4.0-from-4.x`, no version), and sets byte-identical to another set of the same event (`*_02`, `*_03` copies). `characterSets` there lists `characters.json` entries that could not be used.
+- A set byte-identical to one in another event stays in that event's list and reuses the stored files. Texture pages are stored once per content hash (`data/genshin-textures.json`); atlases are copied byte-for-byte except their page lines, which name the stored file. Skeleton JSON is byte-identical.
+- The default animation is the usual idle/loop choice among animations with a non-zero length.
+- Files: `assets/genshin/events/<slug>/<model-id>/`. Never touch `assets/spine` / `assets/ui`.
+
+### Viewer modes
+
+- キャラ: like ZZZ (icon column, variant dropdown, names from the catalog, face framing). `?ip=genshin&character=<id>&variant=<v>`.
+- イベント: event `<select>` (newest first, `date title (count)`), model `<select>` with ◀ ▶ and ←/→ keys, all models of the event in catalog order. `?ip=genshin&mode=event&event=<slug>&model=<id>`. Non-character models use `framing.source: "bounds"` (centre + size of the skeleton bounds over its animation; the whole box is shown centred in the free area below the top controls, ×1.12 margin, recomputed on resize). Character models reuse the character's face framing.
+- Animation picker (bottom left) lists every animation of the loaded skeleton; a non-default choice is kept in `&anim=`.
+
+### Reference runtimes and `reader: "4.0"`
+
+Each event page ships its own Spine runtime in its webpack `vendors_*.js`: spine-threejs **4.0** on pages up to 2024-05 (they also play 4.1 and 4.2 data), spine-core **4.2** with the same `transform`→`inherit` patch as the ZZZ site from 2024-06 on. `scripts/genshin-runtime.mjs` pins every page (URL + sha256 of the chunk + sha256 of the built runtime) in `scripts/genshin-runtimes.json`, extracts the spine-core webpack module into `.cache/spine-reference/genshin/` and `anim-check.py` compares every Genshin variant against the runtime of **its own event page**. A page whose chunk cannot be extracted (modern ESM build with minified exports) may be aliased to a sibling page's runtime of the same family with `--alias SLUG=PINNED --reason TEXT`; the reason is stored in the pin file.
+
+Models from 4.0-runtime pages carry `reader: "4.0"`: `normalizeSkeletonJson(json, "4.0")` reads the data the way that page's 4.0 `SkeletonJson` did (bone `transform` only, no `inherit`, no physics, no sequences, no inherit timelines, no 4.1+ attachment deform timelines, linked-mesh `deform` instead of `timelines`). The viewer therefore shows what the official page showed, and anim-check passes with zero diff. Do not remove it; if a new 4.0-vs-4.2 reader difference appears, handle it there with a test (`scripts/genshin.test.mjs`).
+
+### Checks and framing for Genshin
+
+```bash
+python3 scripts/anim-check.py --ip genshin --all-animations          # every event model and character variant
+python3 scripts/compute-framing.py --ip genshin                      # face framing for characters (+ copies to their event models)
+python3 scripts/compute-framing.py --events --ip genshin             # bounds framing for the other event models
+python3 scripts/genshin-icons.py                                     # icons from the face (after framing)
+python3 scripts/compute-framing.py --events --shots-only --event-sample 24 --sheet-prefix events   # event-mode contact sheets
+```
+
+`anim-check.py --only` accepts `<event>` or `<event>/<model>` for event models. A zero-length default animation fails only if the skeleton has a moving one.
+
 ## Verify
 
 ```bash
 node scripts/import-spine.mjs --check
-node --test scripts/import-spine.test.mjs
+node --test scripts/import-spine.test.mjs scripts/genshin.test.mjs
 python3 scripts/anim-check.py
 python3 scripts/compute-framing.py --shots-only   # look at framing-out/contact-{desktop,mobile}.png
+python3 scripts/compute-framing.py --events --shots-only --event-sample 24 --sheet-prefix events
 python3 -m http.server 8000
 ```
 
-`--check` fails if a skeleton's Spine version is unsupported or does not match `spineVersion`, or if a skeleton, atlas, atlas page, icon, names file, or JSON animation name is missing, if an atlas page's pixel size does not match its `size:` line, if a texture is byte-identical across different sets, or if a `framing` is malformed. Preview the site at `http://127.0.0.1:8000/` and confirm the IP switcher, the ZZZ icon column, and a playing skeleton. `file://` will not load the catalog.
+`--check` fails if a skeleton's Spine version is unsupported or does not match `spineVersion`, or if a skeleton, atlas, atlas page, icon, names file, or JSON animation name is missing, if an atlas page's pixel size does not match its `size:` line, if the same texture bytes are stored under two different paths (one file shared by several sets is fine), or if a `framing` is malformed. It validates `ips[].events[].models[]` the same way. Preview the site at `http://127.0.0.1:8000/` and confirm the IP switcher, the ZZZ icon column, and a playing skeleton. `file://` will not load the catalog.
 
 Commit imported binaries with the catalog update. Do not commit extractor scratch directories.
