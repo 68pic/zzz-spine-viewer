@@ -8,7 +8,8 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 
-import { checkCatalog, imageSize, importSpine, safeId } from "./import-spine.mjs";
+import { checkCatalog, imageSize, importSpine, recordSpineVersions, safeId } from "./import-spine.mjs";
+import { analyzeSkeletonBinary, analyzeSkeletonJson, parseSpineVersion, skelVersion } from "./spine-version.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PNG = Buffer.from(
@@ -113,7 +114,14 @@ const RELEASE_DATES = {
   kafka: "2027-01-01",
 };
 
-function writeSet(dir, { name = "hero", animation = "idle", extraAnimation = null, atlasPage = null, skeletonExt = ".json" }) {
+// Spine 4.x binary header: int32 low hash, int32 high hash, varint(len + 1) + utf8 version.
+function skelHeader(version, { legacy3 = false } = {}) {
+  const str = (text) => Buffer.concat([Buffer.from([Buffer.byteLength(text) + 1]), Buffer.from(text)]);
+  if (legacy3) return Buffer.concat([str("hash1234"), str(version), Buffer.alloc(16)]);
+  return Buffer.concat([Buffer.from([1, 2, 3, 4, 5, 6, 7, 8]), str(version), Buffer.alloc(16)]);
+}
+
+function writeSet(dir, { name = "hero", animation = "idle", extraAnimation = null, atlasPage = null, skeletonExt = ".json", spine = "4.2.40", bones = null, skelVersion = "4.2.40" }) {
   fs.mkdirSync(dir, { recursive: true });
   if (skeletonExt === ".json") {
     const animations = { [animation]: {} };
@@ -121,13 +129,13 @@ function writeSet(dir, { name = "hero", animation = "idle", extraAnimation = nul
     fs.writeFileSync(
       path.join(dir, `${name}.json`),
       JSON.stringify({
-        skeleton: { spine: "4.2.40", width: 1, height: 1 },
-        bones: [{ name: "root" }],
+        skeleton: spine == null ? { width: 1, height: 1 } : { spine, width: 1, height: 1 },
+        bones: bones || [{ name: "root" }],
         animations,
       })
     );
   } else {
-    fs.writeFileSync(path.join(dir, `${name}.skel`), Buffer.from("not-a-real-skel"));
+    fs.writeFileSync(path.join(dir, `${name}.skel`), skelHeader(skelVersion));
   }
   const page = atlasPage || `${name}.png`;
   const pageName = path.basename(page);
@@ -584,4 +592,169 @@ test("viewer maps spine 4.1 bone `transform` to 4.2 `inherit` for every legacy s
     if (before) legacy++;
   }
   assert.ok(legacy > 0, "the catalog contains spine 4.1 json skeletons");
+});
+
+test("parseSpineVersion reads plain and downgraded version strings", () => {
+  assert.deepEqual(
+    { ...parseSpineVersion("4.1-from-4.2-from-4.3.26") },
+    { raw: "4.1-from-4.2-from-4.3.26", major: 4, minor: 1, patch: null, format: "4.1", editor: "4.3.26", downgraded: true }
+  );
+  assert.equal(parseSpineVersion("4.2.43").format, "4.2");
+  assert.equal(parseSpineVersion("4.2.43").downgraded, false);
+  assert.equal(parseSpineVersion("4.2-from-4.3.23").format, "4.2");
+  assert.equal(parseSpineVersion("3.8.99").format, "3.8");
+  assert.equal(parseSpineVersion(""), null);
+  assert.equal(parseSpineVersion("abc"), null);
+  assert.equal(parseSpineVersion(undefined), null);
+});
+
+test("analyzeSkeletonJson accepts 4.1/4.2, flags 4.1 inheritance, and rejects other versions", () => {
+  const v41 = analyzeSkeletonJson({
+    skeleton: { spine: "4.1.24" },
+    bones: [{ name: "root" }, { name: "a", parent: "root", transform: "noScale" }, { name: "b", parent: "a", transform: "onlyTranslation" }],
+    animations: { idle: { bones: { a: { rotate: [] } }, attachments: {} } },
+  });
+  assert.equal(v41.ok, true);
+  assert.equal(v41.format, "4.1");
+  assert.equal(v41.legacyInheritBones, 2);
+  assert.equal(v41.normalized, true);
+  assert.match(v41.warnings.join("\n"), /2 bone\(s\) use 4.1 "transform"/);
+
+  const v42 = analyzeSkeletonJson({ skeleton: { spine: "4.2-from-4.3.23" }, bones: [{ name: "root", inherit: "noScale" }] });
+  assert.equal(v42.ok, true);
+  assert.deepEqual(v42.warnings, []);
+
+  const mixed = analyzeSkeletonJson({ skeleton: { spine: "4.2.10" }, bones: [{ name: "root", transform: "noScale" }] });
+  assert.equal(mixed.ok, true);
+  assert.ok(mixed.issues.some((item) => item.code === "transform-in-4.2"));
+
+  for (const spine of ["3.8.99", "4.0.64", "4.3.23", "5.0.1"]) {
+    const result = analyzeSkeletonJson({ skeleton: { spine }, bones: [] });
+    assert.equal(result.ok, false, spine);
+    assert.ok(result.issues.some((item) => item.code === "unsupported-version"), spine);
+  }
+  assert.ok(analyzeSkeletonJson({ skeleton: {}, bones: [] }).issues.some((item) => item.code === "unknown-version"));
+  assert.ok(analyzeSkeletonJson({ bones: [] }).issues.some((item) => item.code === "unknown-version"));
+
+  const deform = analyzeSkeletonJson({ skeleton: { spine: "4.1.10" }, bones: [], animations: { idle: { deform: {} } } });
+  assert.equal(deform.ok, false);
+  assert.ok(deform.issues.some((item) => item.code === "legacy-deform-timelines"));
+
+  const odd = analyzeSkeletonJson({
+    skeleton: { spine: "4.1.24" },
+    bones: [{ name: "root", foo: 1 }],
+    slots: [{ name: "s", bone: "root", bar: 1 }],
+    physics: [{ name: "p", bone: "root" }],
+    animations: { idle: { bones: { root: { wobble: [] } }, slots: { s: { tint: [] } } } },
+  });
+  assert.equal(odd.ok, true);
+  const codes = odd.issues.map((item) => item.code);
+  for (const code of ["unknown-bone-keys", "unknown-slot-keys", "unknown-timelines", "physics-in-4.1"]) assert.ok(codes.includes(code), code);
+});
+
+test("skel headers: 4.2 is supported, 4.1 / 3.x binaries and unreadable headers fail", () => {
+  assert.equal(skelVersion(skelHeader("4.2.43")), "4.2.43");
+  assert.equal(skelVersion(skelHeader("3.8.99", { legacy3: true })), "3.8.99");
+  assert.equal(analyzeSkeletonBinary(skelHeader("4.2.43")).ok, true);
+  const v41 = analyzeSkeletonBinary(skelHeader("4.1.24"));
+  assert.equal(v41.ok, false);
+  assert.match(v41.errors[0], /cannot be normalised/);
+  assert.equal(analyzeSkeletonBinary(skelHeader("3.8.99", { legacy3: true })).ok, false);
+  assert.equal(analyzeSkeletonBinary(Buffer.from("not-a-real-skel")).ok, false);
+});
+
+test("import records spineVersion, keeps 4.1 json byte-identical, and reports transform bones", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-version-"));
+  const input = path.join(root, "extractor");
+  const legacyBones = [
+    { name: "root" },
+    { name: "hair", parent: "root", transform: "noRotationOrReflection" },
+    { name: "cloth", parent: "root", transform: "noScale" },
+  ];
+  writeSet(path.join(input, "organized", "old"), { name: "old", spine: "4.1-from-4.2-from-4.3.26", bones: legacyBones });
+  writeSet(path.join(input, "organized", "new"), { name: "new", spine: "4.2.43" });
+  writeSet(path.join(input, "organized", "bin"), { name: "bin", skeletonExt: ".skel", skelVersion: "4.2.40" });
+  const source = fs.readFileSync(path.join(input, "organized", "old", "old.json"));
+
+  const result = importSpine({ root, ip: "demo", input });
+  const byId = Object.fromEntries(result.characters.map((character) => [character.id, character.variants[0]]));
+  assert.equal(byId.old.spine.legacyInheritBones, 2);
+  assert.equal(byId.old.spine.format, "4.1");
+  assert.equal(byId.new.spine.legacyInheritBones, 0);
+  assert.equal(byId.bin.spineVersion, "4.2.40");
+
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, "data", "catalog.json"), "utf8"));
+  const stored = Object.fromEntries(catalog.ips[0].characters.map((character) => [character.id, character.variants[0]]));
+  assert.equal(stored.old.spineVersion, "4.1-from-4.2-from-4.3.26");
+  assert.equal(stored.new.spineVersion, "4.2.43");
+  assert.equal(stored.bin.spineVersion, "4.2.40");
+  assert.equal(stored.old.spine, undefined, "only the version string is stored in the catalog");
+  assert.deepEqual(fs.readFileSync(path.join(root, stored.old.skeleton)), source);
+  assert.deepEqual(checkCatalog({ root }).errors, []);
+
+  const cli = spawnSync(process.execPath, [path.join(repoRoot, "scripts/import-spine.mjs"), "--ip", "demo", "--input", input, "--dry-run"], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  assert.equal(cli.status, 0, cli.stderr);
+  assert.match(cli.stderr, /old\/old \(old\.json\): spine 4\.1-from-4\.2-from-4\.3\.26 \(json 4\.1\), 2 legacy transform bone/);
+  assert.match(cli.stdout, /2 transform->inherit bone/);
+});
+
+test("unsupported spine versions fail the whole import before anything is written", () => {
+  for (const [label, opts] of [
+    ["4.3 json", { spine: "4.3.23" }],
+    ["3.8 json", { spine: "3.8.99" }],
+    ["no version", { spine: null }],
+    ["4.1 skel", { skeletonExt: ".skel", skelVersion: "4.1.24" }],
+  ]) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-reject-"));
+    const input = path.join(root, "extractor");
+    writeSet(path.join(input, "organized", "good"), { name: "good" });
+    writeSet(path.join(input, "organized", "bad"), { name: "bad", ...opts });
+    assert.throws(() => importSpine({ root, ip: "demo", input }), /Unsupported Spine skeleton version; nothing was imported[\s\S]*bad\/bad/, label);
+    assert.equal(fs.existsSync(path.join(root, "data", "catalog.json")), false, label);
+    assert.equal(fs.existsSync(path.join(root, "assets")), false, label);
+
+    const cli = spawnSync(process.execPath, [path.join(repoRoot, "scripts/import-spine.mjs"), "--ip", "demo", "--input", input], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    assert.equal(cli.status, 1, label);
+    assert.match(cli.stderr, /Unsupported Spine skeleton version/, label);
+  }
+});
+
+test("check requires a matching spineVersion and --record-spine-versions repairs it", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-record-"));
+  const input = path.join(root, "extractor");
+  writeSet(path.join(input, "organized", "hero"), { name: "hero", spine: "4.1.24" });
+  importSpine({ root, ip: "demo", input });
+  const catalogPath = path.join(root, "data", "catalog.json");
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  delete catalog.ips[0].characters[0].variants[0].spineVersion;
+  fs.writeFileSync(catalogPath, JSON.stringify(catalog));
+  assert.match(checkCatalog({ root }).errors.join("\n"), /spineVersion missing \(skeleton is 4\.1\.24\)/);
+
+  const recorded = recordSpineVersions({ root });
+  assert.deepEqual(recorded.changed, ["demo/hero/hero: 4.1.24"]);
+  assert.deepEqual(checkCatalog({ root }).errors, []);
+
+  const skeletonPath = path.join(root, "assets/demo/characters/hero/hero/hero.json");
+  const data = JSON.parse(fs.readFileSync(skeletonPath, "utf8"));
+  data.skeleton.spine = "4.3.10";
+  fs.writeFileSync(skeletonPath, JSON.stringify(data));
+  const errors = checkCatalog({ root }).errors.join("\n");
+  assert.match(errors, /Spine 4\.3\.10 JSON \(format 4\.3\) is not supported/);
+  assert.equal(recordSpineVersions({ root }).ok, false);
+});
+
+test("every catalog variant records the spine version of its skeleton", () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, "data/catalog.json"), "utf8"));
+  const formats = new Set();
+  for (const ip of catalog.ips) for (const ch of ip.characters) for (const v of ch.variants || []) {
+    assert.equal(typeof v.spineVersion, "string", `${ch.id}/${v.id}`);
+    formats.add(parseSpineVersion(v.spineVersion).format);
+  }
+  assert.deepEqual([...formats].sort(), ["4.1", "4.2"]);
 });
