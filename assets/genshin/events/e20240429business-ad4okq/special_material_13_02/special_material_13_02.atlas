@@ -1,0 +1,14 @@
+../special_material_13/special_material_13.webp
+size:238,391
+filter:Linear,Linear
+scale:0.55
+yy
+bounds:181,9,155,55
+offsets:0,1,155,56
+rotate:90
+杏仁
+bounds:2,2,162,175
+rotate:90
+高光
+bounds:2,168,208,221
+offsets:1,1,210,223

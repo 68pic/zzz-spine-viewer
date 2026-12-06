@@ -32,6 +32,12 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const SUPPORTED_JSON_FORMATS = ["4.1", "4.2"];
+// Genshin variants carry the runtime of the official page that played them. A page that
+// shipped spine-threejs 4.0 also read 4.0-format JSON; the viewer plays those variants on
+// spine-webgl 4.0 (js/app.js SPINE_RUNTIMES), which reads it the same way. A few 4.2 pages
+// played 4.0-format JSON with their 4.2 reader; the viewer reads it with the same 4.2
+// reader, so it shows what that page showed (pre-4.1 deform timelines are ignored by both).
+export const FORMATS_BY_PAGE_RUNTIME = { "4.0": ["4.0", "4.1", "4.2"], "4.2": ["4.0", "4.1", "4.2"] };
 export const SUPPORTED_SKEL_FORMATS = ["4.2"];
 
 // Keys the 4.2 JSON reader reads, plus editor-only keys it can safely ignore.
@@ -77,7 +83,13 @@ function issue(level, code, message) {
 }
 
 /** Analyse parsed skeleton JSON. Never throws; check `.ok` / `.errors`. */
-export function analyzeSkeletonJson(data) {
+/**
+ * `options.pageRuntime` ("4.0" | "4.2"): the official page runtime the data is matched
+ * against (Genshin event models). Without it the viewer's own rules apply (ZZZ, imports).
+ */
+export function analyzeSkeletonJson(data, options = {}) {
+  const pageFormats = options.pageRuntime ? FORMATS_BY_PAGE_RUNTIME[options.pageRuntime] : null;
+  const formats = pageFormats || SUPPORTED_JSON_FORMATS;
   const issues = [];
   const raw = data && data.skeleton && data.skeleton.spine;
   const version = parseSpineVersion(raw);
@@ -102,14 +114,14 @@ export function analyzeSkeletonJson(data) {
       raw == null
         ? "skeleton.spine is missing, so the Spine version is unknown"
         : `skeleton.spine ${JSON.stringify(raw)} is not a Spine version`));
-  } else if (!SUPPORTED_JSON_FORMATS.includes(version.format)) {
+  } else if (!formats.includes(version.format)) {
     const hint = version.major === 4 && version.minor >= 3
       ? " Re-export (or downgrade) it to 4.2 JSON; the viewer runs spine-webgl 4.2."
       : version.major < 4 || (version.major === 4 && version.minor === 0)
         ? " Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
         : "";
     issues.push(issue("error", "unsupported-version",
-      `Spine ${version.raw} JSON (format ${version.format}) is not supported; supported formats: ${SUPPORTED_JSON_FORMATS.join(", ")}.${hint}`));
+      `Spine ${version.raw} JSON (format ${version.format}) is not supported; supported formats: ${formats.join(", ")}.${hint}`));
   }
 
   if (legacyInheritBones) {
@@ -154,7 +166,12 @@ export function analyzeSkeletonJson(data) {
       for (const key of Object.keys(timelines || {})) if (!SLOT_TIMELINES.has(key)) unknownTimelines.add(`slots.${key}`);
     }
   }
-  if (legacyDeform.length) {
+  if (legacyDeform.length && options.pageRuntime === "4.0") {
+    // The 4.0 runtime reads this section; nothing is lost.
+  } else if (legacyDeform.length && options.pageRuntime === "4.2") {
+    issues.push(issue("warn", "legacy-deform-timelines",
+      `animation(s) ${legacyDeform.join(", ")} keep pre-4.1 "deform" timelines; the official page's 4.2 reader ignored them, and so does the viewer`));
+  } else if (legacyDeform.length) {
     issues.push(issue("error", "legacy-deform-timelines",
       `animation(s) ${legacyDeform.join(", ")} keep deform timelines in the pre-4.1 "deform" section, which the 4.2 reader ignores`));
   }
@@ -235,7 +252,7 @@ function finish(result) {
   return result;
 }
 
-export function analyzeSkeletonFile(file) {
+export function analyzeSkeletonFile(file, options = {}) {
   const buf = fs.readFileSync(file);
   if (path.extname(file).toLowerCase() === ".skel") return analyzeSkeletonBinary(buf);
   let data;
@@ -248,7 +265,7 @@ export function analyzeSkeletonFile(file) {
       issues: [issue("error", "unreadable-json", `skeleton JSON unreadable: ${error.message}`)],
     });
   }
-  return analyzeSkeletonJson(data);
+  return analyzeSkeletonJson(data, options);
 }
 
 /** One-line description for logs. */

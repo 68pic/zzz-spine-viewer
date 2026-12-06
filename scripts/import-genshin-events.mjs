@@ -205,7 +205,7 @@ export function requiredRegions(data) {
 }
 
 /** Inspect one extractor set: files, Spine version, completeness. Never throws. */
-export function inspectSet(dir) {
+export function inspectSet(dir, { pageRuntime = null } = {}) {
   const res = { ok: false, reason: null, spine: null };
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
     res.reason = "set folder missing";
@@ -225,7 +225,7 @@ export function inspectSet(dir) {
     res.reason = "no atlas";
     return res;
   }
-  const spine = analyzeSkeletonFile(skeletonPath);
+  const spine = analyzeSkeletonFile(skeletonPath, { pageRuntime });
   res.spine = spine;
   res.skeletonPath = skeletonPath;
   res.atlasPath = atlasPath;
@@ -405,7 +405,7 @@ export function importGenshinEvents(options = {}) {
         skip("extractor `_mismatch` bucket (files that matched no atlas)");
         continue;
       }
-      const info = inspectSet(path.join(outDir, slug, "organized", name));
+      const info = inspectSet(path.join(outDir, slug, "organized", name), { pageRuntime });
       if (!info.ok) {
         skip(info.reason, info.spine ? { spineVersion: info.spine.spineVersion || declared.spine_version || null } : {});
         continue;
@@ -433,6 +433,7 @@ export function importGenshinEvents(options = {}) {
         contentKey: info.contentKey,
       };
       if (pageRuntime === "4.0") model.reader = "4.0";
+      else if (info.spine.format === "4.0") model.pageRuntime = pageRuntime; // 4.0 data a 4.2 page played
       if (info.textureScale) model.textureScale = info.textureScale;
       const shared = byContent.get(info.contentKey);
       if (shared) {
@@ -521,6 +522,7 @@ export function importGenshinEvents(options = {}) {
           set: m.set,
         };
         if (m.reader) v.reader = m.reader;
+        if (m.pageRuntime) v.pageRuntime = m.pageRuntime;
         if (m.textureScale) v.textureScale = m.textureScale;
         if (pv && pv.skeleton === v.skeleton && pv.framing) v.framing = pv.framing;
         variants.push(v);

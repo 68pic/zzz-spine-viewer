@@ -282,3 +282,39 @@ test("sets whose skeleton needs regions the atlas lacks are skipped, and their o
   assert.ok(ip.events[0].models.some((m) => m.id === "tree"));
   assert.deepEqual(checkCatalog({ root }).errors, []);
 });
+
+test("4.0-format JSON is accepted only against an official page runtime that played it", async () => {
+  const { analyzeSkeletonJson } = await import("./spine-version.mjs");
+  const data = { skeleton: { spine: "4.0-from-4.1.24" }, bones: [{ name: "root" }], animations: { a: { deform: { default: {} } } } };
+  const plain = analyzeSkeletonJson(data);
+  assert.equal(plain.ok, false, "the viewer's own rules (ZZZ, import-spine) still reject 4.0");
+  assert.ok(plain.issues.some((i) => i.code === "unsupported-version"));
+  const on40 = analyzeSkeletonJson(data, { pageRuntime: "4.0" });
+  assert.equal(on40.ok, true, "the 4.0 runtime reads 4.0 JSON, including pre-4.1 deform");
+  assert.ok(!on40.issues.some((i) => i.code === "legacy-deform-timelines"));
+  const on42 = analyzeSkeletonJson(data, { pageRuntime: "4.2" });
+  assert.equal(on42.ok, true);
+  assert.ok(on42.issues.some((i) => i.code === "legacy-deform-timelines" && i.level === "warn"));
+  assert.equal(analyzeSkeletonJson({ ...data, skeleton: { spine: "3.8.99" } }, { pageRuntime: "4.0" }).ok, false);
+});
+
+test("Genshin catalog: every 4.0-format model plays on the runtime of a page that read it", () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, "data/catalog.json"), "utf8"));
+  const ip = catalog.ips.find((x) => x.id === "genshin");
+  const entries = [...ip.events.flatMap((e) => e.models), ...ip.characters.flatMap((c) => c.variants)];
+  for (const m of entries.filter((x) => /^4\.0/.test(x.spineVersion))) {
+    assert.ok(m.reader === "4.0" || m.pageRuntime === "4.2", `${m.skeleton}`);
+  }
+});
+
+test("reference runtime extraction reads webpack 4 (window.webpackJsonp) chunks", () => {
+  // Same shape as the 2022 pages' spine-threejs 4.0 bundle: an exports object literal.
+  const core = 'function(e,t,n){"use strict";var TransformConstraintTimeline=1;function o(){}o.prototype.readSkeletonData=function(x){return x};' +
+    'function a(){}e.exports={SkeletonJson:o,AnimationStateData:a}}';
+  const inner = `function(e){var t={};function n(r){if(t[r])return t[r].exports;var i=t[r]={i:r,l:!1,exports:{}};return e[r].call(i.exports,i,i.exports,n),i.l=!0,i.exports}` +
+    `return n.m=e,n.c=t,n.d=function(e,t,r){n.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:r})},n.r=function(e){Object.defineProperty(e,"__esModule",{value:!0})},` +
+    `n.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},n.p="",n(n.s=0)}([${core}])`;
+  const chunkSrc = `(window.webpackJsonp=window.webpackJsonp||[]).push([["vendors"],{"Ab3x":function(e,t,n){e.exports=${inner}}}]);`;
+  const built = buildGenshinCore(chunkSrc);
+  assert.equal(built.runtime, "4.0");
+});

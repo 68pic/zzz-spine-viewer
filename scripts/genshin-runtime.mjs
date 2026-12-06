@@ -67,7 +67,8 @@ export function chunkModules(chunkSource) {
     return 0;
   };
   const self = new Proxy({}, {
-    get: (target, key) => (typeof key === "string" && key.startsWith("webpackChunk") ? queue : target[key]),
+    // webpack 5 chunks push to self.webpackChunk<name>, webpack 4 to window.webpackJsonp.
+    get: (target, key) => (typeof key === "string" && (key.startsWith("webpackChunk") || key === "webpackJsonp") ? queue : target[key]),
     set: (target, key, value) => {
       target[key] = value;
       return true;

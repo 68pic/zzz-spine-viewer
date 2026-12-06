@@ -7,6 +7,18 @@
       "core": "9639b44de5de80ec05c1e02a80e71f6f0fa622364224e2e46c6457519daaf12e",
       "runtime": "4.2"
     },
+    "e20220303-birthday": {
+      "url": "https://webstatic.mihoyo.com/ys/event/e20220303-birthday/vendors.454e9224af.js",
+      "sha256": "e10b74e2fc097679ea3e9d74c869b9d786263d3c3b92813de67664fa7ec6078b",
+      "core": "6455079da1b59f23b844215460fd0270a560a1332e02941b7a67980ef0af600d",
+      "runtime": "4.0"
+    },
+    "e20220526yelan-q8ne": {
+      "url": "https://act.hoyoverse.com/ys/event/e20220526yelan-q8ne/vendors.9a9f25b725.js",
+      "sha256": "9615159b3c0ca58d757bca9bbc8322c2fc12c7c196183a1c8f69681feb5a2088",
+      "core": "ccca4b13ccdc47d672c1fa92728ebbab632401762af7b1202180346842312443",
+      "runtime": "4.0"
+    },
     "e20220722dream-6bgs": {
       "url": "https://act.hoyoverse.com/ys/event/e20220722dream-6bgs/vendors_2f6c3e74eba97abaffbd.js",
       "sha256": "1d1da7453e8fd2f223949621df0d0070b924899eb76afd94acc432407cc247df",
