@@ -1,162 +1,230 @@
-// キャラクター設定
-const characters = {
-    yoshunkou: {
-        name: "YoShunkou",
-        jsonUrl: "assets/spine/YoShunkou.json",
-        atlasUrl: "assets/spine/YoShunkou.atlas",
-        animation: "Loop"
-    },
-    zhao: {
-        name: "Zhao",
-        jsonUrl: "assets/spine/Zhao.json",
-        atlasUrl: "assets/spine/Zhao.atlas",
-        animation: "Loop"
-    },
-    dialyn: {
-        name: "Dialyn",
-        jsonUrl: "assets/spine/Dialyn.json",
-        atlasUrl: "assets/spine/Dialyn.atlas",
-        animation: "loop"
-    },
-    banyue: {
-        name: "Banyue",
-        jsonUrl: "assets/spine/Banyue.json",
-        atlasUrl: "assets/spine/Banyue.atlas",
-        animation: "Loop"
-    },
-    lucia: {
-        name: "リシュア (Lucia)",
-        jsonUrl: "assets/spine/リシュア.json",
-        atlasUrl: "assets/spine/リシュア.atlas",
-        animation: "loop"
-    },
-    yidhari: {
-        name: "イドリー (Yidhari)",
-        jsonUrl: "assets/spine/yidhari.json",
-        atlasUrl: "assets/spine/yidhari.atlas",
-        animation: "idle"
-    },
-    seed: {
-        name: "Seed",
-        jsonUrl: "assets/spine/seed.json",
-        atlasUrl: "assets/spine/seed.atlas",
-        animation: "loop"
-    },
-    aofeisi: {
-        name: "Aofeisi",
-        jsonUrl: "assets/spine/Aofeisi.json",
-        atlasUrl: "assets/spine/Aofeisi.atlas",
-        animation: "Loop"
-    },
-    youye: {
-        name: "柚叶 (Youye)",
-        jsonUrl: "assets/spine/柚叶.json",
-        atlasUrl: "assets/spine/柚叶.atlas",
-        animation: "loop"
-    },
-    alice: {
-        name: "爱丽丝 (Alice)",
-        jsonUrl: "assets/spine/爱丽丝.json",
-        atlasUrl: "assets/spine/爱丽丝.atlas",
-        animation: "Loop"
-    },
-    jufufu: {
-        name: "橘福福 (Jufufu)",
-        jsonUrl: "assets/spine/橘福福.json",
-        atlasUrl: "assets/spine/橘福福.atlas",
-        animation: "loop"
-    },
-    yixuan: {
-        name: "儀玄 (Yixuan)",
-        jsonUrl: "assets/spine/儀玄.json",
-        atlasUrl: "assets/spine/儀玄.atlas",
-        animation: "idle"
-    },
-    spanbi: {
-        name: "SPアンビー (SP Anbi)",
-        jsonUrl: "assets/spine/SPアンビー.json",
-        atlasUrl: "assets/spine/SPアンビー.atlas",
-        animation: "loop"
-    },
-    trigger: {
-        name: "トリガー (Trigger)",
-        jsonUrl: "assets/spine/トリガー.json",
-        atlasUrl: "assets/spine/トリガー.atlas",
-        animation: "Loop"
-    },
-    evelyn: {
-        name: "Evelyn",
-        jsonUrl: "assets/spine/Evelyn.json",
-        atlasUrl: "assets/spine/Evelyn.atlas",
-        animation: "Loop"
-    },
-    yao: {
-        name: "Yao",
-        jsonUrl: "assets/spine/Yao.json",
-        atlasUrl: "assets/spine/Yao.atlas",
-        animation: "Loop"
-    },
-    vivian: {
-        name: "Vivian",
-        jsonUrl: "assets/spine/Vivian.json",
-        atlasUrl: "assets/spine/Vivian.atlas",
-        animation: "Loop"
-    },
-    hugo: {
-        name: "Hugo",
-        jsonUrl: "assets/spine/hugo.json",
-        atlasUrl: "assets/spine/Hugo.atlas",
-        animation: "loop"
-    },
-    youzhen: {
-        name: "悠真 (Qianyuyouzhen)",
-        jsonUrl: "assets/spine/悠真.json",
-        atlasUrl: "assets/spine/悠真.atlas",
-        animation: "Loop"
-    },
-    xingjianya: {
-        name: "雅 (Xingjianya)",
-        jsonUrl: "assets/spine/雅.json",
-        atlasUrl: "assets/spine/雅.atlas",
-        animation: "loop"
-    },
-    chinatsu: {
-        name: "千夏 (Chinatsu)",
-        jsonUrl: "assets/spine/Chinatsu.json",
-        atlasUrl: "assets/spine/Chinatsu.atlas",
-        animation: "idle"
-    },
-    aria: {
-        name: "爱芮 (Aria)",
-        jsonUrl: "assets/spine/Aria.json",
-        atlasUrl: "assets/spine/Aria.atlas",
-        animation: "loop3"
-    }
+// The catalog (data/catalog.json) is the list of IPs, characters, icons, and spine sets.
+// Zenless Zone Zero keeps the original asset paths. Trilingual names for that IP still
+// come from zenless_zone_zero_characters.csv so the on-screen names stay the same.
+
+const state = {
+    catalog: null,
+    ipId: null,
+    characterId: null,
+    setId: null
 };
 
-// グローバル変数
-let currentCharacter = null;
 let spineCanvas = null;
 let currentApp = null;
-let characterDataMap = new Map(); // Store CSV data: key -> {ja, en, cn, rarity}
+let loadToken = 0;
+let namesLoadToken = 0;
+const characterDataMap = new Map();
 
-// CSV読み込み・パース関数
-async function loadCharacterData() {
+function getIp(ipId) {
+    if (!state.catalog) return null;
+    return state.catalog.ips.find((ip) => ip.id === ipId) || null;
+}
+
+function getCharacter(ip, characterId) {
+    if (!ip) return null;
+    return ip.characters.find((character) => character.id === characterId) || null;
+}
+
+function variantsOf(character) {
+    if (!character) return [];
+    if (Array.isArray(character.variants) && character.variants.length) return character.variants;
+    if (Array.isArray(character.sets)) return character.sets;
+    return [];
+}
+
+function getVariant(character, variantId) {
+    const variants = variantsOf(character);
+    if (!variants.length) return null;
+    return variants.find((variant) => variant.id === variantId) || variants[0];
+}
+
+function showLoading(message) {
+    const loadingDiv = document.getElementById('loading');
+    if (!loadingDiv) return;
+    loadingDiv.textContent = message || 'Loading...';
+    loadingDiv.style.display = 'flex';
+}
+
+function hideLoading() {
+    const loadingDiv = document.getElementById('loading');
+    if (loadingDiv && loadingDiv.textContent === 'Loading...') {
+        loadingDiv.style.display = 'none';
+    }
+}
+
+function applyIpTheme(ip) {
+    document.documentElement.style.setProperty('--accent', (ip && ip.accent) || '#ffd700');
+    const titleName = (ip && (ip.shortName || ip.name)) || 'Spine';
+    document.title = `${titleName} Spine Viewer`;
+}
+
+function renderIpSelect() {
+    const select = document.getElementById('ip-select');
+    if (!select) return;
+    select.replaceChildren();
+    for (const ip of state.catalog.ips) {
+        const option = document.createElement('option');
+        option.value = ip.id;
+        option.textContent = ip.name || ip.id;
+        select.appendChild(option);
+    }
+}
+
+function renderIcons(ip) {
+    const container = document.getElementById('character-icons');
+    if (!container) return;
+    container.replaceChildren();
+    for (const character of ip.characters) {
+        let node;
+        if (character.icon) {
+            node = document.createElement('img');
+            node.src = character.icon;
+            node.alt = character.alt || character.name || character.id;
+        } else {
+            node = document.createElement('button');
+            node.type = 'button';
+            const label = character.name || character.id;
+            node.textContent = label.slice(0, 2);
+            node.title = label;
+        }
+        node.className = 'character-icon';
+        node.dataset.character = character.id;
+        if (character.id === state.characterId) node.classList.add('active');
+        container.appendChild(node);
+    }
+}
+
+function markActiveIcon(characterId) {
+    document.querySelectorAll('#character-icons .character-icon').forEach((icon) => {
+        icon.classList.toggle('active', icon.dataset.character === characterId);
+    });
+}
+
+function closeVariantMenu() {
+    const button = document.getElementById('variant-button');
+    const menu = document.getElementById('variant-menu');
+    if (menu) menu.hidden = true;
+    if (button) button.setAttribute('aria-expanded', 'false');
+}
+
+function renderVariantMenu(character) {
+    const wrap = document.getElementById('variant-switcher');
+    const button = document.getElementById('variant-button');
+    const menu = document.getElementById('variant-menu');
+    if (!wrap || !button || !menu) return;
+    const variants = variantsOf(character);
+    const multiple = variants.length > 1;
+    wrap.hidden = !multiple;
+    button.disabled = !multiple;
+    document.body.classList.toggle('has-variants', multiple);
+    menu.replaceChildren();
+    closeVariantMenu();
+    const current = variants.find((variant) => variant.id === state.setId) || variants[0];
+    button.textContent = current ? (current.label || current.id) : '';
+    for (const variant of variants) {
+        const item = document.createElement('li');
+        item.setAttribute('role', 'none');
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.setAttribute('role', 'option');
+        option.dataset.variant = variant.id;
+        option.textContent = variant.label || variant.id;
+        option.className = 'variant-option';
+        if (current && variant.id === current.id) {
+            option.classList.add('active');
+            option.setAttribute('aria-selected', 'true');
+        } else {
+            option.setAttribute('aria-selected', 'false');
+        }
+        item.appendChild(option);
+        menu.appendChild(item);
+    }
+}
+
+function writeUrl() {
+    const params = new URLSearchParams(location.search);
+    params.set('ip', state.ipId);
+    params.set('character', state.characterId);
+    const ip = getIp(state.ipId);
+    const character = getCharacter(ip, state.characterId);
+    const variants = variantsOf(character);
+    if (variants.length > 1 && state.setId && state.setId !== variants[0].id) {
+        params.set('variant', state.setId);
+    } else {
+        params.delete('variant');
+    }
+    params.delete('set');
+    const query = params.toString();
+    history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}`);
+}
+
+function hasExplicitNames(character) {
+    const names = character && character.names;
+    return Boolean(names && (names.ja || names.en || names.cn));
+}
+
+function updateNameDisplay(characterId) {
+    const container = document.getElementById('character-name-container');
+    if (!container || !characterId) return;
+
+    const ip = getIp(state.ipId);
+    const charInfo = getCharacter(ip, characterId);
+    if (!charInfo) {
+        console.error(`Character not found: ${characterId}`);
+        return;
+    }
+
+    const jaEl = container.querySelector('.name-line.ja');
+    const enEl = container.querySelector('.name-line.en');
+    const cnEl = container.querySelector('.name-line.cn');
+    const data = characterDataMap.get(characterId);
+
+    if (hasExplicitNames(charInfo)) {
+        if (jaEl) jaEl.textContent = charInfo.names.ja || '';
+        if (enEl) enEl.textContent = charInfo.names.en || '';
+        if (cnEl) cnEl.textContent = charInfo.names.cn || '';
+        return;
+    }
+
+    if (data) {
+        if (jaEl) jaEl.textContent = data.ja;
+        if (enEl) enEl.textContent = data.en;
+        if (cnEl) cnEl.textContent = data.cn;
+        return;
+    }
+
+    let displayJa = charInfo.name || characterId;
+    let displayEn = '';
+    if (displayJa.includes('(')) {
+        const parts = displayJa.split('(');
+        displayJa = parts[0].trim();
+        displayEn = parts[1].replace(')', '').trim();
+    }
+    if (jaEl) jaEl.textContent = displayJa;
+    if (enEl) enEl.textContent = displayEn;
+    if (cnEl) cnEl.textContent = '';
+}
+
+// CSV names for IPs that still ship a namesFile. ZZZ keeps the original matcher.
+async function loadNamesForIp(ip) {
+    const token = ++namesLoadToken;
+    characterDataMap.clear();
+    if (!ip || !ip.namesFile) return;
+
     try {
-        const response = await fetch('zenless_zone_zero_characters.csv');
+        const response = await fetch(ip.namesFile);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const text = await response.text();
-        const lines = text.split('\n');
+        if (token !== namesLoadToken) return;
 
-        // Skip header (line 0)
+        const lines = text.split('\n');
         for (let i = 1; i < lines.length; i++) {
             const line = lines[i].trim();
             if (!line || line.startsWith('#')) continue;
 
-            // CSV parsing (handling quotes)
             const parts = [];
             let current = '';
             let inQuote = false;
-
             for (let char of line) {
                 if (char === '"') {
                     inQuote = !inQuote;
@@ -170,23 +238,16 @@ async function loadCharacterData() {
             parts.push(current.trim());
 
             if (parts.length >= 3) {
-                // Mapping CSV data to internal keys
-                // Dictionary matching based on name similarity or hardcoded map
-                // Helper to normalize strings for comparison
-                const normalize = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-
+                const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
                 const jaName = parts[0];
                 const enName = parts[1];
                 const cnName = parts[2];
                 const rarity = parts[3];
 
-                // Attempt to match with internal characters object
-                for (const [key, charObj] of Object.entries(characters)) {
-                    // Start with simple heuristics
+                for (const character of ip.characters) {
+                    const key = character.id;
                     const keyNorm = normalize(key);
                     const enNameNorm = normalize(enName);
-
-                    // Specific mapping fixes based on known data
                     if (
                         (key === 'yoshunkou' && jaName.includes('葉瞬光')) ||
                         (key === 'youzhen' && jaName.includes('浅羽悠真')) ||
@@ -211,23 +272,22 @@ async function loadCharacterData() {
             }
         }
 
-        // Manually patch missing ones or specific overrides if heuristics fail
-        // E.g., handling 'Zhao' if not found, or 'Seed'
-
-        // Update initial display
-        updateNameDisplay(currentCharacter);
-
+        if (token === namesLoadToken) updateNameDisplay(state.characterId);
     } catch (e) {
-        console.error("Failed to load character data:", e);
+        console.error('Failed to load character data:', e);
     }
 }
 
-
-// Spineアプリケーションクラス
 class CharacterApp {
-    constructor(characterKey) {
-        this.characterKey = characterKey;
-        this.character = characters[characterKey];
+    constructor(character, set) {
+        this.characterKey = character.id;
+        this.character = {
+            name: character.name,
+            jsonUrl: set.skeleton,
+            atlasUrl: set.atlas,
+            animation: set.animation,
+            format: set.format || (String(set.skeleton).toLowerCase().endsWith('.skel') ? 'skel' : 'json')
+        };
         this.skeleton = null;
         this.animationState = null;
         this.cameraController = null;
@@ -238,47 +298,60 @@ class CharacterApp {
     }
 
     loadAssets(canvas) {
-        // JSONファイルとアトラスを読み込む
-        canvas.assetManager.loadText(this.character.jsonUrl);
+        if (this.character.format === 'skel') {
+            canvas.assetManager.loadBinary(this.character.jsonUrl);
+        } else {
+            canvas.assetManager.loadText(this.character.jsonUrl);
+        }
         canvas.assetManager.loadTextureAtlas(this.character.atlasUrl);
     }
 
     initialize(canvas) {
+        try {
+            this.initializeSkeleton(canvas);
+        } catch (error) {
+            console.error(error);
+            showLoading('Failed to load character');
+            throw error;
+        }
+    }
+
+    initializeSkeleton(canvas) {
         let assetManager = canvas.assetManager;
-
-        // アトラスを取得
         var atlas = assetManager.require(this.character.atlasUrl);
-
-        // AtlasAttachmentLoaderを作成
         var atlasLoader = new spine.AtlasAttachmentLoader(atlas);
-
-        // SkeletonJsonインスタンスを作成
-        var skeletonJson = new spine.SkeletonJson(atlasLoader);
-
-        // JSONをパースしてスケルトンデータを作成
-        var skeletonData = skeletonJson.readSkeletonData(assetManager.require(this.character.jsonUrl));
+        var skeletonData;
+        if (this.character.format === 'skel') {
+            var bytes = assetManager.require(this.character.jsonUrl);
+            var skeletonBinary = new spine.SkeletonBinary(atlasLoader);
+            skeletonData = skeletonBinary.readSkeletonData(bytes);
+        } else {
+            var skeletonJson = new spine.SkeletonJson(atlasLoader);
+            skeletonData = skeletonJson.readSkeletonData(assetManager.require(this.character.jsonUrl));
+        }
         this.skeleton = new spine.Skeleton(skeletonData);
 
-        // スケルトンの位置を設定
         this.skeleton.x = 0;
         this.skeleton.y = 0;
 
-        // AnimationStateを作成し、アニメーションを設定
         var animationStateData = new spine.AnimationStateData(skeletonData);
         this.animationState = new spine.AnimationState(animationStateData);
-        this.animationState.setAnimation(0, this.character.animation, true);
+        var animName = this.character.animation;
+        var available = (skeletonData.animations || []).map((animation) => animation.name);
+        if (available.length && !available.includes(animName)) {
+            console.warn(`Animation "${animName}" missing for ${this.characterKey}; using a fallback`);
+            animName = available.find((name) => /^idle$/i.test(name))
+                || available.find((name) => /idle|loop/i.test(name))
+                || available[0];
+        }
+        if (animName) this.animationState.setAnimation(0, animName, true);
 
-        // 初期アニメーションを適用してスケルトンを更新
         this.skeleton.setToSetupPose();
         this.skeleton.updateWorldTransform(spine.Physics.update);
 
-        // CameraControllerを追加（ズーム・パン機能を有効化）
         this.cameraController = new spine.CameraController(canvas.htmlCanvas, canvas.renderer.camera);
-
-        // 実験：zoomの動作を確認
         this.experimentWithZoom(canvas);
 
-        // DebugRendererの初期化
         const gl = canvas.context.gl;
         this.debugRenderer = new spine.SkeletonDebugRenderer(gl);
         this.debugRenderer.drawBones = true;
@@ -287,27 +360,20 @@ class CharacterApp {
         this.debugRenderer.drawMeshTriangles = false;
         this.debugRenderer.drawPaths = false;
 
-        // デバッグ描画用のシェーダーとShapeRendererを作成
         this.debugShader = spine.Shader.newColored(gl);
         this.shapes = new spine.ShapeRenderer(gl);
 
-        // ボーン表示チェックボックスの状態を取得
         const checkbox = document.getElementById('toggle-bones');
         if (checkbox) {
             this.showBones = checkbox.checked;
         }
 
-        // ローディング表示を削除
-        const loadingDiv = document.getElementById('loading');
-        if (loadingDiv) {
-            loadingDiv.style.display = 'none';
-        }
+        hideLoading();
     }
 
     experimentWithZoom(canvas) {
         const camera = canvas.renderer.camera;
 
-        // 実際のブラウザの高さと幅を取得
         const browserHeight = window.innerHeight;
         const browserWidth = window.innerWidth;
         const canvasHeight = canvas.htmlCanvas.height;
@@ -316,13 +382,11 @@ class CharacterApp {
         const size = new spine.Vector2();
         this.skeleton.getBounds(offset, size);
 
-        // 計算：キャラクターの高さをブラウザの高さに合わせる
         // zoom = character_height / browser_height
         // 係数で調整可能（小さくするほどキャラクターが大きく表示される）
-        const zoomFactor = 0.425;  // 調整用（0.425 = 2倍スケール）
+        const zoomFactor = 0.425;
         const calculatedZoom = (size.y / browserHeight) * zoomFactor;
 
-        // カメラの位置を設定
         const boundingCenterX = offset.x + size.x / 2;
         // Y位置：キャラクターの3/5の位置（下から3/5、上から2/5）
         const targetY = offset.y + size.y * (3 / 5);
@@ -332,210 +396,179 @@ class CharacterApp {
         camera.zoom = calculatedZoom;
     }
 
-    adjustInitialCameraView(canvas) {
-        // スケルトンの描画範囲（境界ボックス）を取得
-        const offset = new spine.Vector2();
-        const size = new spine.Vector2();
-        this.skeleton.getBounds(offset, size);
-
-        const camera = canvas.renderer.camera;
-        const canvasWidth = canvas.htmlCanvas.width;
-        const canvasHeight = canvas.htmlCanvas.height;
-
-        // 描画範囲の重要な座標
-        const boundingTop = offset.y + size.y;      // 境界ボックスの上端
-        const boundingCenter = offset.y + size.y / 2;  // 境界ボックスの中央（height/2の位置）
-        const boundingBottom = offset.y;            // 境界ボックスの下端
-        const centerX = offset.x + size.x / 2;      // 横方向の中央
-
-        // シンプルなアプローチ：ズームはデフォルトのまま、位置だけ調整
-        // カメラのX位置は描画範囲の中央
-        camera.position.x = centerX;
-        // カメラのY位置は描画範囲の中央
-        camera.position.y = boundingCenter;
-        // zoomはデフォルトのまま（触らない）
-    }
-
     update(canvas, delta) {
-        // アニメーションステートを更新
         this.animationState.update(delta);
-        // スケルトンに適用
         this.animationState.apply(this.skeleton);
-        // ボーンのトランスフォームを更新
         this.skeleton.updateWorldTransform(spine.Physics.update);
     }
 
     render(canvas) {
         let renderer = canvas.renderer;
-
-        // ビューポートをキャンバス全体にリサイズ
         renderer.resize(spine.ResizeMode.Expand);
-
-        // 背景をクリア（透明背景）
         canvas.clear(0, 0, 0, 0);
-
-        // レンダリング開始
         renderer.begin();
-
-        // スケルトンを描画（premultiplied alphaを無効化）
         renderer.drawSkeleton(this.skeleton, false);
-
-        // レンダリング完了
         renderer.end();
 
-        // ボーン表示が有効な場合はデバッグレンダリング
         if (this.showBones && this.debugRenderer && this.debugShader && this.shapes) {
-            // デバッグシェーダーをバインド
             this.debugShader.bind();
-
-            // カメラの変換行列を取得して設定
             const mvp = renderer.camera.projectionView;
             this.debugShader.setUniform4x4f(spine.Shader.MVP_MATRIX, mvp.values);
-
-            // Shape描画開始
             this.shapes.begin(this.debugShader);
-
-            // デバッグレンダリング
             this.debugRenderer.draw(this.shapes, this.skeleton);
-
-            // Shape描画終了
             this.shapes.end();
-
-            // シェーダーをアンバインド
             this.debugShader.unbind();
         }
     }
 
     dispose() {
-        // クリーンアップ処理
         if (this.cameraController) {
             this.cameraController.dispose();
         }
     }
 }
 
-// キャラクター切り替え関数
-function switchCharacter(characterKey) {
-    if (currentCharacter === characterKey) return;
-
-    // ローディング表示
-    const loadingDiv = document.getElementById('loading');
-    if (loadingDiv) {
-        loadingDiv.style.display = 'flex';
-    }
-
-    // アクティブアイコンを更新
-    document.querySelectorAll('.character-icon').forEach(icon => {
-        icon.classList.remove('active');
-    });
-    const selectedIcon = document.querySelector(`[data-character="${characterKey}"]`);
-    if (selectedIcon) {
-        selectedIcon.classList.add('active');
-    }
-
-    // キャラクター名を更新
-    updateNameDisplay(characterKey);
-
-    currentCharacter = characterKey;
-
-    // 既存のSpineCanvasを破棄
-    if (spineCanvas) {
-        const canvasElement = document.getElementById('spine-canvas');
-        if (canvasElement) {
-            // 新しいcanvas要素を作成して置き換え
-            const newCanvas = document.createElement('canvas');
-            newCanvas.id = 'spine-canvas';
-            canvasElement.parentNode.replaceChild(newCanvas, canvasElement);
-        }
-    }
-
-    // 少し遅延を入れてから新しいキャラクターを読み込む
-    setTimeout(() => {
-        loadCharacter(characterKey);
-    }, 100);
+function replaceCanvasElement() {
+    const canvasElement = document.getElementById('spine-canvas');
+    if (!canvasElement) return;
+    const newCanvas = document.createElement('canvas');
+    newCanvas.id = 'spine-canvas';
+    canvasElement.parentNode.replaceChild(newCanvas, canvasElement);
 }
 
-// キャラクター読み込み関数
-function loadCharacter(characterKey) {
-    // 新しいアプリケーションインスタンスを作成
-    currentApp = new CharacterApp(characterKey);
-
-    // SpineCanvasを作成
+function loadCharacter(character, set) {
+    currentApp = new CharacterApp(character, set);
     spineCanvas = new spine.SpineCanvas(document.getElementById('spine-canvas'), {
         app: currentApp
     });
 }
 
-// 初期化
-document.addEventListener('DOMContentLoaded', function () {
-    // アイコンクリックイベント
-    document.querySelectorAll('.character-icon').forEach(icon => {
-        icon.addEventListener('click', function () {
-            const character = this.getAttribute('data-character');
-            switchCharacter(character);
-        });
-    });
+function switchTo(character, set, { updateUrl = false, force = false } = {}) {
+    if (!character || !set) return;
+    if (!force && state.characterId === character.id && state.setId === set.id) return;
 
-    // ボーン表示チェックボックスのイベント
+    showLoading();
+    state.characterId = character.id;
+    state.setId = set.id;
+    markActiveIcon(character.id);
+    renderVariantMenu(character);
+    updateNameDisplay(character.id);
+    if (updateUrl) writeUrl();
+
+    const delay = spineCanvas ? 100 : 0;
+    if (spineCanvas) replaceCanvasElement();
+
+    const token = ++loadToken;
+    setTimeout(() => {
+        if (token !== loadToken) return;
+        loadCharacter(character, set);
+    }, delay);
+}
+
+function selectIp(ipId, { characterId = null, setId = null, updateUrl = false } = {}) {
+    const ip = getIp(ipId) || (state.catalog.ips.length ? state.catalog.ips[0] : null);
+    if (!ip) {
+        showLoading('No IPs in catalog');
+        return;
+    }
+    state.ipId = ip.id;
+    const select = document.getElementById('ip-select');
+    if (select) select.value = ip.id;
+    applyIpTheme(ip);
+    renderIcons(ip);
+    loadNamesForIp(ip);
+
+    const character = getCharacter(ip, characterId) || ip.characters[0];
+    if (!character) {
+        state.characterId = null;
+        state.setId = null;
+        renderVariantMenu(null);
+        showLoading('No characters');
+        return;
+    }
+    const set = getVariant(character, setId);
+    if (!set) {
+        showLoading('No spine set');
+        return;
+    }
+    switchTo(character, set, { updateUrl, force: true });
+}
+
+function bindStaticControls() {
+    const icons = document.getElementById('character-icons');
+    if (icons) {
+        icons.addEventListener('click', (event) => {
+            const icon = event.target.closest('[data-character]');
+            if (!icon) return;
+            const ip = getIp(state.ipId);
+            const character = getCharacter(ip, icon.dataset.character);
+            const variants = variantsOf(character);
+            if (!variants.length) return;
+            switchTo(character, variants[0], { updateUrl: true, force: false });
+        });
+    }
+
+    const variantButton = document.getElementById('variant-button');
+    const variantMenu = document.getElementById('variant-menu');
+    if (variantButton && variantMenu) {
+        variantButton.addEventListener('click', () => {
+            const open = variantMenu.hidden;
+            variantMenu.hidden = !open;
+            variantButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        variantMenu.addEventListener('click', (event) => {
+            const option = event.target.closest('[data-variant]');
+            if (!option) return;
+            const ip = getIp(state.ipId);
+            const character = getCharacter(ip, state.characterId);
+            const variant = getVariant(character, option.dataset.variant);
+            closeVariantMenu();
+            if (!character || !variant) return;
+            switchTo(character, variant, { updateUrl: true });
+        });
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('#variant-switcher')) closeVariantMenu();
+        });
+    }
+
+    const ipSelect = document.getElementById('ip-select');
+    if (ipSelect) {
+        ipSelect.addEventListener('change', () => {
+            selectIp(ipSelect.value, { updateUrl: true });
+        });
+    }
+
     const bonesToggle = document.getElementById('toggle-bones');
     if (bonesToggle) {
         bonesToggle.addEventListener('change', function () {
-            if (currentApp) {
-                currentApp.showBones = this.checked;
-            }
+            if (currentApp) currentApp.showBones = this.checked;
         });
     }
+}
 
-    // 初期キャラクター読み込み（一番上のアイコンを自動取得）
-    const firstIcon = document.querySelector('.character-icon');
-    if (firstIcon) {
-        const firstCharacter = firstIcon.getAttribute('data-character');
-        currentCharacter = firstCharacter;
-        firstIcon.classList.add('active');
-        loadCharacter(firstCharacter);
+document.addEventListener('DOMContentLoaded', async function () {
+    bindStaticControls();
+    if (typeof spine === 'undefined') {
+        showLoading('Spine runtime failed to load');
+        return;
     }
-
-    // CSVデータの読み込み開始
-    loadCharacterData();
-});
-
-function updateNameDisplay(characterKey) {
-    const container = document.getElementById('character-name-container');
-    if (!container) return;
-
-    const data = characterDataMap.get(characterKey);
-    const charInfo = characters[characterKey];
-
-    // charInfoが存在しない場合のエラーハンドリング
-    if (!charInfo) {
-        console.error(`Character not found: ${characterKey}`);
-        console.error(`Available characters:`, Object.keys(characters));
+    showLoading();
+    try {
+        const response = await fetch('data/catalog.json');
+        if (!response.ok) throw new Error(`catalog HTTP ${response.status}`);
+        state.catalog = await response.json();
+        if (!state.catalog.ips || !state.catalog.ips.length) throw new Error('catalog has no IPs');
+    } catch (error) {
+        console.error(error);
+        showLoading('Failed to load catalog');
         return;
     }
 
-    const jaEl = container.querySelector('.name-line.ja');
-    const enEl = container.querySelector('.name-line.en');
-    const cnEl = container.querySelector('.name-line.cn');
-
-    if (data) {
-        if (jaEl) jaEl.textContent = data.ja;
-        if (enEl) enEl.textContent = data.en;
-        if (cnEl) cnEl.textContent = data.cn;
-    } else {
-        // Fallback if not found in CSV
-        // Try to parse existing name: "Name (EnName)"
-        let displayJa = charInfo.name;
-        let displayEn = "";
-
-        // Simple parse assuming "Name (EnName)" format often used in original
-        if (charInfo.name.includes('(')) {
-            const parts = charInfo.name.split('(');
-            displayJa = parts[0].trim();
-            displayEn = parts[1].replace(')', '').trim();
-        }
-
-        if (jaEl) jaEl.textContent = displayJa;
-        if (enEl) enEl.textContent = displayEn;
-        if (cnEl) cnEl.textContent = "";
-    }
-}
+    renderIpSelect();
+    const params = new URLSearchParams(location.search);
+    selectIp(params.get('ip') || state.catalog.defaultIp, {
+        characterId: params.get('character'),
+        setId: params.get('variant') || params.get('set'),
+        updateUrl: false
+    });
+});

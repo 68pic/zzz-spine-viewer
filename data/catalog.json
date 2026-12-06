@@ -1,0 +1,447 @@
+{
+  "version": 1,
+  "defaultIp": "zzz",
+  "ips": [
+    {
+      "id": "zzz",
+      "name": "Zenless Zone Zero",
+      "shortName": "ZZZ",
+      "names": {
+        "ja": "ゼンレスゾーンゼロ",
+        "en": "Zenless Zone Zero",
+        "cn": "绝区零"
+      },
+      "accent": "#ffd700",
+      "namesFile": "zenless_zone_zero_characters.csv",
+      "characters": [
+        {
+          "id": "chinatsu",
+          "name": "千夏 (Chinatsu)",
+          "alt": "千夏",
+          "icon": "assets/ui/icon_Chinatsu.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/Chinatsu.json",
+              "atlas": "assets/spine/Chinatsu.atlas",
+              "animation": "idle",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "aria",
+          "name": "爱芮 (Aria)",
+          "alt": "爱芮",
+          "icon": "assets/ui/icon_Aria.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/Aria.json",
+              "atlas": "assets/spine/Aria.atlas",
+              "animation": "loop3",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "yoshunkou",
+          "name": "YoShunkou",
+          "alt": "YoShunkou",
+          "icon": "assets/ui/icon_YoShunkou.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/YoShunkou.json",
+              "atlas": "assets/spine/YoShunkou.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "zhao",
+          "name": "Zhao",
+          "alt": "Zhao",
+          "icon": "assets/ui/icon_zhao.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/Zhao.json",
+              "atlas": "assets/spine/Zhao.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "dialyn",
+          "name": "Dialyn",
+          "alt": "Dialyn",
+          "icon": "assets/ui/icon_Dialyn.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/Dialyn.json",
+              "atlas": "assets/spine/Dialyn.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "banyue",
+          "name": "Banyue",
+          "alt": "Banyue",
+          "icon": "assets/ui/icon_Banyue.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/Banyue.json",
+              "atlas": "assets/spine/Banyue.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "lucia",
+          "name": "リシュア (Lucia)",
+          "alt": "リシュア",
+          "icon": "assets/ui/icon_Lucia.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/リシュア.json",
+              "atlas": "assets/spine/リシュア.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "yidhari",
+          "name": "イドリー (Yidhari)",
+          "alt": "イドリー",
+          "icon": "assets/ui/icon_Yidhari.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/yidhari.json",
+              "atlas": "assets/spine/yidhari.atlas",
+              "animation": "idle",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "seed",
+          "name": "Seed",
+          "alt": "Seed",
+          "icon": "assets/ui/icon_Seed.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/seed.json",
+              "atlas": "assets/spine/seed.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "aofeisi",
+          "name": "Aofeisi",
+          "alt": "Aofeisi",
+          "icon": "assets/ui/icon_Aofeisi.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/Aofeisi.json",
+              "atlas": "assets/spine/Aofeisi.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "youye",
+          "name": "柚叶 (Youye)",
+          "alt": "柚叶",
+          "icon": "assets/ui/icon_Youye.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/柚叶.json",
+              "atlas": "assets/spine/柚叶.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "alice",
+          "name": "爱丽丝 (Alice)",
+          "alt": "爱丽丝",
+          "icon": "assets/ui/icon_Alice.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/爱丽丝.json",
+              "atlas": "assets/spine/爱丽丝.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "jufufu",
+          "name": "橘福福 (Jufufu)",
+          "alt": "橘福福",
+          "icon": "assets/ui/icon_Jufufu.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/橘福福.json",
+              "atlas": "assets/spine/橘福福.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "yixuan",
+          "name": "儀玄 (Yixuan)",
+          "alt": "儀玄",
+          "icon": "assets/ui/icon_Yixuan.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/儀玄.json",
+              "atlas": "assets/spine/儀玄.atlas",
+              "animation": "idle",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "spanbi",
+          "name": "SPアンビー (SP Anbi)",
+          "alt": "SPアンビー",
+          "icon": "assets/ui/icon_SPAnbi.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/SPアンビー.json",
+              "atlas": "assets/spine/SPアンビー.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "trigger",
+          "name": "トリガー (Trigger)",
+          "alt": "トリガー",
+          "icon": "assets/ui/icon_Trigger.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/トリガー.json",
+              "atlas": "assets/spine/トリガー.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "evelyn",
+          "name": "Evelyn",
+          "alt": "Evelyn",
+          "icon": "assets/ui/icon_Evelyn.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/Evelyn.json",
+              "atlas": "assets/spine/Evelyn.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "yao",
+          "name": "Yao",
+          "alt": "Yao",
+          "icon": "assets/ui/icon_YaoJiayin.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/Yao.json",
+              "atlas": "assets/spine/Yao.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "vivian",
+          "name": "Vivian",
+          "alt": "Vivian",
+          "icon": "assets/ui/icon_Vivian.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/Vivian.json",
+              "atlas": "assets/spine/Vivian.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "hugo",
+          "name": "Hugo",
+          "alt": "Hugo",
+          "icon": "assets/ui/icon_Hugo.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/hugo.json",
+              "atlas": "assets/spine/Hugo.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "youzhen",
+          "name": "悠真 (Qianyuyouzhen)",
+          "alt": "悠真",
+          "icon": "assets/ui/icon_Qianyuyouzhen.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/悠真.json",
+              "atlas": "assets/spine/悠真.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "xingjianya",
+          "name": "雅 (Xingjianya)",
+          "alt": "雅",
+          "icon": "assets/ui/icon_Xingjianya.png",
+          "variants": [
+            {
+              "id": "default",
+              "label": "default",
+              "skeleton": "assets/spine/雅.json",
+              "atlas": "assets/spine/雅.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ]
+        },
+        {
+          "id": "sunbringer",
+          "name": "サンブリンガー (Sunbringer)",
+          "variants": [
+            {
+              "id": "dracaene",
+              "label": "ドラキナ",
+              "skeleton": "assets/zzz/characters/sunbringer/dracaene/4754774537117495324.json",
+              "atlas": "assets/zzz/characters/sunbringer/dracaene/4754774537117495324.atlas",
+              "animation": "loop",
+              "format": "json"
+            },
+            {
+              "id": "form-01",
+              "label": "エルダ",
+              "skeleton": "assets/zzz/characters/sunbringer/form-01/1673621272665804614.json",
+              "atlas": "assets/zzz/characters/sunbringer/form-01/1673621272665804614.atlas",
+              "animation": "Loop",
+              "format": "json"
+            },
+            {
+              "id": "lindverne",
+              "label": "リンドヴェルヌ",
+              "skeleton": "assets/zzz/characters/sunbringer/lindverne/5955394330072518862.json",
+              "atlas": "assets/zzz/characters/sunbringer/lindverne/5955394330072518862.atlas",
+              "animation": "idle",
+              "format": "json"
+            }
+          ],
+          "names": {
+            "ja": "サンブリンガー",
+            "en": "Sunbringer"
+          },
+          "icon": "assets/zzz/characters/sunbringer/icon.png"
+        },
+        {
+          "id": "robin",
+          "name": "ロビン (Robin)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "ロビン",
+              "skeleton": "assets/zzz/characters/robin/default/711663425416219636.json",
+              "atlas": "assets/zzz/characters/robin/default/711663425416219636.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ],
+          "names": {
+            "ja": "ロビン",
+            "en": "Robin",
+            "cn": "知更鸟"
+          },
+          "icon": "assets/zzz/characters/robin/icon.png"
+        },
+        {
+          "id": "kafka",
+          "name": "カフカ (Kafka)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "カフカ",
+              "skeleton": "assets/zzz/characters/kafka/default/7740474007734639494.json",
+              "atlas": "assets/zzz/characters/kafka/default/7740474007734639494.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ],
+          "names": {
+            "ja": "カフカ",
+            "en": "Kafka",
+            "cn": "卡芙卡"
+          },
+          "icon": "assets/zzz/characters/kafka/icon.jpg"
+        }
+      ]
+    }
+  ]
+}

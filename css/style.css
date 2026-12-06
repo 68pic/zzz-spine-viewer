@@ -1,3 +1,7 @@
+:root {
+    --accent: #ffd700;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -88,7 +92,7 @@ body {
     flex-direction: column;
     gap: 4px;
     padding-right: 15px;
-    border-right: 4px solid #ffd700;
+    border-right: 4px solid var(--accent);
     /* Common vertical bar on the right */
 }
 
@@ -103,7 +107,7 @@ body {
 .name-line.ja {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #ffd700;
+    color: var(--accent);
 }
 
 .name-line.en {
@@ -152,9 +156,55 @@ body {
 }
 
 .character-icon.active {
-    border-color: #ffd700;
+    border-color: var(--accent);
     box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
     transform: scale(1.15);
+}
+
+button.character-icon {
+    padding: 0;
+    color: #fff;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+#character-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ip-switcher {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100vw - 180px);
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 10px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.ip-switcher label {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+#ip-select {
+    max-width: 46vw;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 0.85rem;
 }
 
 /* ボトムバー */
@@ -208,8 +258,93 @@ body {
 }
 
 .toggle-switch input[type="checkbox"]:checked + .toggle-slider {
-    background: #ffd700;
-    border-color: #ffd700;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.variant-switcher {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 10px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.variant-switcher[hidden] {
+    display: none;
+}
+
+.variant-switcher-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+}
+
+#variant-button {
+    min-width: 160px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    padding: 6px 28px 6px 8px;
+    font: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
+    background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+#variant-button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+#variant-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: rgba(12, 12, 12, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+#variant-menu[hidden] {
+    display: none;
+}
+
+.variant-option {
+    width: 100%;
+    background: transparent;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.variant-option:hover,
+.variant-option.active {
+    background: rgba(255, 215, 0, 0.16);
+    color: var(--accent);
 }
 
 .toggle-switch input[type="checkbox"]:checked + .toggle-slider::before {
@@ -258,6 +393,15 @@ body {
         gap: 10px;
     }
 
+    #character-icons {
+        gap: 10px;
+    }
+
+    .ip-switcher {
+        top: 10px;
+        left: 10px;
+    }
+
     .character-icon {
         width: 50px;
         height: 50px;
@@ -271,5 +415,23 @@ body {
 
     .controls-info {
         font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .character-info {
+        top: 64px;
+    }
+
+    .variant-switcher {
+        top: 64px;
+        left: 10px;
+        right: 10px;
+        transform: none;
+        max-width: none;
+    }
+
+    body.has-variants .character-info {
+        top: 122px;
     }
 }

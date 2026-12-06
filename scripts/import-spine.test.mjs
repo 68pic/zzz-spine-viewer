@@ -1,0 +1,322 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+import { checkCatalog, importSpine, safeId } from "./import-spine.mjs";
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+  "base64"
+);
+
+const LEGACY = [
+  ["chinatsu", "千夏 (Chinatsu)", "千夏", "assets/ui/icon_Chinatsu.png", "assets/spine/Chinatsu.json", "assets/spine/Chinatsu.atlas", "idle"],
+  ["aria", "爱芮 (Aria)", "爱芮", "assets/ui/icon_Aria.png", "assets/spine/Aria.json", "assets/spine/Aria.atlas", "loop3"],
+  ["yoshunkou", "YoShunkou", "YoShunkou", "assets/ui/icon_YoShunkou.png", "assets/spine/YoShunkou.json", "assets/spine/YoShunkou.atlas", "Loop"],
+  ["zhao", "Zhao", "Zhao", "assets/ui/icon_zhao.png", "assets/spine/Zhao.json", "assets/spine/Zhao.atlas", "Loop"],
+  ["dialyn", "Dialyn", "Dialyn", "assets/ui/icon_Dialyn.png", "assets/spine/Dialyn.json", "assets/spine/Dialyn.atlas", "loop"],
+  ["banyue", "Banyue", "Banyue", "assets/ui/icon_Banyue.png", "assets/spine/Banyue.json", "assets/spine/Banyue.atlas", "Loop"],
+  ["lucia", "リシュア (Lucia)", "リシュア", "assets/ui/icon_Lucia.png", "assets/spine/リシュア.json", "assets/spine/リシュア.atlas", "loop"],
+  ["yidhari", "イドリー (Yidhari)", "イドリー", "assets/ui/icon_Yidhari.png", "assets/spine/yidhari.json", "assets/spine/yidhari.atlas", "idle"],
+  ["seed", "Seed", "Seed", "assets/ui/icon_Seed.png", "assets/spine/seed.json", "assets/spine/seed.atlas", "loop"],
+  ["aofeisi", "Aofeisi", "Aofeisi", "assets/ui/icon_Aofeisi.png", "assets/spine/Aofeisi.json", "assets/spine/Aofeisi.atlas", "Loop"],
+  ["youye", "柚叶 (Youye)", "柚叶", "assets/ui/icon_Youye.png", "assets/spine/柚叶.json", "assets/spine/柚叶.atlas", "loop"],
+  ["alice", "爱丽丝 (Alice)", "爱丽丝", "assets/ui/icon_Alice.png", "assets/spine/爱丽丝.json", "assets/spine/爱丽丝.atlas", "Loop"],
+  ["jufufu", "橘福福 (Jufufu)", "橘福福", "assets/ui/icon_Jufufu.png", "assets/spine/橘福福.json", "assets/spine/橘福福.atlas", "loop"],
+  ["yixuan", "儀玄 (Yixuan)", "儀玄", "assets/ui/icon_Yixuan.png", "assets/spine/儀玄.json", "assets/spine/儀玄.atlas", "idle"],
+  ["spanbi", "SPアンビー (SP Anbi)", "SPアンビー", "assets/ui/icon_SPAnbi.png", "assets/spine/SPアンビー.json", "assets/spine/SPアンビー.atlas", "loop"],
+  ["trigger", "トリガー (Trigger)", "トリガー", "assets/ui/icon_Trigger.png", "assets/spine/トリガー.json", "assets/spine/トリガー.atlas", "Loop"],
+  ["evelyn", "Evelyn", "Evelyn", "assets/ui/icon_Evelyn.png", "assets/spine/Evelyn.json", "assets/spine/Evelyn.atlas", "Loop"],
+  ["yao", "Yao", "Yao", "assets/ui/icon_YaoJiayin.png", "assets/spine/Yao.json", "assets/spine/Yao.atlas", "Loop"],
+  ["vivian", "Vivian", "Vivian", "assets/ui/icon_Vivian.png", "assets/spine/Vivian.json", "assets/spine/Vivian.atlas", "Loop"],
+  ["hugo", "Hugo", "Hugo", "assets/ui/icon_Hugo.png", "assets/spine/hugo.json", "assets/spine/Hugo.atlas", "loop"],
+  ["youzhen", "悠真 (Qianyuyouzhen)", "悠真", "assets/ui/icon_Qianyuyouzhen.png", "assets/spine/悠真.json", "assets/spine/悠真.atlas", "Loop"],
+  ["xingjianya", "雅 (Xingjianya)", "雅", "assets/ui/icon_Xingjianya.png", "assets/spine/雅.json", "assets/spine/雅.atlas", "loop"],
+];
+
+function writeSet(dir, { name = "hero", animation = "idle", extraAnimation = null, atlasPage = null, skeletonExt = ".json" }) {
+  fs.mkdirSync(dir, { recursive: true });
+  if (skeletonExt === ".json") {
+    const animations = { [animation]: {} };
+    if (extraAnimation) animations[extraAnimation] = {};
+    fs.writeFileSync(
+      path.join(dir, `${name}.json`),
+      JSON.stringify({
+        skeleton: { spine: "4.2.40", width: 1, height: 1 },
+        bones: [{ name: "root" }],
+        animations,
+      })
+    );
+  } else {
+    fs.writeFileSync(path.join(dir, `${name}.skel`), Buffer.from("not-a-real-skel"));
+  }
+  const page = atlasPage || `${name}.png`;
+  const pageName = path.basename(page);
+  if (page.includes("/")) fs.mkdirSync(path.dirname(path.join(dir, page)), { recursive: true });
+  if (!atlasPage) fs.writeFileSync(path.join(dir, pageName), PNG);
+  else if (!page.startsWith("images/")) fs.writeFileSync(path.join(dir, pageName), PNG);
+  else fs.writeFileSync(path.join(dir, pageName), PNG);
+  fs.writeFileSync(
+    path.join(dir, `${name}.atlas`),
+    `${page}\nsize: 1, 1\nfilter: Linear, Linear\nbox\nbounds: 0, 0, 1, 1\n`
+  );
+}
+
+function hashTree(dir) {
+  const hashes = [];
+  const walk = (current) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else hashes.push(`${path.relative(dir, full)}:${crypto.createHash("sha1").update(fs.readFileSync(full)).digest("hex")}`);
+    }
+  };
+  walk(dir);
+  return hashes;
+}
+
+test("legacy ZZZ catalog matches the original viewer and every file resolves", () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, "data", "catalog.json"), "utf8"));
+  assert.equal(catalog.defaultIp, "zzz");
+  assert.equal(catalog.ips.length, 1);
+  const zzz = catalog.ips[0];
+  assert.equal(zzz.namesFile, "zenless_zone_zero_characters.csv");
+  assert.equal(zzz.characters.length, LEGACY.length + 3);
+  zzz.characters.slice(0, LEGACY.length).forEach((character, index) => {
+    const [id, name, alt, icon, skeleton, atlas, animation] = LEGACY[index];
+    assert.equal(character.id, id);
+    assert.equal(character.name, name);
+    assert.equal(character.alt, alt);
+    assert.equal(character.icon, icon);
+    assert.equal(character.variants[0].skeleton, skeleton);
+    assert.equal(character.variants[0].atlas, atlas);
+    assert.equal(character.variants[0].animation, animation);
+  });
+  const added = Object.fromEntries(zzz.characters.slice(LEGACY.length).map((character) => [character.id, character]));
+  assert.deepEqual(added.sunbringer.variants.map((variant) => variant.id), ["dracaene", "form-01", "lindverne"]);
+  assert.deepEqual(added.sunbringer.variants.map((variant) => variant.label), ["ドラキナ", "エルダ", "リンドヴェルヌ"]);
+  assert.equal(added.sunbringer.names.ja, "サンブリンガー");
+  assert.equal(added.robin.names.en, "Robin");
+  assert.equal(added.kafka.names.ja, "カフカ");
+  assert.equal(added.robin.variants.length, 1);
+  assert.equal(added.kafka.variants.length, 1);
+  const result = checkCatalog({ root: repoRoot });
+  assert.deepEqual(result.errors, []);
+  assert.equal(fs.existsSync(path.join(repoRoot, "assets/spine/Chinatsu.json")), true);
+  assert.equal(fs.existsSync(path.join(repoRoot, "assets/ui/icon_Chinatsu.png")), true);
+});
+
+test("import is idempotent and registers a new IP, character, icon, and set", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-import-"));
+  const input = path.join(root, "extractor");
+  writeSet(path.join(input, "organized", "combat"), { name: "hero", animation: "idle", extraAnimation: "attack" });
+  fs.writeFileSync(
+    path.join(input, "result.json"),
+    JSON.stringify({
+      characterId: "hero",
+      characterName: "Hero",
+      names: { en: "Hero", ja: "ヒーロー", cn: "英雄" },
+      rarity: "S",
+      sets: [{ id: "combat", dir: "organized/combat", animation: "attack" }],
+    })
+  );
+  const icon = path.join(root, "icon.png");
+  fs.writeFileSync(icon, PNG);
+
+  const options = {
+    root,
+    ip: "demo-ip",
+    ipName: "Demo IP",
+    input,
+    icon,
+    character: "hero",
+    name: "Hero",
+  };
+  const first = importSpine(options);
+  assert.equal(first.createdIp, true);
+  assert.equal(first.characters[0].variants[0].animation, "attack");
+  assert.equal(first.characters[0].variants[0].skeleton, "assets/demo-ip/characters/hero/combat/hero.json");
+  const catalogText = fs.readFileSync(path.join(root, "data", "catalog.json"), "utf8");
+  const files = hashTree(path.join(root, "assets"));
+
+  const second = importSpine(options);
+  assert.equal(second.createdIp, false);
+  assert.equal(second.wroteCatalog, false);
+  assert.equal(fs.readFileSync(path.join(root, "data", "catalog.json"), "utf8"), catalogText);
+  assert.deepEqual(hashTree(path.join(root, "assets")), files);
+
+  const catalog = JSON.parse(catalogText);
+  assert.equal(catalog.defaultIp, "demo-ip");
+  assert.equal(catalog.ips[0].name, "Demo IP");
+  const character = catalog.ips[0].characters[0];
+  assert.equal(character.names.ja, "ヒーロー");
+  assert.equal(character.rarity, "S");
+  assert.equal(character.icon, "assets/demo-ip/characters/hero/icon.png");
+  assert.equal(character.variants.length, 1);
+  const checked = checkCatalog({ root });
+  assert.deepEqual(checked.errors, []);
+});
+
+test("a second set appends, a repeated set id updates in place, and hand-written fields stay", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-merge-"));
+  const catalogPath = path.join(root, "data", "catalog.json");
+  fs.mkdirSync(path.dirname(catalogPath), { recursive: true });
+  fs.writeFileSync(
+    catalogPath,
+    JSON.stringify({
+      version: 1,
+      defaultIp: "zzz",
+      ips: [{
+        id: "zzz",
+        name: "Zenless Zone Zero",
+        accent: "#ffd700",
+        characters: [{
+          id: "chinatsu",
+          name: "千夏 (Chinatsu)",
+          alt: "千夏",
+          icon: "assets/ui/icon_Chinatsu.png",
+          sets: [{ id: "default", label: "default", skeleton: "assets/spine/Chinatsu.json", atlas: "assets/spine/Chinatsu.atlas", animation: "idle", format: "json" }],
+        }],
+      }],
+    }, null, 2) + "\n"
+  );
+  const input = path.join(root, "in");
+  writeSet(path.join(input, "organized", "summer"), { name: "summer", animation: "loop" });
+  importSpine({ root, ip: "zzz", input, character: "chinatsu" });
+  let catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  const chinatsu = catalog.ips[0].characters[0];
+  assert.equal(chinatsu.alt, "千夏");
+  assert.equal(chinatsu.icon, "assets/ui/icon_Chinatsu.png");
+  assert.equal(chinatsu.sets, undefined);
+  assert.equal(chinatsu.variants[0].skeleton, "assets/spine/Chinatsu.json");
+  assert.equal(chinatsu.variants[1].id, "summer");
+  assert.equal(chinatsu.variants[1].animation, "loop");
+  assert.equal(catalog.ips[0].accent, "#ffd700");
+
+  writeSet(path.join(input, "organized", "summer"), { name: "summer", animation: "loop", extraAnimation: "idle" });
+  importSpine({ root, ip: "zzz", input, character: "chinatsu", animation: "idle" });
+  catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  assert.equal(catalog.ips[0].characters.length, 1);
+  assert.equal(catalog.ips[0].characters[0].variants.length, 2);
+  assert.equal(catalog.ips[0].characters[0].variants[1].animation, "idle");
+  assert.equal(catalog.defaultIp, "zzz");
+});
+
+test("result.json can group sets, repair atlas page paths, and keep non-ascii folder ids stable", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-group-"));
+  const input = path.join(root, "in");
+  writeSet(path.join(input, "organized", "idle"), { name: "idle", animation: "idle" });
+  writeSet(path.join(input, "organized", "千夏"), {
+    name: "natsu",
+    animation: "idle",
+    atlasPage: "images/natsu.png",
+  });
+  fs.writeFileSync(path.join(input, "organized", "千夏", "natsu.png"), PNG);
+  fs.writeFileSync(
+    path.join(input, "result.json"),
+    JSON.stringify({
+      characters: [{
+        id: "natsu",
+        name: "Natsu",
+        names: { en: "Natsu" },
+        sets: ["idle", "千夏"],
+      }],
+    })
+  );
+  const first = importSpine({ root, ip: "sample", ipName: "Sample", input });
+  assert.equal(first.characters.length, 1);
+  assert.equal(first.characters[0].variants.length, 2);
+  const oddId = safeId("千夏", "set");
+  const atlas = fs.readFileSync(path.join(root, "assets", "sample", "characters", "natsu", oddId, "natsu.atlas"), "utf8");
+  assert.match(atlas, /^natsu\.png/m);
+  assert.equal(fs.existsSync(path.join(root, "assets", "sample", "characters", "natsu", oddId, "natsu.png")), true);
+  const second = importSpine({ root, ip: "sample", input });
+  assert.equal(second.wroteCatalog, false);
+  assert.deepEqual(second.characters[0].variants.map((set) => set.id), first.characters[0].variants.map((set) => set.id));
+});
+
+test("skel sets, per-set characters, dry-run, and rejected ids", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-skel-"));
+  const input = path.join(root, "in");
+  writeSet(path.join(input, "organized", "alpha"), { name: "alpha", skeletonExt: ".skel" });
+  writeSet(path.join(input, "organized", "beta"), { name: "beta", animation: "Loop" });
+  const dry = importSpine({ root, ip: "wave", input, dryRun: true });
+  assert.equal(dry.dryRun, true);
+  assert.equal(fs.existsSync(path.join(root, "assets")), false);
+  assert.equal(fs.existsSync(path.join(root, "data")), false);
+
+  const imported = importSpine({ root, ip: "wave", input, animation: "Loop" });
+  assert.equal(imported.characters.length, 2);
+  const alpha = imported.characters.find((character) => character.id === "alpha");
+  assert.equal(alpha.variants[0].format, "skel");
+  assert.equal(alpha.variants[0].animation, "Loop");
+  const checked = checkCatalog({ root });
+  assert.deepEqual(checked.errors, []);
+
+  assert.throws(() => importSpine({ root, ip: "../zzz", input }), /--ip/);
+  assert.throws(() => importSpine({ root, ip: "wave", input: path.join(root, "missing") }), /Input directory/);
+  const bare = path.join(root, "bare");
+  fs.mkdirSync(bare);
+  assert.throws(() => importSpine({ root, ip: "wave", input: bare }), /organized/);
+});
+
+test("missing atlas pages are filled so every region page resolves", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-fill-"));
+  const input = path.join(root, "in");
+  const dir = path.join(input, "organized", "hero");
+  writeSet(dir, { name: "hero", animation: "idle" });
+  fs.appendFileSync(path.join(dir, "hero.atlas"), "missing.png\nsize: 4, 2\nfilter: Linear, Linear\ngone\nbounds: 0, 0, 1, 1\n");
+  importSpine({ root, ip: "demo", input, character: "hero" });
+  const atlas = fs.readFileSync(path.join(root, "assets", "demo", "characters", "hero", "hero", "hero.atlas"), "utf8");
+  assert.match(atlas, /missing\.png/);
+  const placeholder = path.join(root, "assets", "demo", "characters", "hero", "hero", "missing.png");
+  assert.equal(fs.existsSync(placeholder), true);
+  const checked = checkCatalog({ root });
+  assert.deepEqual(checked.errors, []);
+});
+
+test("replacing an imported icon removes the previous icon file in the character folder", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-icon-"));
+  const input = path.join(root, "in");
+  writeSet(path.join(input, "organized", "only"), { name: "only", animation: "idle" });
+  const png = path.join(root, "a.png");
+  const webp = path.join(root, "b.webp");
+  fs.writeFileSync(png, PNG);
+  fs.writeFileSync(webp, PNG);
+  importSpine({ root, ip: "demo", input, character: "only", icon: png });
+  const iconPng = path.join(root, "assets", "demo", "characters", "only", "icon.png");
+  assert.equal(fs.existsSync(iconPng), true);
+  importSpine({ root, ip: "demo", input, character: "only", icon: webp });
+  assert.equal(fs.existsSync(iconPng), false);
+  assert.equal(fs.existsSync(path.join(root, "assets", "demo", "characters", "only", "icon.webp")), true);
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, "data", "catalog.json"), "utf8"));
+  assert.equal(catalog.ips[0].characters[0].icon, "assets/demo/characters/only/icon.webp");
+});
+
+test("CLI --check succeeds for this repo and --help exits 0", () => {
+  const help = spawnSync(process.execPath, ["scripts/import-spine.mjs", "--help"], { cwd: repoRoot, encoding: "utf8" });
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /--input/);
+
+  const check = spawnSync(process.execPath, ["scripts/import-spine.mjs", "--check", "--json"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  });
+  assert.equal(check.status, 0, check.stderr || check.stdout);
+  const payload = JSON.parse(check.stdout);
+  assert.equal(payload.ok, true);
+  assert.deepEqual(payload.errors, []);
+
+  const missing = spawnSync(process.execPath, ["scripts/import-spine.mjs", "--ip", "demo"], {
+    cwd: repoRoot,
+    encoding: "utf8",
+  });
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /--input/);
+});
