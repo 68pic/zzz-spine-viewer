@@ -304,6 +304,23 @@ async function loadNamesForIp(ip) {
     }
 }
 
+// Spine 4.1 JSON stores a bone's inheritance mode as "transform"
+// (e.g. "noRotationOrReflection"). Spine 4.2 renamed the key to "inherit" and its
+// reader ignores "transform", so those bones fall back to "normal" and rotate with
+// their parents: limbs, hair and cloth bend the wrong way while animating.
+// Several ZZZ web exports are 4.1 JSON ("4.1.24", "4.1-from-4.2-from-4.3.x").
+// The official site's 4.2 reader prefers "transform" when present; do the same.
+function normalizeSkeletonJson(json) {
+    const data = typeof json === 'string' ? JSON.parse(json) : json;
+    for (const bone of (data && data.bones) || []) {
+        if (bone.transform) {
+            bone.inherit = bone.transform;
+            delete bone.transform;
+        }
+    }
+    return data;
+}
+
 class CharacterApp {
     constructor(character, set) {
         this.characterKey = character.id;
@@ -353,7 +370,7 @@ class CharacterApp {
             skeletonData = skeletonBinary.readSkeletonData(bytes);
         } else {
             var skeletonJson = new spine.SkeletonJson(atlasLoader);
-            skeletonData = skeletonJson.readSkeletonData(assetManager.require(this.character.jsonUrl));
+            skeletonData = skeletonJson.readSkeletonData(normalizeSkeletonJson(assetManager.require(this.character.jsonUrl)));
         }
         this.skeleton = new spine.Skeleton(skeletonData);
 
