@@ -1046,6 +1046,33 @@ export function importSpine(options) {
   };
 }
 
+const FRAMING_SOURCES = ["face", "manual", "auto"];
+const FRAMING_KEYS = ["x", "y", "height", "width", "source"];
+
+/**
+ * Problems with a variant's optional `framing` (written by scripts/compute-framing.py):
+ * { x, y, height, width, source } with finite numbers in skeleton units, height/width > 0,
+ * source "face" | "manual" | "auto". An absent framing is fine (the viewer falls back to bounds).
+ */
+export function framingErrors(framing) {
+  if (framing === undefined) return [];
+  if (!framing || typeof framing !== "object" || Array.isArray(framing)) return ["must be an object"];
+  const errors = [];
+  for (const key of ["x", "y", "height", "width"]) {
+    if (typeof framing[key] !== "number" || !Number.isFinite(framing[key])) errors.push(`${key} must be a finite number`);
+  }
+  for (const key of ["height", "width"]) {
+    if (typeof framing[key] === "number" && !(framing[key] > 0)) errors.push(`${key} must be > 0`);
+  }
+  if (!FRAMING_SOURCES.includes(framing.source)) {
+    errors.push(`source must be one of ${FRAMING_SOURCES.join(", ")}`);
+  }
+  for (const key of Object.keys(framing)) {
+    if (!FRAMING_KEYS.includes(key)) errors.push(`unknown key ${JSON.stringify(key)}`);
+  }
+  return errors;
+}
+
 export function validateCatalog(catalog, root) {
   const errors = [];
   if (!catalog || !Array.isArray(catalog.ips)) {
@@ -1098,6 +1125,7 @@ export function validateCatalog(catalog, root) {
         }
         if (setIds.has(set.id)) errors.push(`${ip.id}/${character.id} duplicate set ${set.id}`);
         setIds.add(set.id);
+        for (const error of framingErrors(set.framing)) errors.push(`${ip.id}/${character.id}/${set.id} framing ${error}`);
         const skeletonPath = set.skeleton ? path.join(root, set.skeleton) : "";
         const atlasPath = set.atlas ? path.join(root, set.atlas) : "";
         if (!set.skeleton || !fs.existsSync(skeletonPath)) {
@@ -1250,7 +1278,7 @@ Options:
   --catalog <path>     Default data/catalog.json
   --root <dir>         Default cwd (run from the repo root)
   --dry-run            Print the plan and write nothing
-  --check              Validate paths, atlas page sizes, animation names, Spine versions, and cross-set texture copies
+  --check              Validate paths, atlas page sizes, animation names, Spine versions, framing, and cross-set texture copies
   --record-spine-versions  Write each variant's detected spineVersion into the catalog
   --json               Machine-readable stdout
   --help               Show this help
@@ -1263,7 +1291,8 @@ The viewer lists characters by release_date, newest first.
 Existing ZZZ files under assets/spine and assets/ui are left in place.
 Each skeleton's Spine version is detected first; unsupported versions (3.x, 4.0,
 4.3 not downgraded, 4.1 .skel, unknown) abort the import before any file is written.
-After importing, run python3 scripts/anim-check.py (see AGENTS.md) and publish only if it passes.
+After importing, run python3 scripts/anim-check.py and python3 scripts/compute-framing.py --only <id>
+(see AGENTS.md) and publish only if both look right.
 `;
 }
 

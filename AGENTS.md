@@ -13,6 +13,7 @@ This is a static site. GitHub Pages serves the repo root. Do not add a build ste
    Several ZZZ web exports are Spine 4.1 JSON (`skeleton.spine` is `4.1.24` or `4.1-from-4.2-from-4.3.x`). 4.1 stores bone inheritance as `transform`; the 4.2 runtime only reads `inherit`, so `normalizeSkeletonJson` in `js/app.js` copies `transform` to `inherit` before parsing, as the official site's reader does. Do not remove it, and keep imported JSON byte-identical to the source.
    Each variant records `spineVersion` (the skeleton's `skeleton.spine`, or the `.skel` header version). The importer fills it in; `--check` fails when it is missing or stale.
 7. If `character.names` has `ja` / `en` / `cn`, those are shown. Otherwise, when the IP has `namesFile`, the viewer loads that CSV. ZZZ still uses `zenless_zone_zero_characters.csv` and the original name matcher. The fallback label is `character.name`.
+8. Camera: each variant's `framing` (written by `scripts/compute-framing.py`, see below) places the face at 28 % of the stage height, with the same face size on every character, and recomputes on resize / rotation / DPR change. The stage is the viewport right of the icon column. Narrow screens zoom out until `framing.width` fits, at most 1.3×. A variant without `framing` uses the old setup-pose bounds rule.
 
 Do not move or rename anything under `assets/spine/` or `assets/ui/`. Those URLs are already public. Do not retarget a ZZZ `default` set unless you mean to stop using the legacy files. New imports write to `assets/<ip-id>/characters/<character-id>/<set-id>/` and leave the legacy files on disk.
 
@@ -117,7 +118,12 @@ node scripts/import-spine.mjs --ip zzz --input /path/to/extractor-out --characte
    python3 scripts/anim-check.py --only <character-id>[,<id>/<variant>] --all-animations
    ```
    It must print `N/N passed` and exit 0. Exit 1 means the viewer pose differs from the official runtime at some sampled frame. **Do not commit or publish on a failure.** Fix the cause (usually a Spine version difference) and run it again. Open the contact sheets (`anim-check-out/contact-sheet-anim.png`, `contact-sheet-compare.png`) and look at the 50 % frames.
-5. Before the push, run it for every character: `python3 scripts/anim-check.py`.
+5. Framing of the new characters (after 1–4 pass):
+   ```bash
+   python3 scripts/compute-framing.py --only <character-id>[,<id>/<variant>]
+   ```
+   It writes `framing` into the catalog and saves desktop (1920×1080) and mobile (390×844 @3x) shots plus `framing-out/contact-{analysis,desktop,mobile}.png`. Open all three. In the analysis sheet the green box must be on the character's face. On both shots the face must be fully visible in the upper part and the body large and not cut at the sides. Exit 1 lists variants without a detected face (`source: "auto"`). Those, and any wrong detection, get a hand-placed face (below). Run `node scripts/import-spine.mjs --check` again.
+6. Before the push, run it for every character: `python3 scripts/anim-check.py`.
 
 ## Add icons
 
@@ -138,15 +144,35 @@ For each variant it loads `index.html?ip=&character=&variant=` in headless Chrom
 - Reference runtime: `scripts/official-runtime.mjs` downloads the official page chunk from a pinned URL and checks its sha256. It extracts the spine-core module and verifies the built file against a pinned sha256. The cache is `.cache/spine-reference/` (gitignored); nothing third-party is committed. If the URL or hash changes, the check exits 2. Review the new chunk before you update the pins.
 - Needs Python Playwright (Chromium) + Pillow and Node. One Chromium process, run sequentially. Use `nice -n 10` on shared machines.
 
+## Framing (`scripts/compute-framing.py`)
+
+Per-variant camera framing, stored in the catalog in skeleton units (independent of the viewport):
+
+```json
+"framing": { "x": -120, "y": 7193, "height": 10984, "width": 3741, "source": "face" }
+```
+
+`(x, y)` is the face centre (x is pulled halfway to the body centre). `height` is the world height the stage shows: face height / 0.085, grown up to about 9.6 face heights so the feet stay visible. `width` is the body width (8–92 % of the drawn mass below the face). `source` is `face` (detected), `manual` (hand-placed face), or `auto` (no face; guessed from the silhouette top, so check it). `--check` validates the fields. The viewer constants in `js/app.js` (`FRAMING_*`) must match the script's `FACE_ANCHOR` (a test checks this).
+
+How it works: it serves the repo, opens each variant in headless Chromium, and freezes the catalog animation at t = 0 (`Physics.pose`). It renders the skeleton bounds on a transparent canvas (longest side 1600 px) and runs OpenCV with nagadomi's `lbpcascade_animeface.xml` over white, black and grey backgrounds. The cascade is downloaded from a pinned commit into `.cache/animeface/` and sha256-checked. A candidate counts only when it lies in the upper 45 % of the solid silhouette and the lowest drawn pixel is 4–11 face heights below it. This rejects chest emblems and small companions' faces. When no candidate counts, the upper half of the silhouette is rendered again at full resolution and searched again.
+
+- `--only ids`, `--ip`, `--dry-run` (print only), `--force` (also recompute `source: "manual"`; otherwise manual framings are kept), `--no-shots`, `--shots-only` (screenshots and sheets only, no detection), `--viewports desktop,mobile`, `--out DIR` (default `framing-out/`, gitignored), `--sheet-prefix`, `BASE` URL like anim-check.
+- Hand tuning: read the face centre and size off `framing-out/<prefix>-analysis.png` / `framing-report.json` (`center`, `zoom` map analysis pixels to world: `wx = cx + (px - W/2)·zoom`, `wy = cy - (py - H/2)·zoom`). Use the detector's box convention: the box is about 1.15× the bare face width, including some hair. Then run:
+  `python3 scripts/compute-framing.py --only aria --manual-face aria=-487,3806,578`
+  This stores `source: "manual"`. If the feet are still cut, raise the size a little.
+- Exit 0 = every selected variant has a face or manual framing, 1 = some fell back to `auto`, 2 = setup error.
+- Needs Python Playwright (Chromium), Pillow, numpy and `opencv-python-headless<5` (OpenCV 5 removed `CascadeClassifier`). For example, use a venv with `--system-site-packages`. One Chromium process. Use `nice -n 10`.
+
 ## Verify
 
 ```bash
 node scripts/import-spine.mjs --check
 node --test scripts/import-spine.test.mjs
 python3 scripts/anim-check.py
+python3 scripts/compute-framing.py --shots-only   # look at framing-out/contact-{desktop,mobile}.png
 python3 -m http.server 8000
 ```
 
-`--check` fails if a skeleton's Spine version is unsupported or does not match `spineVersion`, or if a skeleton, atlas, atlas page, icon, names file, or JSON animation name is missing, if an atlas page's pixel size does not match its `size:` line, or if a texture is byte-identical across different sets. Preview the site at `http://127.0.0.1:8000/` and confirm the IP switcher, the ZZZ icon column, and a playing skeleton. `file://` will not load the catalog.
+`--check` fails if a skeleton's Spine version is unsupported or does not match `spineVersion`, or if a skeleton, atlas, atlas page, icon, names file, or JSON animation name is missing, if an atlas page's pixel size does not match its `size:` line, if a texture is byte-identical across different sets, or if a `framing` is malformed. Preview the site at `http://127.0.0.1:8000/` and confirm the IP switcher, the ZZZ icon column, and a playing skeleton. `file://` will not load the catalog.
 
 Commit imported binaries with the catalog update. Do not commit extractor scratch directories.

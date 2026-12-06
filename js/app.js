@@ -321,6 +321,54 @@ function normalizeSkeletonJson(json) {
     return data;
 }
 
+// Per-variant framing written by scripts/compute-framing.py (keep the constants in sync):
+// { x, y, height, width, source } in skeleton units. (x, y) is the face centre, `height`
+// the world height the stage should show, `width` the world width that must stay visible.
+const FRAMING_FACE_ANCHOR = 0.28; // face centre, fraction of the framed height from its top
+const FRAMING_SPARE_ABOVE = 0.35; // share of unused stage height put above the framed box
+const FRAMING_MAX_WIDTH_ZOOM_OUT = 1.3; // narrow stages zoom out at most this much for `width`
+
+function validFraming(framing) {
+    if (!framing || typeof framing !== 'object') return null;
+    const { x, y, height, width } = framing;
+    if (![x, y, height, width].every((value) => typeof value === 'number' && Number.isFinite(value))) return null;
+    if (!(height > 0) || !(width > 0)) return null;
+    return { x, y, height, width };
+}
+
+// The part of the viewport the character is framed in (CSS pixels): everything right of
+// the icon column, so the column never covers the character on narrow screens.
+function framingStage(cssW, cssH) {
+    let left = 0;
+    const selector = document.querySelector('.character-selector');
+    if (selector) {
+        const rect = selector.getBoundingClientRect();
+        if (rect.width > 0 && rect.right < cssW * 0.5) left = Math.max(0, rect.right + 4);
+    }
+    return { left, top: 0, width: Math.max(1, cssW - left), height: Math.max(1, cssH) };
+}
+
+// Camera for a framing on a cssW x cssH viewport whose usable stage is `stage` (CSS px):
+// world point at the viewport centre (x, y) and world units per CSS pixel (perPx).
+function framingCamera(framing, cssW, cssH, stage) {
+    // The face-derived height fills the stage height, unless the stage is too narrow for
+    // the body width (portrait phones). Past FRAMING_MAX_WIDTH_ZOOM_OUT only far-out props
+    // (wings, scythes) are cropped.
+    const byHeight = framing.height / stage.height;
+    const perPx = Math.max(byHeight, Math.min(framing.width / stage.width, byHeight * FRAMING_MAX_WIDTH_ZOOM_OUT));
+    // The framed box (framing.height tall) puts the face at FRAMING_FACE_ANCHOR. When the
+    // width limits the zoom the box is shorter than the stage; it moves down a little so
+    // the spare space is shared above and below.
+    const boxH = framing.height / perPx;
+    const faceY = stage.top + (stage.height - boxH) * FRAMING_SPARE_ABOVE + boxH * FRAMING_FACE_ANCHOR;
+    const centerX = stage.left + stage.width / 2;
+    return {
+        x: framing.x - (centerX - cssW / 2) * perPx,
+        y: framing.y + (faceY - cssH / 2) * perPx,
+        perPx
+    };
+}
+
 class CharacterApp {
     constructor(character, set) {
         this.characterKey = character.id;
@@ -331,6 +379,7 @@ class CharacterApp {
             animation: set.animation,
             format: set.format || (String(set.skeleton).toLowerCase().endsWith('.skel') ? 'skel' : 'json')
         };
+        this.framing = validFraming(set.framing);
         this.skeleton = null;
         this.animationState = null;
         this.cameraController = null;
@@ -393,7 +442,14 @@ class CharacterApp {
         this.skeleton.updateWorldTransform(spine.Physics.update);
 
         this.cameraController = new spine.CameraController(canvas.htmlCanvas, canvas.renderer.camera);
-        this.experimentWithZoom(canvas);
+        // The camera is framed in render() once the canvas has its real size, and again
+        // whenever the viewport size changes (resize, orientation change, DPR change).
+        // The fallback uses the setup-pose bounds measured here, as before.
+        this.framedViewport = null;
+        const offset = new spine.Vector2();
+        const size = new spine.Vector2();
+        this.skeleton.getBounds(offset, size);
+        this.autoBounds = { offset, size };
 
         const gl = canvas.context.gl;
         this.debugRenderer = new spine.SkeletonDebugRenderer(gl);
@@ -414,21 +470,37 @@ class CharacterApp {
         hideLoading();
     }
 
-    experimentWithZoom(canvas) {
+    // Camera framing. With a catalog `framing` (world units, see validFraming) the face
+    // sits at FRAMING_FACE_ANCHOR of the stage height and the scale comes from the face
+    // size, so every character appears at the same size on any viewport. Without it the
+    // original setup-pose bounds rule is used.
+    frameCamera(canvas) {
         const camera = canvas.renderer.camera;
+        const framing = this.framing;
+        if (!framing) {
+            this.frameByBounds(canvas);
+            return;
+        }
+        const htmlCanvas = canvas.htmlCanvas;
+        const cssW = htmlCanvas.clientWidth || window.innerWidth;
+        const cssH = htmlCanvas.clientHeight || window.innerHeight;
+        const dpr = camera.viewportWidth / cssW || 1;
+        const view = framingCamera(framing, cssW, cssH, framingStage(cssW, cssH));
+        camera.position.x = view.x;
+        camera.position.y = view.y;
+        camera.zoom = view.perPx / dpr;
+    }
 
-        const browserHeight = window.innerHeight;
-        const browserWidth = window.innerWidth;
-        const canvasHeight = canvas.htmlCanvas.height;
-
-        const offset = new spine.Vector2();
-        const size = new spine.Vector2();
-        this.skeleton.getBounds(offset, size);
+    // Original rule: setup-pose bounds, zoom = 0.425 * bounds height / window height
+    // (in canvas pixels), bounds centred horizontally, 3/5 of the bounds height centred.
+    frameByBounds(canvas) {
+        const camera = canvas.renderer.camera;
+        const { offset, size } = this.autoBounds;
 
         // zoom = character_height / browser_height
         // 係数で調整可能（小さくするほどキャラクターが大きく表示される）
         const zoomFactor = 0.425;
-        const calculatedZoom = (size.y / browserHeight) * zoomFactor;
+        const calculatedZoom = (size.y / window.innerHeight) * zoomFactor;
 
         const boundingCenterX = offset.x + size.x / 2;
         // Y位置：キャラクターの3/5の位置（下から3/5、上から2/5）
@@ -448,6 +520,16 @@ class CharacterApp {
     render(canvas) {
         let renderer = canvas.renderer;
         renderer.resize(spine.ResizeMode.Expand);
+        const camera = renderer.camera;
+        // Re-frame when the canvas or the stage changes (resize, rotation, DPR, and the icon
+        // column settling after its CSS transition). Pan/zoom by the user is kept until then.
+        const stageLeft = this.framing ? Math.round(framingStage(window.innerWidth, window.innerHeight).left) : 0;
+        const viewportKey = `${camera.viewportWidth}x${camera.viewportHeight}@${window.innerWidth}x${window.innerHeight}+${stageLeft}`;
+        if (this.framedViewport !== viewportKey) {
+            this.framedViewport = viewportKey;
+            this.frameCamera(canvas);
+            camera.update();
+        }
         canvas.clear(0, 0, 0, 0);
         renderer.begin();
         renderer.drawSkeleton(this.skeleton, false);

@@ -27,7 +27,14 @@
               "atlas": "assets/spine/Chinatsu.atlas",
               "animation": "idle",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": -33.8,
+                "y": 6336.1,
+                "height": 11160.5,
+                "width": 2959.8,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2026-02-06"
@@ -45,7 +52,14 @@
               "atlas": "assets/spine/Aria.atlas",
               "animation": "loop3",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": -368.1,
+                "y": 3806,
+                "height": 6800,
+                "width": 2156.6,
+                "source": "manual"
+              }
             }
           ],
           "release_date": "2026-03-04"
@@ -63,7 +77,14 @@
               "atlas": "assets/spine/YoShunkou.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": 158,
+                "y": 6624.6,
+                "height": 9998.6,
+                "width": 3719.6,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-12-30"
@@ -81,7 +102,14 @@
               "atlas": "assets/spine/Zhao.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": 48.3,
+                "y": 3632.5,
+                "height": 9924.3,
+                "width": 4401,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-12-30"
@@ -99,7 +127,14 @@
               "atlas": "assets/spine/Dialyn.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": 117.5,
+                "y": 5437.9,
+                "height": 11237.4,
+                "width": 2980.2,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-11-26"
@@ -117,7 +152,14 @@
               "atlas": "assets/spine/Banyue.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": -65.8,
+                "y": 3574,
+                "height": 8449.3,
+                "width": 2387.2,
+                "source": "manual"
+              }
             }
           ],
           "release_date": "2025-12-17"
@@ -135,7 +177,14 @@
               "atlas": "assets/spine/リシュア.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": -39.8,
+                "y": 1368.8,
+                "height": 5708.3,
+                "width": 1688.8,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-10-15"
@@ -153,7 +202,14 @@
               "atlas": "assets/spine/yidhari.atlas",
               "animation": "idle",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": 383.4,
+                "y": 5360.6,
+                "height": 9366.4,
+                "width": 3231.4,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-11-05"
@@ -171,7 +227,14 @@
               "atlas": "assets/spine/seed.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": -30.1,
+                "y": -1064.4,
+                "height": 9348.5,
+                "width": 2479.2,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-09-04"
@@ -189,7 +252,14 @@
               "atlas": "assets/spine/Aofeisi.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": -230.8,
+                "y": 1655.1,
+                "height": 10224.7,
+                "width": 3869.5,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-09-24"
@@ -207,7 +277,14 @@
               "atlas": "assets/spine/柚叶.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": 130.5,
+                "y": 2338.1,
+                "height": 12686.9,
+                "width": 3802.6,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-07-16"
@@ -225,7 +302,14 @@
               "atlas": "assets/spine/爱丽丝.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": -231,
+                "y": 6597.5,
+                "height": 11255.9,
+                "width": 2985.1,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-08-06"
@@ -243,7 +327,14 @@
               "atlas": "assets/spine/橘福福.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.2.42"
+              "spineVersion": "4.2.42",
+              "framing": {
+                "x": -439.1,
+                "y": 5723.9,
+                "height": 12019.3,
+                "width": 4094.7,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-06-25"
@@ -261,7 +352,14 @@
               "atlas": "assets/spine/儀玄.atlas",
               "animation": "idle",
               "format": "json",
-              "spineVersion": "4.2.42"
+              "spineVersion": "4.2.42",
+              "framing": {
+                "x": -133.1,
+                "y": 1646.3,
+                "height": 9042.7,
+                "width": 2946.8,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-06-06"
@@ -279,7 +377,14 @@
               "atlas": "assets/spine/SPアンビー.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.2.40"
+              "spineVersion": "4.2.40",
+              "framing": {
+                "x": -2,
+                "y": 1524.1,
+                "height": 8748.5,
+                "width": 2332.4,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-03-12"
@@ -297,7 +402,14 @@
               "atlas": "assets/spine/トリガー.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2.40"
+              "spineVersion": "4.2.40",
+              "framing": {
+                "x": 65.9,
+                "y": 6356,
+                "height": 11509.3,
+                "width": 3494.3,
+                "source": "manual"
+              }
             }
           ],
           "release_date": "2025-04-02"
@@ -315,7 +427,14 @@
               "atlas": "assets/spine/Evelyn.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2.38"
+              "spineVersion": "4.2.38",
+              "framing": {
+                "x": -160.8,
+                "y": 6262.1,
+                "height": 9424.8,
+                "width": 2400.5,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-02-12"
@@ -333,7 +452,14 @@
               "atlas": "assets/spine/Yao.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2.38"
+              "spineVersion": "4.2.38",
+              "framing": {
+                "x": -55.1,
+                "y": 1870.9,
+                "height": 10869.1,
+                "width": 3232.5,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-01-22"
@@ -351,7 +477,14 @@
               "atlas": "assets/spine/Vivian.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2.40"
+              "spineVersion": "4.2.40",
+              "framing": {
+                "x": -19.8,
+                "y": 325.2,
+                "height": 3954.1,
+                "width": 1160.6,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-04-23"
@@ -369,7 +502,14 @@
               "atlas": "assets/spine/Hugo.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.2.40"
+              "spineVersion": "4.2.40",
+              "framing": {
+                "x": -196.6,
+                "y": 1626.5,
+                "height": 10892.3,
+                "width": 3017.4,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2025-05-14"
@@ -387,7 +527,14 @@
               "atlas": "assets/spine/悠真.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2.37"
+              "spineVersion": "4.2.37",
+              "framing": {
+                "x": 68.7,
+                "y": 582,
+                "height": 2153.7,
+                "width": 584.8,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2024-12-18"
@@ -405,7 +552,14 @@
               "atlas": "assets/spine/雅.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.2.37"
+              "spineVersion": "4.2.37",
+              "framing": {
+                "x": 91.6,
+                "y": 678.8,
+                "height": 4543.4,
+                "width": 1642.2,
+                "source": "face"
+              }
             }
           ],
           "release_date": "2024-12-18"
@@ -421,7 +575,14 @@
               "atlas": "assets/zzz/characters/sunbringer/dracaene/4754774537117495324.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.1-from-4.2-from-4.3.26"
+              "spineVersion": "4.1-from-4.2-from-4.3.26",
+              "framing": {
+                "x": 250.5,
+                "y": 5465,
+                "height": 8201.2,
+                "width": 3335.5,
+                "source": "manual"
+              }
             },
             {
               "id": "form-01",
@@ -430,7 +591,14 @@
               "atlas": "assets/zzz/characters/sunbringer/form-01/1673621272665804614.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.1-from-4.2-from-4.3.26"
+              "spineVersion": "4.1-from-4.2-from-4.3.26",
+              "framing": {
+                "x": 90,
+                "y": 2815.3,
+                "height": 11014.7,
+                "width": 4509.9,
+                "source": "face"
+              }
             },
             {
               "id": "lindverne",
@@ -439,7 +607,14 @@
               "atlas": "assets/zzz/characters/sunbringer/lindverne/5955394330072518862.atlas",
               "animation": "idle",
               "format": "json",
-              "spineVersion": "4.1-from-4.2-from-4.3.26"
+              "spineVersion": "4.1-from-4.2-from-4.3.26",
+              "framing": {
+                "x": -81.4,
+                "y": 1294,
+                "height": 1682.4,
+                "width": 558.1,
+                "source": "manual"
+              }
             }
           ],
           "names": {
@@ -462,7 +637,14 @@
               "atlas": "assets/zzz/characters/robin/default/711663425416219636.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.1-from-4.2-from-4.3.26"
+              "spineVersion": "4.1-from-4.2-from-4.3.26",
+              "framing": {
+                "x": -82.3,
+                "y": 2503.7,
+                "height": 9736.9,
+                "width": 3281.3,
+                "source": "face"
+              }
             }
           ],
           "names": {
@@ -485,7 +667,14 @@
               "atlas": "assets/zzz/characters/kafka/default/7740474007734639494.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.1-from-4.2-from-4.3.26"
+              "spineVersion": "4.1-from-4.2-from-4.3.26",
+              "framing": {
+                "x": -152.5,
+                "y": 7193.4,
+                "height": 10983.8,
+                "width": 3137.9,
+                "source": "face"
+              }
             }
           ],
           "names": {
@@ -508,7 +697,14 @@
               "atlas": "assets/zzz/characters/nangong-yu/default/UISpine_NangongYu.atlas",
               "animation": "idle",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": 325,
+                "y": 5591.6,
+                "height": 7935.8,
+                "width": 3313.5,
+                "source": "face"
+              }
             }
           ],
           "added": 4,
@@ -531,7 +727,14 @@
               "atlas": "assets/zzz/characters/cissia/default/Xixifu.atlas",
               "animation": "idle",
               "format": "json",
-              "spineVersion": "4.2.43"
+              "spineVersion": "4.2.43",
+              "framing": {
+                "x": 97.5,
+                "y": 2559.2,
+                "height": 9687.9,
+                "width": 3536.7,
+                "source": "face"
+              }
             }
           ],
           "added": 5,
@@ -554,7 +757,14 @@
               "atlas": "assets/zzz/characters/promeia/default/UISpinePromeia.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.1.24"
+              "spineVersion": "4.1.24",
+              "framing": {
+                "x": -319.4,
+                "y": 7671,
+                "height": 10816,
+                "width": 2582.9,
+                "source": "manual"
+              }
             }
           ],
           "added": 6,
@@ -577,7 +787,14 @@
               "atlas": "assets/zzz/characters/starlight-billy/default/UIspineSPBilly.atlas",
               "animation": "Loop6",
               "format": "json",
-              "spineVersion": "4.1.24"
+              "spineVersion": "4.1.24",
+              "framing": {
+                "x": -400.9,
+                "y": 6321,
+                "height": 9683.4,
+                "width": 3090.2,
+                "source": "manual"
+              }
             }
           ],
           "added": 7,
@@ -600,7 +817,14 @@
               "atlas": "assets/zzz/characters/velina/default/UISpineVelina.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.1.24"
+              "spineVersion": "4.1.24",
+              "framing": {
+                "x": 50.1,
+                "y": 6241.5,
+                "height": 11062.1,
+                "width": 5367.2,
+                "source": "face"
+              }
             }
           ],
           "added": 8,
@@ -623,7 +847,14 @@
               "atlas": "assets/zzz/characters/norma/default/UISpine_nuomu.atlas",
               "animation": "idle",
               "format": "json",
-              "spineVersion": "4.1.24"
+              "spineVersion": "4.1.24",
+              "framing": {
+                "x": -184.6,
+                "y": 5640,
+                "height": 9222.2,
+                "width": 4071.6,
+                "source": "face"
+              }
             }
           ],
           "added": 9,
@@ -646,7 +877,14 @@
               "atlas": "assets/zzz/characters/remielle/default/UISpine_Remielle.atlas",
               "animation": "loop",
               "format": "json",
-              "spineVersion": "4.2-from-4.3.23"
+              "spineVersion": "4.2-from-4.3.23",
+              "framing": {
+                "x": -194.1,
+                "y": 5884.6,
+                "height": 9080.5,
+                "width": 6787.5,
+                "source": "face"
+              }
             }
           ],
           "added": 10,
@@ -669,7 +907,14 @@
               "atlas": "assets/zzz/characters/sigrid/default/UISpinexigelide.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.2-from-4.3.23"
+              "spineVersion": "4.2-from-4.3.23",
+              "framing": {
+                "x": 323,
+                "y": 6425,
+                "height": 9795.1,
+                "width": 4031.3,
+                "source": "manual"
+              }
             }
           ],
           "added": 11,
@@ -692,7 +937,14 @@
               "atlas": "assets/zzz/characters/claretta/default/UISpine_Claretta.atlas",
               "animation": "idle",
               "format": "json",
-              "spineVersion": "4.2-from-4.3.23"
+              "spineVersion": "4.2-from-4.3.23",
+              "framing": {
+                "x": -545.5,
+                "y": 2042.4,
+                "height": 9051.3,
+                "width": 4927.2,
+                "source": "face"
+              }
             }
           ],
           "added": 12,
@@ -715,7 +967,14 @@
               "atlas": "assets/zzz/characters/roxy/default/UISpine_Pryce.atlas",
               "animation": "Loop",
               "format": "json",
-              "spineVersion": "4.1-from-4.2-from-4.3.23"
+              "spineVersion": "4.1-from-4.2-from-4.3.23",
+              "framing": {
+                "x": 237.3,
+                "y": 2749,
+                "height": 10073.8,
+                "width": 2977.6,
+                "source": "manual"
+              }
             }
           ],
           "added": 13,
@@ -738,7 +997,14 @@
               "atlas": "assets/zzz/characters/fionie/default/UISpine_Fionie.atlas",
               "animation": "idle",
               "format": "json",
-              "spineVersion": "4.1-from-4.2-from-4.3.26"
+              "spineVersion": "4.1-from-4.2-from-4.3.26",
+              "framing": {
+                "x": 90.1,
+                "y": 2280.1,
+                "height": 10136.8,
+                "width": 4475.3,
+                "source": "face"
+              }
             }
           ],
           "added": 14,
@@ -761,7 +1027,14 @@
               "atlas": "assets/zzz/characters/severian/default/UISpine_Severian.atlas",
               "animation": "idle2",
               "format": "json",
-              "spineVersion": "4.1-from-4.2-from-4.3.26"
+              "spineVersion": "4.1-from-4.2-from-4.3.26",
+              "framing": {
+                "x": -127.9,
+                "y": 7452,
+                "height": 10636.8,
+                "width": 4043.3,
+                "source": "face"
+              }
             }
           ],
           "added": 15,
