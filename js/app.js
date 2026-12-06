@@ -32,6 +32,32 @@ function variantsOf(character) {
     return [];
 }
 
+function addedRank(character) {
+    return typeof character.added === 'number' && Number.isFinite(character.added)
+        ? character.added
+        : Number.NEGATIVE_INFINITY;
+}
+
+function releaseRank(character) {
+    const value = character && (character.release_date || character.releaseDate);
+    return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+}
+
+// Newest release_date first. Undated characters follow, newer `added` first, then catalog order.
+function charactersInListOrder(ip) {
+    if (!ip || !Array.isArray(ip.characters)) return [];
+    return ip.characters
+        .map((character, index) => ({ character, index }))
+        .sort((a, b) => {
+            const byDate = releaseRank(b.character).localeCompare(releaseRank(a.character));
+            if (byDate) return byDate;
+            const byAdded = addedRank(b.character) - addedRank(a.character);
+            if (byAdded) return byAdded;
+            return a.index - b.index;
+        })
+        .map((item) => item.character);
+}
+
 function getVariant(character, variantId) {
     const variants = variantsOf(character);
     if (!variants.length) return null;
@@ -74,7 +100,7 @@ function renderIcons(ip) {
     const container = document.getElementById('character-icons');
     if (!container) return;
     container.replaceChildren();
-    for (const character of ip.characters) {
+    for (const character of charactersInListOrder(ip)) {
         let node;
         if (character.icon) {
             node = document.createElement('img');
@@ -478,7 +504,8 @@ function selectIp(ipId, { characterId = null, setId = null, updateUrl = false } 
     renderIcons(ip);
     loadNamesForIp(ip);
 
-    const character = getCharacter(ip, characterId) || ip.characters[0];
+    const ordered = charactersInListOrder(ip);
+    const character = (characterId && getCharacter(ip, characterId)) || ordered[0];
     if (!character) {
         state.characterId = null;
         state.setId = null;
