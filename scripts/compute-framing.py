@@ -195,14 +195,14 @@ window.__framing = {
     const pose = () => {
       app.skeleton.setToSetupPose();
       if (track) { track.trackTime = 0; app.animationState.apply(app.skeleton); }
-      app.skeleton.updateWorldTransform(spine.Physics.pose);
+      app.skeleton.updateWorldTransform((app.rt || spine).Physics ? (app.rt || spine).Physics.pose : undefined);
     };
     app.update = pose;
     pose();
     return { animation: track ? track.animation.name : null };
   },
   bounds() {
-    const o = new spine.Vector2(), s = new spine.Vector2();
+    const rt = currentApp.rt || spine, o = new rt.Vector2(), s = new rt.Vector2();
     currentApp.skeleton.getBounds(o, s, []);
     return { x: o.x, y: o.y, w: s.x, h: s.y };
   },
@@ -211,12 +211,12 @@ window.__framing = {
     const app = currentApp;
     const track = app.animationState.tracks[0];
     const dur = track ? track.animation.duration : 0;
-    const o = new spine.Vector2(), s = new spine.Vector2();
+    const rt = currentApp.rt || spine, o = new rt.Vector2(), s = new rt.Vector2();
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (let i = 0; i <= n; i++) {
       app.skeleton.setToSetupPose();
       if (track) { track.trackTime = dur * i / n; app.animationState.apply(app.skeleton); }
-      app.skeleton.updateWorldTransform(spine.Physics.pose);
+      app.skeleton.updateWorldTransform((app.rt || spine).Physics ? (app.rt || spine).Physics.pose : undefined);
       app.skeleton.getBounds(o, s, []);
       if (![o.x, o.y, s.x, s.y].every(Number.isFinite) || s.x <= 0 || s.y <= 0) continue;
       x0 = Math.min(x0, o.x); y0 = Math.min(y0, o.y); x1 = Math.max(x1, o.x + s.x); y1 = Math.max(y1, o.y + s.y);

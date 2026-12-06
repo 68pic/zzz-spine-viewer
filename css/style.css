@@ -449,6 +449,8 @@ button.character-icon {
 }
 
 .mode-switch button {
+    flex: none;
+    white-space: nowrap;
     background: rgba(255, 255, 255, 0.08);
     color: rgba(255, 255, 255, 0.8);
     border: 1px solid rgba(255, 255, 255, 0.35);
@@ -557,4 +559,26 @@ body.mode-event .character-selector { display: none; }
 
 @media (max-width: 480px) {
     .animation-picker-label { display: none; }
+}
+
+/* Phones: the IP box holds the select and the キャラ / イベント switch on one readable row
+   (only IPs with browse modes set body.has-modes; ZZZ keeps the layout above). */
+@media (max-width: 480px) {
+    body.has-modes .ip-switcher {
+        max-width: calc(100vw - 20px);
+        gap: 6px;
+        padding: 6px 8px;
+    }
+
+    body.has-modes .ip-switcher label {
+        display: none;
+    }
+
+    body.has-modes #ip-select {
+        max-width: 44vw;
+    }
+
+    body.has-modes .mode-switch button {
+        padding: 6px 10px;
+    }
 }
