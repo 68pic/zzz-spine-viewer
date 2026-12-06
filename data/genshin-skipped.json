@@ -4462,24 +4462,11 @@
       "reason": "incomplete: texture page(s) missing: XianYun_KV_03_Character_2.png, XianYun_KV_03_Character_3.png, XianYun_KV_03_Character_4.png"
     },
     {
-      "character": "iansan",
-      "event": "e20250326newland-8y7p93",
-      "set": "ylanshan_side",
-      "reason": "set not found in the extractor output"
-    },
-    {
       "character": "nico",
       "event": "e20260520invite-19ccy4",
       "set": "main_nike_02",
       "reason": "duplicate: byte-identical to main_nike in the same event"
     }
   ],
-  "excludedAfterCheck": [
-    {
-      "event": "e20230809-photo",
-      "set": "paimon_M",
-      "model": "paimon_M",
-      "reason": "anim-check FAIL: animation 'P4' differs from official (pos 0.04053 at 6.00s, M_R_眼皮4); animation 'P5' differs from official (pos 0.04053 at 6.00s, M_R_眼皮4)"
-    }
-  ]
+  "excludedAfterCheck": []
 }

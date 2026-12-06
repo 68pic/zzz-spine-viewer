@@ -116,12 +116,15 @@
       // keep simulation state that Physics.pose still applies; the reference rigs start fresh.
       this.live = app.skeleton;
       skinName = app.skeleton.skin ? app.skeleton.skin.name : null;
-      this.viewer = makeRig(spine, app.skeleton.data, animName);
+      // The runtime the viewer plays this variant with (spine-webgl 4.2, or 4.0 for reader "4.0").
+      this.rt = app.rt || spine;
+      this.viewer = makeRig(this.rt, app.skeleton.data, animName);
       this.officialData = loadData(O, raw, atlasText);
       this.official = makeRig(O, this.officialData, animName);
       this.unpatched = makeRig(spine, loadData(spine, raw, atlasText), animName);
       return {
         officialRuntime: officialSpine.runtime || 'zzz-4.2',
+        viewerRuntime: app.runtimeVersion || null,
         skin: skinName,
         animName, duration, dataVersion: parsed.skeleton && parsed.skeleton.spine, legacyBones,
         requestedAnimation: app.character.animation,
@@ -144,7 +147,7 @@
     compareAnimations(fractions) {
       const out = [];
       for (const anim of this.viewer.skeleton.data.animations) {
-        const v = makeRig(spine, this.viewer.skeleton.data, anim.name);
+        const v = makeRig(this.rt, this.viewer.skeleton.data, anim.name);
         const o = makeRig(O, this.officialData, anim.name);
         let worst = { maxPos: 0, maxMat: 0, maxDeform: 0, attMismatch: 0, orderMismatch: false, worstBone: null, time: 0 };
         for (const f of fractions) {
@@ -154,6 +157,7 @@
           if (c.maxPos >= worst.maxPos) { worst.maxPos = c.maxPos; worst.worstBone = c.worstBone; worst.time = t; }
           worst.maxMat = Math.max(worst.maxMat, c.maxMat);
           worst.maxDeform = Math.max(worst.maxDeform, c.maxDeform);
+          worst.maxColor = Math.max(worst.maxColor || 0, c.maxColor);
           worst.attMismatch = Math.max(worst.attMismatch, c.attMismatch);
           worst.orderMismatch = worst.orderMismatch || c.orderMismatch;
         }

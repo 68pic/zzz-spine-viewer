@@ -35,7 +35,7 @@ window.__icon = {
     const pose = () => {
       app.skeleton.setToSetupPose();
       if (track) { track.trackTime = 0; app.animationState.apply(app.skeleton); }
-      app.skeleton.updateWorldTransform(spine.Physics.pose);
+      app.skeleton.updateWorldTransform((app.rt || spine).Physics ? (app.rt || spine).Physics.pose : undefined);
     };
     app.update = pose;
     pose();

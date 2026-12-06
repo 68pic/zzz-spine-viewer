@@ -363,47 +363,50 @@ async function loadNamesForIp(ip) {
 // their parents: limbs, hair and cloth bend the wrong way while animating.
 // Several ZZZ web exports are 4.1 JSON ("4.1.24", "4.1-from-4.2-from-4.3.x").
 // The official site's 4.2 reader prefers "transform" when present; do the same.
-//
-// `reader: "4.0"` (catalog variants from Genshin event pages that shipped spine-threejs
-// 4.0) reads the data the way that page's 4.0 SkeletonJson did, so the viewer shows what
-// the official page showed. That reader only knows bone "transform" (a 4.2 "inherit" is
-// ignored), has no physics, no sequences and no inherit timelines, and reads attachment
-// deform timelines from the pre-4.1 animations.*.deform section, so 4.1+ timelines under
-// animations.*.attachments never played there.
-function normalizeSkeletonJson(json, reader) {
+// (Variants played with the 4.0 runtime, see SPINE_RUNTIMES, are parsed unchanged.)
+function normalizeSkeletonJson(json) {
     const data = typeof json === 'string' ? JSON.parse(json) : json;
-    const legacy40 = reader === '4.0';
     for (const bone of (data && data.bones) || []) {
         if (bone.transform) {
             bone.inherit = bone.transform;
             delete bone.transform;
-        } else if (legacy40 && bone.inherit) {
-            delete bone.inherit;
-        }
-    }
-    if (legacy40 && data) {
-        delete data.physics;
-        for (const skin of Array.isArray(data.skins) ? data.skins : []) {
-            delete skin.physics;
-            for (const slot of Object.values(skin.attachments || {})) {
-                for (const attachment of Object.values(slot || {})) {
-                    if (!attachment || typeof attachment !== 'object') continue;
-                    delete attachment.sequence;
-                    // 4.0 linked meshes inherit deform via "deform" (4.1+: "timelines").
-                    if (attachment.type === 'linkedmesh') attachment.timelines = attachment.deform !== undefined ? attachment.deform : true;
-                }
-            }
-        }
-        for (const animation of Object.values(data.animations || {})) {
-            if (!animation || typeof animation !== 'object') continue;
-            delete animation.physics;
-            delete animation.attachments;
-            for (const timelines of Object.values(animation.bones || {})) {
-                if (timelines) delete timelines.inherit;
-            }
         }
     }
     return data;
+}
+
+// Spine runtimes. index.html loads spine-webgl 4.2 (global `spine`), pinned to one release:
+// a floating 4.2.* picked up 4.2.120, whose world-transform math differs by ~1e-6 from the
+// 4.2 runtimes on the official pages. Variants from Genshin event pages that shipped
+// spine-threejs 4.0 (`reader: "4.0"`, including 4.1 / 4.2 data those pages played) use the
+// same open-source 4.0 runtime, so they pose exactly as on the official page. It is loaded
+// once, on demand, into its own namespace (the global `spine` stays 4.2).
+const SPINE_RUNTIMES = {
+    '4.0': { version: '4.0.31', url: 'https://unpkg.com/@esotericsoftware/spine-webgl@4.0.31/dist/iife/spine-webgl.js' }
+};
+const runtimeCache = new Map();
+
+function loadSpineRuntime(key) {
+    const entry = key && SPINE_RUNTIMES[key];
+    if (!entry) return Promise.resolve(spine);
+    if (!runtimeCache.has(key)) {
+        runtimeCache.set(key, fetch(entry.url)
+            .then((response) => {
+                if (!response.ok) throw new Error(`spine-webgl ${entry.version}: HTTP ${response.status}`);
+                return response.text();
+            })
+            .then((source) => {
+                // The IIFE declares `var spine`; inside this function it stays local.
+                const runtime = new Function(`${source}\n;return spine;`)();
+                runtime.__version = entry.version;
+                return runtime;
+            })
+            .catch((error) => {
+                runtimeCache.delete(key);
+                throw error;
+            }));
+    }
+    return runtimeCache.get(key);
 }
 
 // Per-variant framing written by scripts/compute-framing.py (keep the constants in sync):
@@ -490,7 +493,10 @@ function boundsCamera(framing, cssW, cssH, stage) {
 }
 
 class CharacterApp {
-    constructor(character, set) {
+    constructor(character, set, runtime) {
+        // spine-webgl namespace this variant plays with (global 4.2 unless SPINE_RUNTIMES says otherwise).
+        this.rt = runtime || spine;
+        this.runtimeVersion = this.rt.__version || '4.2';
         this.characterKey = character.id;
         this.character = {
             name: character.name,
@@ -535,24 +541,29 @@ class CharacterApp {
     initializeSkeleton(canvas) {
         let assetManager = canvas.assetManager;
         var atlas = assetManager.require(this.character.atlasUrl);
-        var atlasLoader = new spine.AtlasAttachmentLoader(atlas);
+        var atlasLoader = new this.rt.AtlasAttachmentLoader(atlas);
         var skeletonData;
         if (this.character.format === 'skel') {
             var bytes = assetManager.require(this.character.jsonUrl);
-            var skeletonBinary = new spine.SkeletonBinary(atlasLoader);
+            var skeletonBinary = new this.rt.SkeletonBinary(atlasLoader);
             skeletonData = skeletonBinary.readSkeletonData(bytes);
         } else {
-            var skeletonJson = new spine.SkeletonJson(atlasLoader);
-            skeletonData = skeletonJson.readSkeletonData(normalizeSkeletonJson(assetManager.require(this.character.jsonUrl), this.character.reader));
+            var skeletonJson = new this.rt.SkeletonJson(atlasLoader);
+            var raw = assetManager.require(this.character.jsonUrl);
+            // The 4.0 runtime reads the JSON exactly as the official 4.0 page did; 4.2 needs
+            // the 4.1 bone-inheritance key mapped (normalizeSkeletonJson).
+            skeletonData = skeletonJson.readSkeletonData(this.rt === spine
+                ? normalizeSkeletonJson(raw)
+                : (typeof raw === 'string' ? JSON.parse(raw) : raw));
         }
-        this.skeleton = new spine.Skeleton(skeletonData);
+        this.skeleton = new this.rt.Skeleton(skeletonData);
 
         this.skeleton.x = 0;
         this.skeleton.y = 0;
         this.applyInitialSkin();
 
-        var animationStateData = new spine.AnimationStateData(skeletonData);
-        this.animationState = new spine.AnimationState(animationStateData);
+        var animationStateData = new this.rt.AnimationStateData(skeletonData);
+        this.animationState = new this.rt.AnimationState(animationStateData);
         var available = (skeletonData.animations || []).map((animation) => animation.name);
         var animName = this.preferredAnimation && available.includes(this.preferredAnimation)
             ? this.preferredAnimation
@@ -568,28 +579,28 @@ class CharacterApp {
         this.animationNames = available;
 
         this.skeleton.setToSetupPose();
-        this.skeleton.updateWorldTransform(spine.Physics.update);
+        this.skeleton.updateWorldTransform((this.rt.Physics ? this.rt.Physics.update : undefined));
 
-        this.cameraController = new spine.CameraController(canvas.htmlCanvas, canvas.renderer.camera);
+        this.cameraController = new this.rt.CameraController(canvas.htmlCanvas, canvas.renderer.camera);
         // The camera is framed in render() once the canvas has its real size, and again
         // whenever the viewport size changes (resize, orientation change, DPR change).
         // The fallback uses the setup-pose bounds measured here, as before.
         this.framedViewport = null;
-        const offset = new spine.Vector2();
-        const size = new spine.Vector2();
+        const offset = new this.rt.Vector2();
+        const size = new this.rt.Vector2();
         this.skeleton.getBounds(offset, size);
         this.autoBounds = { offset, size };
 
         const gl = canvas.context.gl;
-        this.debugRenderer = new spine.SkeletonDebugRenderer(gl);
+        this.debugRenderer = new this.rt.SkeletonDebugRenderer(gl);
         this.debugRenderer.drawBones = true;
         this.debugRenderer.drawRegionAttachments = false;
         this.debugRenderer.drawMeshHull = false;
         this.debugRenderer.drawMeshTriangles = false;
         this.debugRenderer.drawPaths = false;
 
-        this.debugShader = spine.Shader.newColored(gl);
-        this.shapes = new spine.ShapeRenderer(gl);
+        this.debugShader = this.rt.Shader.newColored(gl);
+        this.shapes = new this.rt.ShapeRenderer(gl);
 
         const checkbox = document.getElementById('toggle-bones');
         if (checkbox) {
@@ -679,12 +690,12 @@ class CharacterApp {
     update(canvas, delta) {
         this.animationState.update(delta);
         this.animationState.apply(this.skeleton);
-        this.skeleton.updateWorldTransform(spine.Physics.update);
+        this.skeleton.updateWorldTransform((this.rt.Physics ? this.rt.Physics.update : undefined));
     }
 
     render(canvas) {
         let renderer = canvas.renderer;
-        renderer.resize(spine.ResizeMode.Expand);
+        renderer.resize(this.rt.ResizeMode.Expand);
         const camera = renderer.camera;
         // Re-frame when the canvas or the stage changes (resize, rotation, DPR, and the icon
         // column settling after its CSS transition). Pan/zoom by the user is kept until then.
@@ -709,7 +720,7 @@ class CharacterApp {
         if (this.showBones && this.debugRenderer && this.debugShader && this.shapes) {
             this.debugShader.bind();
             const mvp = renderer.camera.projectionView;
-            this.debugShader.setUniform4x4f(spine.Shader.MVP_MATRIX, mvp.values);
+            this.debugShader.setUniform4x4f(this.rt.Shader.MVP_MATRIX, mvp.values);
             this.shapes.begin(this.debugShader);
             this.debugRenderer.draw(this.shapes, this.skeleton);
             this.shapes.end();
@@ -732,10 +743,16 @@ function replaceCanvasElement() {
     canvasElement.parentNode.replaceChild(newCanvas, canvasElement);
 }
 
-function loadCharacter(character, set) {
-    currentApp = new CharacterApp(character, set);
-    spineCanvas = new spine.SpineCanvas(document.getElementById('spine-canvas'), {
-        app: currentApp
+function loadCharacter(character, set, token) {
+    loadSpineRuntime(set.reader).then((runtime) => {
+        if (token !== loadToken) return;
+        currentApp = new CharacterApp(character, set, runtime);
+        spineCanvas = new runtime.SpineCanvas(document.getElementById('spine-canvas'), {
+            app: currentApp
+        });
+    }).catch((error) => {
+        console.error(error);
+        showLoading('Spine runtime failed to load');
     });
 }
 
@@ -768,7 +785,7 @@ function startLoad(character, set) {
     const token = ++loadToken;
     setTimeout(() => {
         if (token !== loadToken) return;
-        loadCharacter(character, set);
+        loadCharacter(character, set, token);
     }, delay);
 }
 
@@ -851,6 +868,7 @@ function renderModeSwitch(ip) {
     if (!wrap) return;
     const modes = ipModes(ip);
     wrap.hidden = modes.length < 2;
+    document.body.classList.toggle('has-modes', modes.length > 1);
     wrap.querySelectorAll('[data-mode]').forEach((button) => {
         button.hidden = !modes.includes(button.dataset.mode);
         const active = button.dataset.mode === state.mode;

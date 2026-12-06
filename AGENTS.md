@@ -4,7 +4,7 @@ This is a static site. GitHub Pages serves the repo root. Do not add a build ste
 
 ## How the viewer loads
 
-1. `index.html` loads Spine 4.2 from unpkg, then `js/app.js`.
+1. `index.html` loads spine-webgl **4.2.119** from unpkg (an exact release: the floating `4.2.*` moved to 4.2.120, whose math differs by ~1e-6 from the official ZZZ / Genshin 4.2 runtimes), then `js/app.js`. Variants with `reader: "4.0"` play with spine-webgl **4.0.31** (`SPINE_RUNTIMES` in `js/app.js`), fetched on demand into its own namespace.
 2. `js/app.js` fetches `data/catalog.json`.
 3. The IP `<select>` lists `ips[].name`. The default is `defaultIp` (`zzz`).
 4. Icons are built from the selected IP's `characters` array, sorted by `release_date` descending (newest first). Characters without a date follow, newer `added` first, then catalog order. The first character in that order loads unless the URL has `?ip=&character=&set=`.
@@ -138,6 +138,7 @@ You can also drop an image in place and set `character.icon` yourself. ZZZ icons
 
 For each variant it loads `index.html?ip=&character=&variant=` in headless Chromium and stops the viewer loop. It seeks the track to 0 / 25 / 50 / 75 % of the animation (`--fractions`). At each frame it compares the viewer (spine-webgl 4.2 + `normalizeSkeletonJson`) with the official ZZZ spine-core: every bone world transform, slot attachment, colour, deform and draw order. It also renders both poses and diffs the pixels. Static first frames are not enough: a 4.1 inheritance bug only shows once parent bones rotate.
 
+- `--exact` (use it for publishing): any non-zero bone, matrix, deform, colour or pixel difference fails, also in `--all-animations`.
 - A variant fails on page errors or bone position > 0.5 units, matrix > 1e-3, deform > 0.5, any attachment or draw-order mismatch, or mean pixel diff > 1.0. It also fails on a zero-length animation, a different animation from the catalog, or `spineVersion` that does not match the file. Exit 0 = all pass, 1 = mismatch, 2 = setup error (unknown `--only` id, missing deps, reference runtime unavailable).
 - BASE omitted: serves `--root` (default this repo) on a free local port. Or pass a URL: `python3 scripts/anim-check.py http://127.0.0.1:8000/`, or the live site.
 - `--only kafka,sunbringer/form-01`, `--ip zzz`, `--all-animations` (also compares every other animation numerically), `--out DIR` (default `anim-check-out/`, gitignored), `--contact-sheet PATH`, `--compare-sheet PATH`, `--official PATH`.
@@ -183,7 +184,7 @@ python3 scripts/genshin-textures.py              # PNG -> lossless WebP where pi
 node scripts/import-genshin-events.mjs           # again, so the catalog/atlases use the WebP manifest (no-op otherwise)
 node scripts/import-spine.mjs --check
 # framing (below), then anim-check, then publish only what passed:
-python3 scripts/anim-check.py --ip genshin --all-animations
+python3 scripts/anim-check.py --ip genshin --all-animations --exact
 python3 scripts/genshin-publish.py anim-check-out/anim-report.json [later reports override earlier ones]
 ```
 
@@ -206,7 +207,7 @@ python3 scripts/genshin-publish.py anim-check-out/anim-report.json [later report
 
 Each event page ships its own Spine runtime in its webpack `vendors_*.js`: spine-threejs **4.0** on pages up to 2024-05 (they also play 4.1 and 4.2 data), spine-core **4.2** with the same `transform`→`inherit` patch as the ZZZ site from 2024-06 on. `scripts/genshin-runtime.mjs` pins every page (URL + sha256 of the chunk + sha256 of the built runtime) in `scripts/genshin-runtimes.json`, extracts the spine-core webpack module into `.cache/spine-reference/genshin/` and `anim-check.py` compares every Genshin variant against the runtime of **its own event page**. A page whose chunk cannot be extracted (modern ESM build with minified exports) may be aliased to a sibling page's runtime of the same family with `--alias SLUG=PINNED --reason TEXT`; the reason is stored in the pin file.
 
-Models from 4.0-runtime pages carry `reader: "4.0"`: `normalizeSkeletonJson(json, "4.0")` reads the data the way that page's 4.0 `SkeletonJson` did (bone `transform` only, no `inherit`, no physics, no sequences, no inherit timelines, no 4.1+ attachment deform timelines, linked-mesh `deform` instead of `timelines`). The viewer therefore shows what the official page showed, and anim-check passes with zero diff. Do not remove it; if a new 4.0-vs-4.2 reader difference appears, handle it there with a test (`scripts/genshin.test.mjs`).
+Models from 4.0-runtime pages carry `reader: "4.0"`. The viewer plays them with the open-source spine-webgl 4.0.31 (same spine-core 4.0 as those pages; every 4.0.x release reproduces them bit for bit) on the raw JSON, so they read and pose exactly as on the official page: no inherit, physics, sequences or 4.1+ attachment deform, and the same float math. Emulating the 4.0 reader on the 4.2 runtime left ~1e-6 differences (IK, transform constraints, inheritance modes) and one 0.04 mismatch. anim-check uses the variant's runtime (`currentApp.rt`) for the viewer rig.
 
 ### Checks and framing for Genshin
 

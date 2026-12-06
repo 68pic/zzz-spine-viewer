@@ -192,29 +192,20 @@ test("helpers: dates, variant ids, durations, atlas page rewrite", () => {
   assert.equal(rewriteAtlasPages(atlas, { "x.png": "../y/x.webp" }), "../y/x.webp\r\nsize: 2, 2\r\nfilter: Linear, Linear\r\nx.png\r\n  bounds: 0, 0, 1, 1\r\n");
 });
 
-test("viewer reader 4.0 drops what the Genshin 4.0 page runtime never read", () => {
+test("viewer plays reader 4.0 variants with spine-webgl 4.0 and pins its 4.2 runtime", () => {
+  const html = fs.readFileSync(path.join(repoRoot, "index.html"), "utf8");
+  const m = /spine-webgl@([^/"]+)\/dist\/iife\/spine-webgl\.js/.exec(html);
+  assert.ok(m, "index.html loads spine-webgl");
+  assert.match(m[1], /^4\.2\.\d+$/, "an exact 4.2 release (4.2.120 drifted from the official 4.2 pages)");
+  assert.ok(Number(m[1].split(".")[2]) <= 119, "4.2.120+ differ from the Genshin / ZZZ page runtimes");
   const src = fs.readFileSync(path.join(repoRoot, "js/app.js"), "utf8");
+  assert.match(src, /'4\.0': \{ version: '4\.0\.\d+', url: 'https:\/\/unpkg\.com\/@esotericsoftware\/spine-webgl@4\.0\.\d+\/dist\/iife\/spine-webgl\.js' \}/);
+  // normalizeSkeletonJson only maps the 4.1 bone key; the 4.0 runtime reads raw JSON.
   const start = src.indexOf("function normalizeSkeletonJson");
-  const end = src.indexOf("\n}\n", start) + 2;
-  const normalize = new Function(`${src.slice(start, end)}\nreturn normalizeSkeletonJson;`)();
-  const data = () => ({
-    skeleton: { spine: "4.2.09-beta" },
-    bones: [{ name: "root" }, { name: "a", transform: "noScale" }, { name: "b", inherit: "noRotationOrReflection" }],
-    physics: [{ name: "p" }],
-    skins: [{ name: "default", physics: ["p"], attachments: { s: { m: { type: "linkedmesh", deform: false }, r: { sequence: { count: 2 } } } } }],
-    animations: { idle: { attachments: { default: {} }, physics: {}, bones: { a: { inherit: [], rotate: [] } } } },
-  });
-  const viewer = normalize(JSON.stringify(data()));
-  assert.equal(viewer.bones[2].inherit, "noRotationOrReflection", "stock path keeps 4.2 inherit");
-  assert.ok(viewer.animations.idle.attachments && viewer.physics);
-  const old = normalize(JSON.stringify(data()), "4.0");
-  assert.deepEqual(old.bones.map((b) => b.inherit), [undefined, "noScale", undefined]);
-  assert.equal(old.physics, undefined);
-  assert.equal(old.skins[0].physics, undefined);
-  assert.equal(old.skins[0].attachments.s.r.sequence, undefined);
-  assert.equal(old.skins[0].attachments.s.m.timelines, false);
-  assert.deepEqual(Object.keys(old.animations.idle), ["bones"]);
-  assert.deepEqual(Object.keys(old.animations.idle.bones.a), ["rotate"]);
+  const normalize = new Function(`${src.slice(start, src.indexOf("\n}\n", start) + 2)}\nreturn normalizeSkeletonJson;`)();
+  const out = normalize(JSON.stringify({ bones: [{ name: "a", transform: "noScale" }, { name: "b", inherit: "onlyTranslation" }], physics: [{}] }));
+  assert.deepEqual(out.bones.map((b) => [b.inherit, b.transform]), [["noScale", undefined], ["onlyTranslation", undefined]]);
+  assert.equal(out.physics.length, 1);
 });
 
 test("Genshin catalog: every 4.0-page model is read with reader 4.0 and every event has a pinned runtime", () => {

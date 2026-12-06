@@ -61,6 +61,9 @@ def parse_args(argv=None):
     ap.add_argument("--max-pos", type=float, default=0.5, help="max bone world position diff (skeleton units)")
     ap.add_argument("--max-mat", type=float, default=1e-3, help="max bone world matrix entry diff")
     ap.add_argument("--max-deform", type=float, default=0.5, help="max deform vertex diff")
+    ap.add_argument("--exact", action="store_true",
+                    help="strict zero: any non-zero bone, matrix, deform, colour or pixel difference fails "
+                         "(also in --all-animations)")
     ap.add_argument("--max-pixel", type=float, default=1.0, help="max mean abs pixel diff (0-255) viewer vs official render")
     return ap.parse_args(argv)
 
@@ -165,7 +168,8 @@ def check_variant(page, base, ip_id, ch, v, args, fractions, official_src, page_
     info = page.evaluate("window.__animCheck.setup()")
     rec.update(info)
     vers = [u.split("spine-webgl@")[1].split("/")[0] for u in runtime_urls]
-    rec["viewerRuntime"] = next((x for x in vers if "*" not in x), vers[0] if vers else None)
+    rec["viewerRuntime"] = info.get("viewerRuntime") if info.get("viewerRuntime") not in (None, "4.2") else \
+        next((x for x in vers if "*" not in x), vers[0] if vers else None)
 
     fail = rec["failures"]
     if not info["duration"] > 0 and any(d > 0 for _, d in info.get("animations") or []):
@@ -211,6 +215,12 @@ def check_variant(page, base, ip_id, ch, v, args, fractions, official_src, page_
     rec["worst"] = worst
     rec["unpatched"] = before
 
+    if args.exact:
+        max_color = max((fr.get("maxColor") or 0) for fr in rec["frames"]) if rec["frames"] else 0
+        nonzero = {k: v for k, v in (("maxPos", worst["maxPos"]), ("maxMat", worst["maxMat"]), ("maxDeform", worst["maxDeform"]),
+                                     ("maxColor", max_color), ("pixel", pix)) if v}
+        if nonzero:
+            fail.append("not exactly zero: " + ", ".join(f"{k}={v:.3g}" for k, v in nonzero.items()))
     if worst["maxPos"] > args.max_pos:
         fail.append(f"bone position off by {worst['maxPos']:.4g} ({worst['worstBone']})")
     if worst["maxMat"] > args.max_mat:
@@ -229,6 +239,9 @@ def check_variant(page, base, ip_id, ch, v, args, fractions, official_src, page_
         for a in rec["animationsChecked"]:
             bad = (finite(a["maxPos"]) > args.max_pos or finite(a["maxMat"]) > args.max_mat
                    or finite(a["maxDeform"]) > args.max_deform or a["attMismatch"] or a["orderMismatch"])
+            if args.exact and not bad and (a["maxPos"] or a["maxMat"] or a["maxDeform"] or a.get("maxColor")):
+                fail.append(f"animation {a['name']!r} not exactly zero (pos {a['maxPos']:.3g}, mat {a['maxMat']:.3g}, "
+                            f"deform {a['maxDeform']:.3g})")
             if bad:
                 fail.append(f"animation {a['name']!r} differs from official (pos {a['maxPos']:.4g} at {a['time']:.2f}s, {a['worstBone']})")
     return rec
