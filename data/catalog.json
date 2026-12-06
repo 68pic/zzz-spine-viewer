@@ -1192,7 +1192,8 @@
               }
             }
           ],
-          "release_date": "2022-08-24"
+          "release_date": "2022-08-24",
+          "icon": "assets/genshin/characters/tighnari/icon.webp"
         },
         {
           "id": "kokomi",
@@ -3274,7 +3275,8 @@
               }
             }
           ],
-          "release_date": "2024-08-28"
+          "release_date": "2024-08-28",
+          "icon": "assets/genshin/characters/kachina/icon.webp"
         },
         {
           "id": "mualani",
@@ -3413,7 +3415,8 @@
               }
             }
           ],
-          "release_date": "2024-08-28"
+          "release_date": "2024-08-28",
+          "icon": "assets/genshin/characters/mualani/icon.webp"
         },
         {
           "id": "kinich",
@@ -3516,7 +3519,8 @@
               }
             }
           ],
-          "release_date": "2024-09-17"
+          "release_date": "2024-09-17",
+          "icon": "assets/genshin/characters/kinich/icon.webp"
         },
         {
           "id": "yae-miko",
@@ -4575,7 +4579,8 @@
               }
             }
           ],
-          "release_date": "2020-09-28"
+          "release_date": "2020-09-28",
+          "icon": "assets/genshin/characters/amber/icon.webp"
         },
         {
           "id": "barbara",
@@ -4606,7 +4611,8 @@
               }
             }
           ],
-          "release_date": "2020-09-28"
+          "release_date": "2020-09-28",
+          "icon": "assets/genshin/characters/barbara/icon.webp"
         },
         {
           "id": "diona",
@@ -4637,7 +4643,8 @@
               }
             }
           ],
-          "release_date": "2020-11-11"
+          "release_date": "2020-11-11",
+          "icon": "assets/genshin/characters/diona/icon.webp"
         },
         {
           "id": "kaeya",
@@ -4668,7 +4675,8 @@
               }
             }
           ],
-          "release_date": "2020-09-28"
+          "release_date": "2020-09-28",
+          "icon": "assets/genshin/characters/kaeya/icon.webp"
         },
         {
           "id": "klee",
@@ -4699,7 +4707,8 @@
               }
             }
           ],
-          "release_date": "2020-10-20"
+          "release_date": "2020-10-20",
+          "icon": "assets/genshin/characters/klee/icon.webp"
         },
         {
           "id": "lisa",
@@ -4722,15 +4731,16 @@
               "set": "mengde_icon_lisa",
               "textureScale": 0.649,
               "framing": {
-                "x": 49,
-                "y": 34.6,
-                "height": 480.2,
-                "width": 484.7,
-                "source": "face"
+                "x": 4.1,
+                "y": -40.7,
+                "height": 765.2,
+                "width": 391.3,
+                "source": "manual"
               }
             }
           ],
-          "release_date": "2020-09-28"
+          "release_date": "2020-09-28",
+          "icon": "assets/genshin/characters/lisa/icon.webp"
         },
         {
           "id": "jean",
@@ -4761,7 +4771,8 @@
               }
             }
           ],
-          "release_date": "2020-09-28"
+          "release_date": "2020-09-28",
+          "icon": "assets/genshin/characters/jean/icon.webp"
         },
         {
           "id": "sucrose",
@@ -4792,7 +4803,8 @@
               }
             }
           ],
-          "release_date": "2020-09-28"
+          "release_date": "2020-09-28",
+          "icon": "assets/genshin/characters/sucrose/icon.webp"
         },
         {
           "id": "venti",
@@ -4823,7 +4835,8 @@
               }
             }
           ],
-          "release_date": "2020-09-28"
+          "release_date": "2020-09-28",
+          "icon": "assets/genshin/characters/venti/icon.webp"
         },
         {
           "id": "mavuika",
@@ -4998,7 +5011,8 @@
               }
             }
           ],
-          "release_date": "2023-01-18"
+          "release_date": "2023-01-18",
+          "icon": "assets/genshin/characters/alhaitham/icon.webp"
         },
         {
           "id": "dori",
@@ -5029,7 +5043,8 @@
               }
             }
           ],
-          "release_date": "2022-09-09"
+          "release_date": "2022-09-09",
+          "icon": "assets/genshin/characters/dori/icon.webp"
         },
         {
           "id": "collei",
@@ -5060,7 +5075,8 @@
               }
             }
           ],
-          "release_date": "2022-08-24"
+          "release_date": "2022-08-24",
+          "icon": "assets/genshin/characters/collei/icon.webp"
         },
         {
           "id": "xilonen",
@@ -5495,7 +5511,8 @@
               }
             }
           ],
-          "release_date": "2026-05-20"
+          "release_date": "2026-05-20",
+          "icon": "assets/genshin/characters/nico/icon.webp"
         }
       ],
       "events": [
@@ -17424,11 +17441,11 @@
               "contentKey": "9b1452486402fec749795c601b407a6ae244558c394b252c9fe849de0f4347c6",
               "textureScale": 0.649,
               "framing": {
-                "x": 49,
-                "y": 34.6,
-                "height": 480.2,
-                "width": 484.7,
-                "source": "face"
+                "x": 4.1,
+                "y": -40.7,
+                "height": 765.2,
+                "width": 391.3,
+                "source": "manual"
               },
               "event": "e20240928review-k6pzqq",
               "character": "lisa"
