@@ -418,21 +418,42 @@ button.character-icon {
     }
 }
 
-@media (max-width: 480px) {
-    .character-info {
-        top: 64px;
+/* Narrow screens (character mode): the variant dropdown and the name are stacked in normal
+   flow below the IP box, so a dropdown label that wraps to two lines pushes the name down
+   instead of covering it. Event mode keeps its own positions (see below). */
+@media (max-width: 768px) {
+    body:not(.mode-event) .top-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 64px 10px 0;
+        pointer-events: none;
     }
 
-    .variant-switcher {
-        top: 64px;
-        left: 10px;
-        right: 10px;
+    body:not(.mode-event) .top-bar > * {
+        pointer-events: auto;
+    }
+
+    body:not(.mode-event) .variant-switcher {
+        position: relative;
+        top: auto;
+        left: auto;
         transform: none;
         max-width: none;
     }
 
-    body.has-variants .character-info {
-        top: 122px;
+    body:not(.mode-event) #variant-button {
+        flex: 1;
+        min-width: 0;
+    }
+
+    body:not(.mode-event) .character-info {
+        position: relative;
+        top: auto;
+        right: auto;
+        align-self: flex-end;
+        max-width: 100%;
     }
 }
 /* Browse modes (IPs with events, e.g. Genshin Impact) */
