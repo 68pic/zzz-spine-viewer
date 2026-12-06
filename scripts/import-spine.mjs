@@ -33,6 +33,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { pathToFileURL } from "node:url";
 
 const IMAGE_EXTS = new Set([".png", ".webp", ".jpg", ".jpeg", ".gif"]);
@@ -279,12 +280,24 @@ function groupCharacters(sets, { character, name, summary }) {
       if (Array.isArray(wanted) && wanted.length > 0) {
         chosen = wanted.map((item) => {
           const key = typeof item === "string" ? item : item && (item.id || item.dir || item.name);
-          const anim = typeof item === "object" && item ? item.animation : null;
+          const dirBase = typeof item === "object" && item && item.dir
+            ? path.basename(String(item.dir).replace(/\\/g, "/"))
+            : null;
           const found = sets.find(
-            (set) => set.id === key || set.id === safeId(key, "set") || set.folderName === key || set.declaredId === key
+            (set) => set.id === key
+              || set.id === safeId(key, "set")
+              || set.folderName === key
+              || set.folderName === dirBase
+              || set.declaredId === key
           );
           if (!found) throw new Error(`Character ${rawId} references unknown set ${key}`);
-          return anim ? { ...found, animation: anim } : found;
+          const next = { ...found };
+          if (typeof item === "object" && item) {
+            if (item.id) next.id = safeId(item.id, "set");
+            if (item.label) next.label = item.label;
+            if (item.animation) next.animation = item.animation;
+          }
+          return next;
         });
       }
       return {
@@ -405,7 +418,7 @@ function repairAtlas(atlasPath) {
     }
     if (!next.startsWith("size:")) continue;
     const page = line.trim();
-    pages.push(page);
+    pages.push({ index: i, page });
     if (fs.existsSync(path.resolve(dir, page))) continue;
     const base = path.basename(page);
     const found = fs.existsSync(path.join(dir, base)) ? path.join(dir, base) : findNamedFile(dir, base);
@@ -413,8 +426,81 @@ function repairAtlas(atlasPath) {
     lines[i] = path.relative(dir, found).split(path.sep).join("/");
     changed = true;
   }
-  if (changed) fs.writeFileSync(atlasPath, lines.join(newline));
-  return pages;
+  const pageStarts = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line || line.startsWith(" ") || line.startsWith("\t")) continue;
+    let next = "";
+    for (let j = i + 1; j < lines.length; j++) {
+      if (lines[j].trim()) {
+        next = lines[j].trim();
+        break;
+      }
+    }
+    if (next.startsWith("size:")) pageStarts.push(i);
+  }
+  const filled = [];
+  for (const start of pageStarts) {
+    const page = lines[start].trim();
+    const target = path.resolve(dir, page);
+    if (fs.existsSync(target)) continue;
+    let width = 8;
+    let height = 8;
+    for (let j = start + 1; j < lines.length; j++) {
+      const trimmed = lines[j].trim();
+      if (!trimmed) continue;
+      const match = trimmed.match(/^size:\s*(\d+)\s*,\s*(\d+)/);
+      if (match) {
+        width = Number(match[1]);
+        height = Number(match[2]);
+      }
+      break;
+    }
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, transparentPng(width, height));
+    filled.push(page);
+  }
+  if (changed) {
+    let text = lines.join(newline);
+    if (text.length && !text.endsWith(newline)) text += newline;
+    fs.writeFileSync(atlasPath, text);
+  }
+  return filled;
+}
+
+function crc32(buf) {
+  let crc = ~0;
+  for (let i = 0; i < buf.length; i++) {
+    crc ^= buf[i];
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+  }
+  return ~crc >>> 0;
+}
+
+function pngChunk(type, data) {
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length, 0);
+  const name = Buffer.from(type);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(Buffer.concat([name, data])), 0);
+  return Buffer.concat([length, name, data, crc]);
+}
+
+function transparentPng(width, height) {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  const row = Buffer.alloc(1 + width * 4);
+  const raw = Buffer.alloc(row.length * height);
+  for (let y = 0; y < height; y++) row.copy(raw, y * row.length);
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    pngChunk("IHDR", ihdr),
+    pngChunk("IDAT", zlib.deflateSync(raw, { level: 9 })),
+    pngChunk("IEND", Buffer.alloc(0)),
+  ]);
 }
 
 function resolveIconSource(icon, inputDir, preferInput) {
@@ -455,10 +541,18 @@ function upsertIp(catalog, id, ipName) {
   return { ip, created };
 }
 
+function ensureVariants(character) {
+  if (!Array.isArray(character.variants)) {
+    character.variants = Array.isArray(character.sets) ? character.sets : [];
+  }
+  if (Object.prototype.hasOwnProperty.call(character, "sets")) delete character.sets;
+  return character.variants;
+}
+
 function mergeCharacter(ip, planned, iconRel) {
   let character = ip.characters.find((item) => item.id === planned.id);
   if (!character) {
-    character = { id: planned.id, name: planned.name || planned.id, sets: [] };
+    character = { id: planned.id, name: planned.name || planned.id, variants: [] };
     ip.characters.push(character);
   } else if (planned.name) {
     character.name = planned.name;
@@ -475,12 +569,12 @@ function mergeCharacter(ip, planned, iconRel) {
     character.icon = iconRel;
     character.previousIcon = previous;
   }
-  if (!Array.isArray(character.sets)) character.sets = [];
+  const variants = ensureVariants(character);
   for (const set of planned.installedSets) {
-    const idx = character.sets.findIndex((item) => item.id === set.id);
+    const idx = variants.findIndex((item) => item.id === set.id);
     if (idx >= 0) {
-      const prev = character.sets[idx];
-      character.sets[idx] = {
+      const prev = variants[idx];
+      variants[idx] = {
         ...prev,
         id: set.id,
         label: set.label || prev.label || set.id,
@@ -490,7 +584,7 @@ function mergeCharacter(ip, planned, iconRel) {
         format: set.format,
       };
     } else {
-      character.sets.push({
+      variants.push({
         id: set.id,
         label: set.label || set.id,
         skeleton: set.skeleton,
@@ -524,7 +618,10 @@ function installSets(root, ipId, groups, { dryRun }) {
         if (!fs.existsSync(atlasDest)) {
           throw new Error(`Atlas was not copied into ${destDir}. Is the .atlas extension unexpected?`);
         }
-        repairAtlas(atlasDest);
+        const dropped = repairAtlas(atlasDest);
+        if (dropped.length) {
+          process.stderr.write(`Filled missing atlas pages in ${atlasName} with transparent placeholders: ${dropped.join(", ")}\n`);
+        }
         if (!fs.existsSync(path.join(destDir, skeletonName))) {
           throw new Error(`Skeleton was not copied into ${destDir}`);
         }
@@ -613,7 +710,7 @@ export function importSpine(options) {
         id: group.id,
         name: group.name || group.id,
         icon: iconRel,
-        sets: group.installedSets,
+        variants: group.installedSets,
       });
       continue;
     }
@@ -624,7 +721,7 @@ export function importSpine(options) {
       id: character.id,
       name: character.name,
       icon: character.icon || null,
-      sets: group.installedSets,
+      variants: group.installedSets,
     });
   }
 
@@ -678,12 +775,15 @@ export function validateCatalog(catalog, root) {
         const iconPath = path.join(root, character.icon);
         if (!fs.existsSync(iconPath)) errors.push(`${ip.id}/${character.id} icon missing: ${character.icon}`);
       }
-      if (!Array.isArray(character.sets) || character.sets.length === 0) {
-        errors.push(`${ip.id}/${character.id} has no spine sets`);
+      const variants = Array.isArray(character.variants) && character.variants.length
+        ? character.variants
+        : character.sets;
+      if (!Array.isArray(variants) || variants.length === 0) {
+        errors.push(`${ip.id}/${character.id} has no spine variants`);
         continue;
       }
       const setIds = new Set();
-      for (const set of character.sets) {
+      for (const set of variants) {
         if (!set || !set.id) {
           errors.push(`${ip.id}/${character.id} has a set without id`);
           continue;
@@ -780,8 +880,8 @@ function formatSummary(result) {
     `${result.dryRun ? "Dry run" : "Imported"} ${result.copied.length} file path(s) into ${result.ip}`,
   ];
   for (const character of result.characters) {
-    const sets = character.sets.map((set) => `${set.id} [${set.animation}]`).join(", ");
-    lines.push(`- ${character.id}: ${sets}`);
+    const variants = (character.variants || []).map((variant) => `${variant.id} [${variant.animation}]`).join(", ");
+    lines.push(`- ${character.id}: ${variants}`);
   }
   lines.push(`catalog: ${result.catalogPath}${result.wroteCatalog ? "" : " (unchanged)"}`);
   return `${lines.join("\n")}\n`;

@@ -21,6 +21,11 @@
                 <label for="ip-select">IP</label>
                 <select id="ip-select" aria-label="IP"></select>
             </div>
+            <div class="variant-switcher" id="variant-switcher" hidden>
+                <span class="variant-switcher-label" id="variant-label">バリアント</span>
+                <button type="button" id="variant-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="variant-label"></button>
+                <ul id="variant-menu" role="listbox" hidden></ul>
+            </div>
             <div class="character-info">
                 <div class="character-name-container" id="character-name-container">
                     <!-- Names will be injected here via JS -->
@@ -37,7 +42,6 @@
 
         <div class="bottom-bar">
             <div class="controls-ui">
-                <div class="set-selector" id="set-selector" hidden></div>
                 <label class="toggle-switch">
                     <input type="checkbox" id="toggle-bones">
                     <span class="toggle-slider"></span>

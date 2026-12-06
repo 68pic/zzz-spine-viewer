@@ -8,8 +8,8 @@ This is a static site. GitHub Pages serves the repo root. Do not add a build ste
 2. `js/app.js` fetches `data/catalog.json`.
 3. The IP `<select>` lists `ips[].name`. The default is `defaultIp` (`zzz`).
 4. Icons are built from the selected IP's `characters` array, in order. The first character loads unless the URL has `?ip=&character=&set=`.
-5. A character plays `sets[0]` unless `set` names another set. One set hides the set switcher. Two or more sets show it.
-6. Each set has `skeleton` (`.json` or `.skel`), `atlas`, `animation`, and `format` (`json` or `skel`). Atlas texture paths are relative to the atlas file. ZZZ atlases point at `assets/spine/images/`.
+5. Each character has `variants[]`. The icon list shows one icon per character. The first variant plays unless the URL has `?variant=`. Two or more variants show a dropdown at the top of the screen; one variant hides it.
+6. Each variant has `skeleton` (`.json` or `.skel`), `atlas`, `animation`, `format` (`json` or `skel`), and `label`. Atlas texture paths are relative to the atlas file. ZZZ atlases point at `assets/spine/images/`.
 7. If `character.names` has `ja` / `en` / `cn`, those are shown. Otherwise, when the IP has `namesFile`, the viewer loads that CSV. ZZZ still uses `zenless_zone_zero_characters.csv` and the original name matcher. The fallback label is `character.name`.
 
 Do not move or rename anything under `assets/spine/` or `assets/ui/`. Those URLs are already public. Do not retarget a ZZZ `default` set unless you mean to stop using the legacy files. New imports write to `assets/<ip-id>/characters/<character-id>/<set-id>/` and leave the legacy files on disk.
@@ -55,7 +55,7 @@ extractor-out/
   "rarity": "S",
   "animation": "idle",
   "icon": "icon.png",
-  "sets": [{ "id": "combat", "dir": "organized/combat", "animation": "attack" }],
+  "sets": [{ "id": "combat", "dir": "organized/combat", "animation": "attack", "label": "Combat" }],
   "characters": [
     { "id": "hero", "name": "Hero", "names": { "en": "Hero" }, "sets": ["combat"] }
   ]
@@ -75,7 +75,9 @@ The set id is the folder name when it is a safe slug, or `result.json`'s set `id
 
 Animation choice: `--animation` or the set's `animation` when the skeleton contains it, otherwise the first of `idle`, `Idle`, `loop`, `Loop`, `loop3`, then any name containing `idle` or `loop`, then the first animation. `.skel` files are not parsed; pass `--animation` or the catalog stores `idle`. If both `.json` and `.skel` exist, the `.json` that shares the atlas basename wins.
 
-A repeated character id is updated in place. A repeated set id replaces that set's skeleton, atlas, animation, and format and keeps any extra fields (`alt`, legacy `icon`, other sets). A new set id is appended, which turns on the set switcher.
+A repeated character id is updated in place. A repeated variant id replaces that variant's skeleton, atlas, animation, and format and keeps any extra fields (`alt`, legacy `icon`, other variants). A new variant id is appended. Pass `--character` (or group folders in `result.json` `characters`) to attach another outfit, pose, or `*_body` / `*_01` set to someone already in the catalog. The viewer then shows one icon and a variant dropdown.
+
+Atlas pages whose image file is not in the set are filled with a transparent PNG of the page size, so the skeleton still loads and those regions draw empty. The filled page names are printed to stderr.
 
 ```bash
 node scripts/import-spine.mjs --ip zzz --input /path/to/extractor-out --character new-id --name "New" --dry-run

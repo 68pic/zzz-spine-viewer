@@ -87,17 +87,25 @@ test("legacy ZZZ catalog matches the original viewer and every file resolves", (
   assert.equal(catalog.ips.length, 1);
   const zzz = catalog.ips[0];
   assert.equal(zzz.namesFile, "zenless_zone_zero_characters.csv");
-  assert.equal(zzz.characters.length, LEGACY.length);
-  zzz.characters.forEach((character, index) => {
+  assert.equal(zzz.characters.length, LEGACY.length + 3);
+  zzz.characters.slice(0, LEGACY.length).forEach((character, index) => {
     const [id, name, alt, icon, skeleton, atlas, animation] = LEGACY[index];
     assert.equal(character.id, id);
     assert.equal(character.name, name);
     assert.equal(character.alt, alt);
     assert.equal(character.icon, icon);
-    assert.equal(character.sets[0].skeleton, skeleton);
-    assert.equal(character.sets[0].atlas, atlas);
-    assert.equal(character.sets[0].animation, animation);
+    assert.equal(character.variants[0].skeleton, skeleton);
+    assert.equal(character.variants[0].atlas, atlas);
+    assert.equal(character.variants[0].animation, animation);
   });
+  const added = Object.fromEntries(zzz.characters.slice(LEGACY.length).map((character) => [character.id, character]));
+  assert.deepEqual(added.sunbringer.variants.map((variant) => variant.id), ["dracaene", "form-01", "lindverne"]);
+  assert.deepEqual(added.sunbringer.variants.map((variant) => variant.label), ["ドラキナ", "エルダ", "リンドヴェルヌ"]);
+  assert.equal(added.sunbringer.names.ja, "サンブリンガー");
+  assert.equal(added.robin.names.en, "Robin");
+  assert.equal(added.kafka.names.ja, "カフカ");
+  assert.equal(added.robin.variants.length, 1);
+  assert.equal(added.kafka.variants.length, 1);
   const result = checkCatalog({ root: repoRoot });
   assert.deepEqual(result.errors, []);
   assert.equal(fs.existsSync(path.join(repoRoot, "assets/spine/Chinatsu.json")), true);
@@ -132,8 +140,8 @@ test("import is idempotent and registers a new IP, character, icon, and set", ()
   };
   const first = importSpine(options);
   assert.equal(first.createdIp, true);
-  assert.equal(first.characters[0].sets[0].animation, "attack");
-  assert.equal(first.characters[0].sets[0].skeleton, "assets/demo-ip/characters/hero/combat/hero.json");
+  assert.equal(first.characters[0].variants[0].animation, "attack");
+  assert.equal(first.characters[0].variants[0].skeleton, "assets/demo-ip/characters/hero/combat/hero.json");
   const catalogText = fs.readFileSync(path.join(root, "data", "catalog.json"), "utf8");
   const files = hashTree(path.join(root, "assets"));
 
@@ -150,7 +158,7 @@ test("import is idempotent and registers a new IP, character, icon, and set", ()
   assert.equal(character.names.ja, "ヒーロー");
   assert.equal(character.rarity, "S");
   assert.equal(character.icon, "assets/demo-ip/characters/hero/icon.png");
-  assert.equal(character.sets.length, 1);
+  assert.equal(character.variants.length, 1);
   const checked = checkCatalog({ root });
   assert.deepEqual(checked.errors, []);
 });
@@ -185,17 +193,18 @@ test("a second set appends, a repeated set id updates in place, and hand-written
   const chinatsu = catalog.ips[0].characters[0];
   assert.equal(chinatsu.alt, "千夏");
   assert.equal(chinatsu.icon, "assets/ui/icon_Chinatsu.png");
-  assert.equal(chinatsu.sets[0].skeleton, "assets/spine/Chinatsu.json");
-  assert.equal(chinatsu.sets[1].id, "summer");
-  assert.equal(chinatsu.sets[1].animation, "loop");
+  assert.equal(chinatsu.sets, undefined);
+  assert.equal(chinatsu.variants[0].skeleton, "assets/spine/Chinatsu.json");
+  assert.equal(chinatsu.variants[1].id, "summer");
+  assert.equal(chinatsu.variants[1].animation, "loop");
   assert.equal(catalog.ips[0].accent, "#ffd700");
 
   writeSet(path.join(input, "organized", "summer"), { name: "summer", animation: "loop", extraAnimation: "idle" });
   importSpine({ root, ip: "zzz", input, character: "chinatsu", animation: "idle" });
   catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
   assert.equal(catalog.ips[0].characters.length, 1);
-  assert.equal(catalog.ips[0].characters[0].sets.length, 2);
-  assert.equal(catalog.ips[0].characters[0].sets[1].animation, "idle");
+  assert.equal(catalog.ips[0].characters[0].variants.length, 2);
+  assert.equal(catalog.ips[0].characters[0].variants[1].animation, "idle");
   assert.equal(catalog.defaultIp, "zzz");
 });
 
@@ -222,14 +231,14 @@ test("result.json can group sets, repair atlas page paths, and keep non-ascii fo
   );
   const first = importSpine({ root, ip: "sample", ipName: "Sample", input });
   assert.equal(first.characters.length, 1);
-  assert.equal(first.characters[0].sets.length, 2);
+  assert.equal(first.characters[0].variants.length, 2);
   const oddId = safeId("千夏", "set");
   const atlas = fs.readFileSync(path.join(root, "assets", "sample", "characters", "natsu", oddId, "natsu.atlas"), "utf8");
   assert.match(atlas, /^natsu\.png/m);
   assert.equal(fs.existsSync(path.join(root, "assets", "sample", "characters", "natsu", oddId, "natsu.png")), true);
   const second = importSpine({ root, ip: "sample", input });
   assert.equal(second.wroteCatalog, false);
-  assert.deepEqual(second.characters[0].sets.map((set) => set.id), first.characters[0].sets.map((set) => set.id));
+  assert.deepEqual(second.characters[0].variants.map((set) => set.id), first.characters[0].variants.map((set) => set.id));
 });
 
 test("skel sets, per-set characters, dry-run, and rejected ids", () => {
@@ -245,8 +254,8 @@ test("skel sets, per-set characters, dry-run, and rejected ids", () => {
   const imported = importSpine({ root, ip: "wave", input, animation: "Loop" });
   assert.equal(imported.characters.length, 2);
   const alpha = imported.characters.find((character) => character.id === "alpha");
-  assert.equal(alpha.sets[0].format, "skel");
-  assert.equal(alpha.sets[0].animation, "Loop");
+  assert.equal(alpha.variants[0].format, "skel");
+  assert.equal(alpha.variants[0].animation, "Loop");
   const checked = checkCatalog({ root });
   assert.deepEqual(checked.errors, []);
 
@@ -255,6 +264,21 @@ test("skel sets, per-set characters, dry-run, and rejected ids", () => {
   const bare = path.join(root, "bare");
   fs.mkdirSync(bare);
   assert.throws(() => importSpine({ root, ip: "wave", input: bare }), /organized/);
+});
+
+test("missing atlas pages are filled so every region page resolves", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-fill-"));
+  const input = path.join(root, "in");
+  const dir = path.join(input, "organized", "hero");
+  writeSet(dir, { name: "hero", animation: "idle" });
+  fs.appendFileSync(path.join(dir, "hero.atlas"), "missing.png\nsize: 4, 2\nfilter: Linear, Linear\ngone\nbounds: 0, 0, 1, 1\n");
+  importSpine({ root, ip: "demo", input, character: "hero" });
+  const atlas = fs.readFileSync(path.join(root, "assets", "demo", "characters", "hero", "hero", "hero.atlas"), "utf8");
+  assert.match(atlas, /missing\.png/);
+  const placeholder = path.join(root, "assets", "demo", "characters", "hero", "hero", "missing.png");
+  assert.equal(fs.existsSync(placeholder), true);
+  const checked = checkCatalog({ root });
+  assert.deepEqual(checked.errors, []);
 });
 
 test("replacing an imported icon removes the previous icon file in the character folder", () => {

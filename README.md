@@ -2,7 +2,7 @@
 
 Static viewer for Spine character art. It is served from the repository root (GitHub Pages). Zenless Zone Zero is the catalog's default title; other games are added as extra IPs without moving the original ZZZ files.
 
-Open `index.html` through a static server (`python3 -m http.server`). The page loads `data/catalog.json`, fills the IP switcher and the icon column, then plays that character's spine skeleton. ZZZ names in Japanese, English, and Chinese still come from `zenless_zone_zero_characters.csv`.
+Open `index.html` through a static server (`python3 -m http.server`). The page loads `data/catalog.json`, fills the IP switcher and one icon per character, then plays that character's first spine variant. A character with several variants gets a dropdown at the top of the screen. ZZZ names in Japanese, English, and Chinese still come from `zenless_zone_zero_characters.csv`.
 
 ## Add a title, character, or icon
 

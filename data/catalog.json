@@ -19,7 +19,7 @@
           "name": "千夏 (Chinatsu)",
           "alt": "千夏",
           "icon": "assets/ui/icon_Chinatsu.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -35,7 +35,7 @@
           "name": "爱芮 (Aria)",
           "alt": "爱芮",
           "icon": "assets/ui/icon_Aria.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -51,7 +51,7 @@
           "name": "YoShunkou",
           "alt": "YoShunkou",
           "icon": "assets/ui/icon_YoShunkou.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -67,7 +67,7 @@
           "name": "Zhao",
           "alt": "Zhao",
           "icon": "assets/ui/icon_zhao.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -83,7 +83,7 @@
           "name": "Dialyn",
           "alt": "Dialyn",
           "icon": "assets/ui/icon_Dialyn.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -99,7 +99,7 @@
           "name": "Banyue",
           "alt": "Banyue",
           "icon": "assets/ui/icon_Banyue.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -115,7 +115,7 @@
           "name": "リシュア (Lucia)",
           "alt": "リシュア",
           "icon": "assets/ui/icon_Lucia.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -131,7 +131,7 @@
           "name": "イドリー (Yidhari)",
           "alt": "イドリー",
           "icon": "assets/ui/icon_Yidhari.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -147,7 +147,7 @@
           "name": "Seed",
           "alt": "Seed",
           "icon": "assets/ui/icon_Seed.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -163,7 +163,7 @@
           "name": "Aofeisi",
           "alt": "Aofeisi",
           "icon": "assets/ui/icon_Aofeisi.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -179,7 +179,7 @@
           "name": "柚叶 (Youye)",
           "alt": "柚叶",
           "icon": "assets/ui/icon_Youye.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -195,7 +195,7 @@
           "name": "爱丽丝 (Alice)",
           "alt": "爱丽丝",
           "icon": "assets/ui/icon_Alice.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -211,7 +211,7 @@
           "name": "橘福福 (Jufufu)",
           "alt": "橘福福",
           "icon": "assets/ui/icon_Jufufu.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -227,7 +227,7 @@
           "name": "儀玄 (Yixuan)",
           "alt": "儀玄",
           "icon": "assets/ui/icon_Yixuan.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -243,7 +243,7 @@
           "name": "SPアンビー (SP Anbi)",
           "alt": "SPアンビー",
           "icon": "assets/ui/icon_SPAnbi.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -259,7 +259,7 @@
           "name": "トリガー (Trigger)",
           "alt": "トリガー",
           "icon": "assets/ui/icon_Trigger.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -275,7 +275,7 @@
           "name": "Evelyn",
           "alt": "Evelyn",
           "icon": "assets/ui/icon_Evelyn.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -291,7 +291,7 @@
           "name": "Yao",
           "alt": "Yao",
           "icon": "assets/ui/icon_YaoJiayin.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -307,7 +307,7 @@
           "name": "Vivian",
           "alt": "Vivian",
           "icon": "assets/ui/icon_Vivian.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -323,7 +323,7 @@
           "name": "Hugo",
           "alt": "Hugo",
           "icon": "assets/ui/icon_Hugo.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -339,7 +339,7 @@
           "name": "悠真 (Qianyuyouzhen)",
           "alt": "悠真",
           "icon": "assets/ui/icon_Qianyuyouzhen.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -355,7 +355,7 @@
           "name": "雅 (Xingjianya)",
           "alt": "雅",
           "icon": "assets/ui/icon_Xingjianya.png",
-          "sets": [
+          "variants": [
             {
               "id": "default",
               "label": "default",
@@ -365,6 +365,81 @@
               "format": "json"
             }
           ]
+        },
+        {
+          "id": "sunbringer",
+          "name": "サンブリンガー (Sunbringer)",
+          "variants": [
+            {
+              "id": "dracaene",
+              "label": "ドラキナ",
+              "skeleton": "assets/zzz/characters/sunbringer/dracaene/4754774537117495324.json",
+              "atlas": "assets/zzz/characters/sunbringer/dracaene/4754774537117495324.atlas",
+              "animation": "loop",
+              "format": "json"
+            },
+            {
+              "id": "form-01",
+              "label": "エルダ",
+              "skeleton": "assets/zzz/characters/sunbringer/form-01/1673621272665804614.json",
+              "atlas": "assets/zzz/characters/sunbringer/form-01/1673621272665804614.atlas",
+              "animation": "Loop",
+              "format": "json"
+            },
+            {
+              "id": "lindverne",
+              "label": "リンドヴェルヌ",
+              "skeleton": "assets/zzz/characters/sunbringer/lindverne/5955394330072518862.json",
+              "atlas": "assets/zzz/characters/sunbringer/lindverne/5955394330072518862.atlas",
+              "animation": "idle",
+              "format": "json"
+            }
+          ],
+          "names": {
+            "ja": "サンブリンガー",
+            "en": "Sunbringer"
+          },
+          "icon": "assets/zzz/characters/sunbringer/icon.png"
+        },
+        {
+          "id": "robin",
+          "name": "ロビン (Robin)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "ロビン",
+              "skeleton": "assets/zzz/characters/robin/default/711663425416219636.json",
+              "atlas": "assets/zzz/characters/robin/default/711663425416219636.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ],
+          "names": {
+            "ja": "ロビン",
+            "en": "Robin",
+            "cn": "知更鸟"
+          },
+          "icon": "assets/zzz/characters/robin/icon.png"
+        },
+        {
+          "id": "kafka",
+          "name": "カフカ (Kafka)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "カフカ",
+              "skeleton": "assets/zzz/characters/kafka/default/7740474007734639494.json",
+              "atlas": "assets/zzz/characters/kafka/default/7740474007734639494.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ],
+          "names": {
+            "ja": "カフカ",
+            "en": "Kafka",
+            "cn": "卡芙卡"
+          },
+          "icon": "assets/zzz/characters/kafka/icon.jpg"
         }
       ]
     }

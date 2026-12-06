@@ -25,9 +25,17 @@ function getCharacter(ip, characterId) {
     return ip.characters.find((character) => character.id === characterId) || null;
 }
 
-function getSet(character, setId) {
-    if (!character || !character.sets || character.sets.length === 0) return null;
-    return character.sets.find((set) => set.id === setId) || character.sets[0];
+function variantsOf(character) {
+    if (!character) return [];
+    if (Array.isArray(character.variants) && character.variants.length) return character.variants;
+    if (Array.isArray(character.sets)) return character.sets;
+    return [];
+}
+
+function getVariant(character, variantId) {
+    const variants = variantsOf(character);
+    if (!variants.length) return null;
+    return variants.find((variant) => variant.id === variantId) || variants[0];
 }
 
 function showLoading(message) {
@@ -92,23 +100,44 @@ function markActiveIcon(characterId) {
     });
 }
 
-function renderSets(character) {
-    const container = document.getElementById('set-selector');
-    if (!container) return;
-    container.replaceChildren();
-    if (!character || !character.sets || character.sets.length < 2) {
-        container.hidden = true;
-        return;
-    }
-    container.hidden = false;
-    for (const set of character.sets) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'set-button';
-        button.dataset.set = set.id;
-        button.textContent = set.label || set.id;
-        if (set.id === state.setId) button.classList.add('active');
-        container.appendChild(button);
+function closeVariantMenu() {
+    const button = document.getElementById('variant-button');
+    const menu = document.getElementById('variant-menu');
+    if (menu) menu.hidden = true;
+    if (button) button.setAttribute('aria-expanded', 'false');
+}
+
+function renderVariantMenu(character) {
+    const wrap = document.getElementById('variant-switcher');
+    const button = document.getElementById('variant-button');
+    const menu = document.getElementById('variant-menu');
+    if (!wrap || !button || !menu) return;
+    const variants = variantsOf(character);
+    const multiple = variants.length > 1;
+    wrap.hidden = !multiple;
+    button.disabled = !multiple;
+    document.body.classList.toggle('has-variants', multiple);
+    menu.replaceChildren();
+    closeVariantMenu();
+    const current = variants.find((variant) => variant.id === state.setId) || variants[0];
+    button.textContent = current ? (current.label || current.id) : '';
+    for (const variant of variants) {
+        const item = document.createElement('li');
+        item.setAttribute('role', 'none');
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.setAttribute('role', 'option');
+        option.dataset.variant = variant.id;
+        option.textContent = variant.label || variant.id;
+        option.className = 'variant-option';
+        if (current && variant.id === current.id) {
+            option.classList.add('active');
+            option.setAttribute('aria-selected', 'true');
+        } else {
+            option.setAttribute('aria-selected', 'false');
+        }
+        item.appendChild(option);
+        menu.appendChild(item);
     }
 }
 
@@ -118,11 +147,13 @@ function writeUrl() {
     params.set('character', state.characterId);
     const ip = getIp(state.ipId);
     const character = getCharacter(ip, state.characterId);
-    if (character && character.sets.length > 1 && state.setId && state.setId !== character.sets[0].id) {
-        params.set('set', state.setId);
+    const variants = variantsOf(character);
+    if (variants.length > 1 && state.setId && state.setId !== variants[0].id) {
+        params.set('variant', state.setId);
     } else {
-        params.delete('set');
+        params.delete('variant');
     }
+    params.delete('set');
     const query = params.toString();
     history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}`);
 }
@@ -420,7 +451,7 @@ function switchTo(character, set, { updateUrl = false, force = false } = {}) {
     state.characterId = character.id;
     state.setId = set.id;
     markActiveIcon(character.id);
-    renderSets(character);
+    renderVariantMenu(character);
     updateNameDisplay(character.id);
     if (updateUrl) writeUrl();
 
@@ -451,11 +482,11 @@ function selectIp(ipId, { characterId = null, setId = null, updateUrl = false } 
     if (!character) {
         state.characterId = null;
         state.setId = null;
-        renderSets(null);
+        renderVariantMenu(null);
         showLoading('No characters');
         return;
     }
-    const set = getSet(character, setId);
+    const set = getVariant(character, setId);
     if (!set) {
         showLoading('No spine set');
         return;
@@ -471,21 +502,32 @@ function bindStaticControls() {
             if (!icon) return;
             const ip = getIp(state.ipId);
             const character = getCharacter(ip, icon.dataset.character);
-            if (!character || !character.sets || !character.sets.length) return;
-            switchTo(character, character.sets[0], { updateUrl: true, force: false });
+            const variants = variantsOf(character);
+            if (!variants.length) return;
+            switchTo(character, variants[0], { updateUrl: true, force: false });
         });
     }
 
-    const sets = document.getElementById('set-selector');
-    if (sets) {
-        sets.addEventListener('click', (event) => {
-            const button = event.target.closest('[data-set]');
-            if (!button) return;
+    const variantButton = document.getElementById('variant-button');
+    const variantMenu = document.getElementById('variant-menu');
+    if (variantButton && variantMenu) {
+        variantButton.addEventListener('click', () => {
+            const open = variantMenu.hidden;
+            variantMenu.hidden = !open;
+            variantButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        variantMenu.addEventListener('click', (event) => {
+            const option = event.target.closest('[data-variant]');
+            if (!option) return;
             const ip = getIp(state.ipId);
             const character = getCharacter(ip, state.characterId);
-            const set = getSet(character, button.dataset.set);
-            if (!character || !set) return;
-            switchTo(character, set, { updateUrl: true });
+            const variant = getVariant(character, option.dataset.variant);
+            closeVariantMenu();
+            if (!character || !variant) return;
+            switchTo(character, variant, { updateUrl: true });
+        });
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('#variant-switcher')) closeVariantMenu();
         });
     }
 
@@ -526,7 +568,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     const params = new URLSearchParams(location.search);
     selectIp(params.get('ip') || state.catalog.defaultIp, {
         characterId: params.get('character'),
-        setId: params.get('set'),
+        setId: params.get('variant') || params.get('set'),
         updateUrl: false
     });
 });
