@@ -16,7 +16,7 @@
       "characters": [
         {
           "id": "chinatsu",
-          "name": "千夏 (Chinatsu)",
+          "name": "千夏 (Sunna)",
           "alt": "千夏",
           "icon": "assets/ui/icon_Chinatsu.png",
           "variants": [
@@ -33,8 +33,8 @@
         },
         {
           "id": "aria",
-          "name": "爱芮 (Aria)",
-          "alt": "爱芮",
+          "name": "アリア (Aria)",
+          "alt": "アリア",
           "icon": "assets/ui/icon_Aria.png",
           "variants": [
             {
@@ -50,8 +50,8 @@
         },
         {
           "id": "yoshunkou",
-          "name": "YoShunkou",
-          "alt": "YoShunkou",
+          "name": "葉瞬光 (Ye Shunguang)",
+          "alt": "葉瞬光",
           "icon": "assets/ui/icon_YoShunkou.png",
           "variants": [
             {
@@ -67,8 +67,8 @@
         },
         {
           "id": "zhao",
-          "name": "Zhao",
-          "alt": "Zhao",
+          "name": "照 (Zhao)",
+          "alt": "照",
           "icon": "assets/ui/icon_zhao.png",
           "variants": [
             {
@@ -84,8 +84,8 @@
         },
         {
           "id": "dialyn",
-          "name": "Dialyn",
-          "alt": "Dialyn",
+          "name": "ダイアリン (Dialyn)",
+          "alt": "ダイアリン",
           "icon": "assets/ui/icon_Dialyn.png",
           "variants": [
             {
@@ -101,8 +101,8 @@
         },
         {
           "id": "banyue",
-          "name": "Banyue",
-          "alt": "Banyue",
+          "name": "盤岳 (Banyue)",
+          "alt": "盤岳",
           "icon": "assets/ui/icon_Banyue.png",
           "variants": [
             {
@@ -118,8 +118,8 @@
         },
         {
           "id": "lucia",
-          "name": "リシュア (Lucia)",
-          "alt": "リシュア",
+          "name": "リュシア・エロウェン (Lucia)",
+          "alt": "リュシア・エロウェン",
           "icon": "assets/ui/icon_Lucia.png",
           "variants": [
             {
@@ -135,8 +135,8 @@
         },
         {
           "id": "yidhari",
-          "name": "イドリー (Yidhari)",
-          "alt": "イドリー",
+          "name": "イドリー・マーフィー (Yidhari)",
+          "alt": "イドリー・マーフィー",
           "icon": "assets/ui/icon_Yidhari.png",
           "variants": [
             {
@@ -152,8 +152,8 @@
         },
         {
           "id": "seed",
-          "name": "Seed",
-          "alt": "Seed",
+          "name": "「シード」 (Seed)",
+          "alt": "「シード」",
           "icon": "assets/ui/icon_Seed.png",
           "variants": [
             {
@@ -169,8 +169,8 @@
         },
         {
           "id": "aofeisi",
-          "name": "Aofeisi",
-          "alt": "Aofeisi",
+          "name": "オルペウス・マグヌッソン＆「鬼火」 (Orphie Magnusson & \"Magus\")",
+          "alt": "オルペウス・マグヌッソン＆「鬼火」",
           "icon": "assets/ui/icon_Aofeisi.png",
           "variants": [
             {
@@ -186,8 +186,8 @@
         },
         {
           "id": "youye",
-          "name": "柚叶 (Youye)",
-          "alt": "柚叶",
+          "name": "浮波柚葉 (Ukinami Yuzuha)",
+          "alt": "浮波柚葉",
           "icon": "assets/ui/icon_Youye.png",
           "variants": [
             {
@@ -203,8 +203,8 @@
         },
         {
           "id": "alice",
-          "name": "爱丽丝 (Alice)",
-          "alt": "爱丽丝",
+          "name": "アリス・タイムフィールド (Alice Thymefield)",
+          "alt": "アリス・タイムフィールド",
           "icon": "assets/ui/icon_Alice.png",
           "variants": [
             {
@@ -220,7 +220,7 @@
         },
         {
           "id": "jufufu",
-          "name": "橘福福 (Jufufu)",
+          "name": "橘福福 (Ju Fufu)",
           "alt": "橘福福",
           "icon": "assets/ui/icon_Jufufu.png",
           "variants": [
@@ -254,8 +254,8 @@
         },
         {
           "id": "spanbi",
-          "name": "SPアンビー (SP Anbi)",
-          "alt": "SPアンビー",
+          "name": "0号・アンビー (Soldier 0 - Anby)",
+          "alt": "0号・アンビー",
           "icon": "assets/ui/icon_SPAnbi.png",
           "variants": [
             {
@@ -271,8 +271,8 @@
         },
         {
           "id": "trigger",
-          "name": "トリガー (Trigger)",
-          "alt": "トリガー",
+          "name": "「トリガー」 (Trigger)",
+          "alt": "「トリガー」",
           "icon": "assets/ui/icon_Trigger.png",
           "variants": [
             {
@@ -288,8 +288,8 @@
         },
         {
           "id": "evelyn",
-          "name": "Evelyn",
-          "alt": "Evelyn",
+          "name": "イヴリン・シェヴァリエ (Evelyn Chevalier)",
+          "alt": "イヴリン・シェヴァリエ",
           "icon": "assets/ui/icon_Evelyn.png",
           "variants": [
             {
@@ -305,8 +305,8 @@
         },
         {
           "id": "yao",
-          "name": "Yao",
-          "alt": "Yao",
+          "name": "アストラ・ヤオ (Astra Yao)",
+          "alt": "アストラ・ヤオ",
           "icon": "assets/ui/icon_YaoJiayin.png",
           "variants": [
             {
@@ -322,8 +322,8 @@
         },
         {
           "id": "vivian",
-          "name": "Vivian",
-          "alt": "Vivian",
+          "name": "ビビアン・バンシー (Vivian Banshee)",
+          "alt": "ビビアン・バンシー",
           "icon": "assets/ui/icon_Vivian.png",
           "variants": [
             {
@@ -339,8 +339,8 @@
         },
         {
           "id": "hugo",
-          "name": "Hugo",
-          "alt": "Hugo",
+          "name": "ヒューゴ・ヴラド (Hugo Vlad)",
+          "alt": "ヒューゴ・ヴラド",
           "icon": "assets/ui/icon_Hugo.png",
           "variants": [
             {
@@ -356,8 +356,8 @@
         },
         {
           "id": "youzhen",
-          "name": "悠真 (Qianyuyouzhen)",
-          "alt": "悠真",
+          "name": "浅羽悠真 (Asaba Harumasa)",
+          "alt": "浅羽悠真",
           "icon": "assets/ui/icon_Qianyuyouzhen.png",
           "variants": [
             {
@@ -373,8 +373,8 @@
         },
         {
           "id": "xingjianya",
-          "name": "雅 (Xingjianya)",
-          "alt": "雅",
+          "name": "星見雅 (Hoshimi Miyabi)",
+          "alt": "星見雅",
           "icon": "assets/ui/icon_Xingjianya.png",
           "variants": [
             {
@@ -419,7 +419,8 @@
           ],
           "names": {
             "ja": "サンブリンガー",
-            "en": "Sunbringer"
+            "en": "Sunbringer",
+            "cn": "挽昼"
           },
           "icon": "assets/zzz/characters/sunbringer/icon.png",
           "added": 1,
@@ -485,7 +486,8 @@
           "added": 4,
           "names": {
             "ja": "南宮羽",
-            "en": "Nangong Yu"
+            "en": "Nangong Yu",
+            "cn": "南宫羽"
           },
           "release_date": "2026-03-24",
           "icon": "assets/zzz/characters/nangong-yu/icon.png"
@@ -506,7 +508,8 @@
           "added": 5,
           "names": {
             "ja": "シーシィア",
-            "en": "Cissia"
+            "en": "Cissia",
+            "cn": "希希芙"
           },
           "release_date": "2026-04-15",
           "icon": "assets/zzz/characters/cissia/icon.png"
@@ -527,14 +530,15 @@
           "added": 6,
           "names": {
             "ja": "プロメイア",
-            "en": "Promeia"
+            "en": "Promeia",
+            "cn": "普罗米娅"
           },
           "release_date": "2026-05-06",
           "icon": "assets/zzz/characters/promeia/icon.png"
         },
         {
           "id": "starlight-billy",
-          "name": "スターライト・ビリー (Starlight Billy)",
+          "name": "スターライト・ビリー・キッド (Starlight - Billy)",
           "variants": [
             {
               "id": "default",
@@ -547,15 +551,16 @@
           ],
           "added": 7,
           "names": {
-            "ja": "スターライト・ビリー",
-            "en": "Starlight Billy"
+            "ja": "スターライト・ビリー・キッド",
+            "en": "Starlight - Billy",
+            "cn": "星徽·比利"
           },
           "release_date": "2026-05-27",
           "icon": "assets/zzz/characters/starlight-billy/icon.png"
         },
         {
           "id": "velina",
-          "name": "ヴェリナ (Velina)",
+          "name": "ヴェリナ・エガード (Velina Airgid)",
           "variants": [
             {
               "id": "default",
@@ -568,15 +573,16 @@
           ],
           "added": 8,
           "names": {
-            "ja": "ヴェリナ",
-            "en": "Velina"
+            "ja": "ヴェリナ・エガード",
+            "en": "Velina Airgid",
+            "cn": "维琳娜·艾嘉德"
           },
           "release_date": "2026-06-17",
           "icon": "assets/zzz/characters/velina/icon.png"
         },
         {
           "id": "norma",
-          "name": "ノルムー (Norma)",
+          "name": "ノルムー・ホローウェル (Norma Hollowell)",
           "variants": [
             {
               "id": "default",
@@ -589,15 +595,16 @@
           ],
           "added": 9,
           "names": {
-            "ja": "ノルムー",
-            "en": "Norma"
+            "ja": "ノルムー・ホローウェル",
+            "en": "Norma Hollowell",
+            "cn": "诺姆·霍洛维尔"
           },
           "release_date": "2026-07-08",
           "icon": "assets/zzz/characters/norma/icon.png"
         },
         {
           "id": "remielle",
-          "name": "レミエール (Remielle)",
+          "name": "レミエール・ダン (Remielle Dan)",
           "variants": [
             {
               "id": "default",
@@ -610,15 +617,16 @@
           ],
           "added": 10,
           "names": {
-            "ja": "レミエール",
-            "en": "Remielle"
+            "ja": "レミエール・ダン",
+            "en": "Remielle Dan",
+            "cn": "蕾米埃尔·丹"
           },
           "release_date": "2026-07-29",
           "icon": "assets/zzz/characters/remielle/icon.png"
         },
         {
           "id": "sigrid",
-          "name": "シグリッド (Sigrid)",
+          "name": "シグリッド・ドゥ・ラズール (Sigrid de L'Azur)",
           "variants": [
             {
               "id": "default",
@@ -631,15 +639,16 @@
           ],
           "added": 11,
           "names": {
-            "ja": "シグリッド",
-            "en": "Sigrid"
+            "ja": "シグリッド・ドゥ・ラズール",
+            "en": "Sigrid de L'Azur",
+            "cn": "希格莉德·德拉叙尔"
           },
           "release_date": "2026-08-19",
           "icon": "assets/zzz/characters/sigrid/icon.png"
         },
         {
           "id": "claretta",
-          "name": "クラレッタ (Claretta)",
+          "name": "クラレッタ・フリンツ (Claret Flint)",
           "variants": [
             {
               "id": "default",
@@ -652,15 +661,16 @@
           ],
           "added": 12,
           "names": {
-            "ja": "クラレッタ",
-            "en": "Claretta"
+            "ja": "クラレッタ・フリンツ",
+            "en": "Claret Flint",
+            "cn": "克拉蕾·弗林特"
           },
           "release_date": "2026-09-09",
           "icon": "assets/zzz/characters/claretta/icon.png"
         },
         {
           "id": "roxy",
-          "name": "ロクシー (Roxy)",
+          "name": "ロクシー・イフリータ・プライス (Roxy Ifrita Pryce)",
           "variants": [
             {
               "id": "default",
@@ -673,15 +683,16 @@
           ],
           "added": 13,
           "names": {
-            "ja": "ロクシー",
-            "en": "Roxy"
+            "ja": "ロクシー・イフリータ・プライス",
+            "en": "Roxy Ifrita Pryce",
+            "cn": "洛克茜·伊芙莉塔·普莱斯"
           },
           "release_date": "2026-09-30",
           "icon": "assets/zzz/characters/roxy/icon.png"
         },
         {
           "id": "fionie",
-          "name": "フィオニー (Fionie)",
+          "name": "フィオニー・レファエラ (Phoenix Reffaella)",
           "variants": [
             {
               "id": "default",
@@ -694,15 +705,16 @@
           ],
           "added": 14,
           "names": {
-            "ja": "フィオニー",
-            "en": "Fionie"
+            "ja": "フィオニー・レファエラ",
+            "en": "Phoenix Reffaella",
+            "cn": "菲欧妮·蕾法爱菈"
           },
           "release_date": "2026-10-21",
           "icon": "assets/zzz/characters/fionie/icon.png"
         },
         {
           "id": "severian",
-          "name": "セヴェリアン (Severian)",
+          "name": "セヴェリアン・ローウェル (Severian Lowell)",
           "variants": [
             {
               "id": "default",
@@ -715,8 +727,9 @@
           ],
           "added": 15,
           "names": {
-            "ja": "セヴェリアン",
-            "en": "Severian"
+            "ja": "セヴェリアン・ローウェル",
+            "en": "Severian Lowell",
+            "cn": "赛维里安·洛威尔"
           },
           "release_date": "2026-11-11",
           "icon": "assets/zzz/characters/severian/icon.png"

@@ -49,28 +49,28 @@ function png1x1(r, g, b) {
 }
 
 const LEGACY = [
-  ["chinatsu", "千夏 (Chinatsu)", "千夏", "assets/ui/icon_Chinatsu.png", "assets/spine/Chinatsu.json", "assets/spine/Chinatsu.atlas", "idle"],
-  ["aria", "爱芮 (Aria)", "爱芮", "assets/ui/icon_Aria.png", "assets/spine/Aria.json", "assets/spine/Aria.atlas", "loop3"],
-  ["yoshunkou", "YoShunkou", "YoShunkou", "assets/ui/icon_YoShunkou.png", "assets/spine/YoShunkou.json", "assets/spine/YoShunkou.atlas", "Loop"],
-  ["zhao", "Zhao", "Zhao", "assets/ui/icon_zhao.png", "assets/spine/Zhao.json", "assets/spine/Zhao.atlas", "Loop"],
-  ["dialyn", "Dialyn", "Dialyn", "assets/ui/icon_Dialyn.png", "assets/spine/Dialyn.json", "assets/spine/Dialyn.atlas", "loop"],
-  ["banyue", "Banyue", "Banyue", "assets/ui/icon_Banyue.png", "assets/spine/Banyue.json", "assets/spine/Banyue.atlas", "Loop"],
-  ["lucia", "リシュア (Lucia)", "リシュア", "assets/ui/icon_Lucia.png", "assets/spine/リシュア.json", "assets/spine/リシュア.atlas", "loop"],
-  ["yidhari", "イドリー (Yidhari)", "イドリー", "assets/ui/icon_Yidhari.png", "assets/spine/yidhari.json", "assets/spine/yidhari.atlas", "idle"],
-  ["seed", "Seed", "Seed", "assets/ui/icon_Seed.png", "assets/spine/seed.json", "assets/spine/seed.atlas", "loop"],
-  ["aofeisi", "Aofeisi", "Aofeisi", "assets/ui/icon_Aofeisi.png", "assets/spine/Aofeisi.json", "assets/spine/Aofeisi.atlas", "Loop"],
-  ["youye", "柚叶 (Youye)", "柚叶", "assets/ui/icon_Youye.png", "assets/spine/柚叶.json", "assets/spine/柚叶.atlas", "loop"],
-  ["alice", "爱丽丝 (Alice)", "爱丽丝", "assets/ui/icon_Alice.png", "assets/spine/爱丽丝.json", "assets/spine/爱丽丝.atlas", "Loop"],
-  ["jufufu", "橘福福 (Jufufu)", "橘福福", "assets/ui/icon_Jufufu.png", "assets/spine/橘福福.json", "assets/spine/橘福福.atlas", "loop"],
+  ["chinatsu", "千夏 (Sunna)", "千夏", "assets/ui/icon_Chinatsu.png", "assets/spine/Chinatsu.json", "assets/spine/Chinatsu.atlas", "idle"],
+  ["aria", "アリア (Aria)", "アリア", "assets/ui/icon_Aria.png", "assets/spine/Aria.json", "assets/spine/Aria.atlas", "loop3"],
+  ["yoshunkou", "葉瞬光 (Ye Shunguang)", "葉瞬光", "assets/ui/icon_YoShunkou.png", "assets/spine/YoShunkou.json", "assets/spine/YoShunkou.atlas", "Loop"],
+  ["zhao", "照 (Zhao)", "照", "assets/ui/icon_zhao.png", "assets/spine/Zhao.json", "assets/spine/Zhao.atlas", "Loop"],
+  ["dialyn", "ダイアリン (Dialyn)", "ダイアリン", "assets/ui/icon_Dialyn.png", "assets/spine/Dialyn.json", "assets/spine/Dialyn.atlas", "loop"],
+  ["banyue", "盤岳 (Banyue)", "盤岳", "assets/ui/icon_Banyue.png", "assets/spine/Banyue.json", "assets/spine/Banyue.atlas", "Loop"],
+  ["lucia", "リュシア・エロウェン (Lucia)", "リュシア・エロウェン", "assets/ui/icon_Lucia.png", "assets/spine/リシュア.json", "assets/spine/リシュア.atlas", "loop"],
+  ["yidhari", "イドリー・マーフィー (Yidhari)", "イドリー・マーフィー", "assets/ui/icon_Yidhari.png", "assets/spine/yidhari.json", "assets/spine/yidhari.atlas", "idle"],
+  ["seed", "「シード」 (Seed)", "「シード」", "assets/ui/icon_Seed.png", "assets/spine/seed.json", "assets/spine/seed.atlas", "loop"],
+  ["aofeisi", "オルペウス・マグヌッソン＆「鬼火」 (Orphie Magnusson & \"Magus\")", "オルペウス・マグヌッソン＆「鬼火」", "assets/ui/icon_Aofeisi.png", "assets/spine/Aofeisi.json", "assets/spine/Aofeisi.atlas", "Loop"],
+  ["youye", "浮波柚葉 (Ukinami Yuzuha)", "浮波柚葉", "assets/ui/icon_Youye.png", "assets/spine/柚叶.json", "assets/spine/柚叶.atlas", "loop"],
+  ["alice", "アリス・タイムフィールド (Alice Thymefield)", "アリス・タイムフィールド", "assets/ui/icon_Alice.png", "assets/spine/爱丽丝.json", "assets/spine/爱丽丝.atlas", "Loop"],
+  ["jufufu", "橘福福 (Ju Fufu)", "橘福福", "assets/ui/icon_Jufufu.png", "assets/spine/橘福福.json", "assets/spine/橘福福.atlas", "loop"],
   ["yixuan", "儀玄 (Yixuan)", "儀玄", "assets/ui/icon_Yixuan.png", "assets/spine/儀玄.json", "assets/spine/儀玄.atlas", "idle"],
-  ["spanbi", "SPアンビー (SP Anbi)", "SPアンビー", "assets/ui/icon_SPAnbi.png", "assets/spine/SPアンビー.json", "assets/spine/SPアンビー.atlas", "loop"],
-  ["trigger", "トリガー (Trigger)", "トリガー", "assets/ui/icon_Trigger.png", "assets/spine/トリガー.json", "assets/spine/トリガー.atlas", "Loop"],
-  ["evelyn", "Evelyn", "Evelyn", "assets/ui/icon_Evelyn.png", "assets/spine/Evelyn.json", "assets/spine/Evelyn.atlas", "Loop"],
-  ["yao", "Yao", "Yao", "assets/ui/icon_YaoJiayin.png", "assets/spine/Yao.json", "assets/spine/Yao.atlas", "Loop"],
-  ["vivian", "Vivian", "Vivian", "assets/ui/icon_Vivian.png", "assets/spine/Vivian.json", "assets/spine/Vivian.atlas", "Loop"],
-  ["hugo", "Hugo", "Hugo", "assets/ui/icon_Hugo.png", "assets/spine/hugo.json", "assets/spine/Hugo.atlas", "loop"],
-  ["youzhen", "悠真 (Qianyuyouzhen)", "悠真", "assets/ui/icon_Qianyuyouzhen.png", "assets/spine/悠真.json", "assets/spine/悠真.atlas", "Loop"],
-  ["xingjianya", "雅 (Xingjianya)", "雅", "assets/ui/icon_Xingjianya.png", "assets/spine/雅.json", "assets/spine/雅.atlas", "loop"],
+  ["spanbi", "0号・アンビー (Soldier 0 - Anby)", "0号・アンビー", "assets/ui/icon_SPAnbi.png", "assets/spine/SPアンビー.json", "assets/spine/SPアンビー.atlas", "loop"],
+  ["trigger", "「トリガー」 (Trigger)", "「トリガー」", "assets/ui/icon_Trigger.png", "assets/spine/トリガー.json", "assets/spine/トリガー.atlas", "Loop"],
+  ["evelyn", "イヴリン・シェヴァリエ (Evelyn Chevalier)", "イヴリン・シェヴァリエ", "assets/ui/icon_Evelyn.png", "assets/spine/Evelyn.json", "assets/spine/Evelyn.atlas", "Loop"],
+  ["yao", "アストラ・ヤオ (Astra Yao)", "アストラ・ヤオ", "assets/ui/icon_YaoJiayin.png", "assets/spine/Yao.json", "assets/spine/Yao.atlas", "Loop"],
+  ["vivian", "ビビアン・バンシー (Vivian Banshee)", "ビビアン・バンシー", "assets/ui/icon_Vivian.png", "assets/spine/Vivian.json", "assets/spine/Vivian.atlas", "Loop"],
+  ["hugo", "ヒューゴ・ヴラド (Hugo Vlad)", "ヒューゴ・ヴラド", "assets/ui/icon_Hugo.png", "assets/spine/hugo.json", "assets/spine/Hugo.atlas", "loop"],
+  ["youzhen", "浅羽悠真 (Asaba Harumasa)", "浅羽悠真", "assets/ui/icon_Qianyuyouzhen.png", "assets/spine/悠真.json", "assets/spine/悠真.atlas", "Loop"],
+  ["xingjianya", "星見雅 (Hoshimi Miyabi)", "星見雅", "assets/ui/icon_Xingjianya.png", "assets/spine/雅.json", "assets/spine/雅.atlas", "loop"],
 ];
 
 const RELEASE_DATES = {
@@ -191,7 +191,9 @@ test("legacy ZZZ catalog matches the original viewer and every file resolves", (
     assert.equal(byId[id].release_date, date, id);
   }
   assert.equal(byId["nangong-yu"].names.ja, "南宮羽");
-  assert.equal(byId["starlight-billy"].names.en, "Starlight Billy");
+  assert.equal(byId["starlight-billy"].names.en, "Starlight - Billy");
+  assert.equal(byId.roxy.names.ja, "ロクシー・イフリータ・プライス");
+  assert.equal(byId.sunbringer.names.cn, "挽昼");
   assert.equal(byId.severian.variants[0].id, "default");
   assert.equal(byId.roxy.icon, "assets/zzz/characters/roxy/icon.png");
   const result = checkCatalog({ root: repoRoot });
