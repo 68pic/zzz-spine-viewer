@@ -166,7 +166,7 @@ How it works: it serves the repo, opens each variant in headless Chromium, and f
 
 ## Genshin Impact (`genshin`)
 
-Source: one extractor folder per official web event (`act.hoyoverse.com/ys/event/<slug>/`, older ones on `webstatic(-sea).mihoyo.com`), e.g. `/workspace/genshin-spine/out/<slug>/{result.json,organized/<set>/,bundle.js}`, plus `events.json` (`slug`, `url`, `en`, optional `ja`, `date`) and `characters.json` (which sets are playable characters). The pipeline is re-runnable over all event folders.
+Source: one extractor folder per official web event (`act.hoyoverse.com/ys/event/<slug>/`, older ones on `webstatic(-sea).mihoyo.com`), e.g. `/workspace/genshin-spine/out/<slug>/{result.json,organized/<set>/,bundle.js}`, plus `events.json` (`slug`, `url`, `en`, optional `ja`, `date`), optional `event-names-ja.json` (`{ "<slug>": { "ja", "source" } }`, official Japanese names; `events.json` `ja` wins) and `characters.json` (which sets are playable characters). The pipeline is re-runnable over all event folders.
 
 Catalog shape (`ips[genshin]`, `modes: ["character", "event"]`, `animationPicker: true`):
 
@@ -182,9 +182,14 @@ node scripts/import-genshin-events.mjs [--event slug,...]
 python3 scripts/genshin-textures.py              # PNG -> lossless WebP where pixel-identical and >=10 % smaller
 node scripts/import-genshin-events.mjs           # again, so the catalog/atlases use the WebP manifest (no-op otherwise)
 node scripts/import-spine.mjs --check
+# framing (below), then anim-check, then publish only what passed:
+python3 scripts/anim-check.py --ip genshin --all-animations
+python3 scripts/genshin-publish.py anim-check-out/anim-report.json [later reports override earlier ones]
 ```
 
-- A set is imported when skeleton + atlas + every page exist, every page has the pixel size its atlas declares, and `spine-version.mjs` supports it (4.1 / 4.2 JSON). Everything else goes to `data/genshin-skipped.json` with the reason: `_mismatch`, incomplete (missing / downscaled pages), unsupported (`4.0`, `4.0-from-4.x`, no version), and sets byte-identical to another set of the same event (`*_02`, `*_03` copies). `characterSets` there lists `characters.json` entries that could not be used.
+`genshin-publish.py` removes every Genshin model / variant whose own anim-check entry is missing or FAIL (and variants without framing), drops empty events / characters, records them in `data/genshin-skipped.json` → `excludedAfterCheck`, and deletes asset files no remaining model uses. Re-running the importer brings excluded models back, so always import → check → publish.
+
+- A set is imported when skeleton + atlas + every page exist, every page has the pixel size its atlas declares (or is that page uniformly downscaled, recorded as `textureScale`; UVs are relative to the atlas `size:` so it draws as on the official page), every region / mesh attachment the skeleton uses is in the atlas, and `spine-version.mjs` supports it (4.1 / 4.2 JSON). Everything else goes to `data/genshin-skipped.json` with the reason: `_mismatch`, incomplete (missing / downscaled pages), unsupported (`4.0`, `4.0-from-4.x`, no version), and sets byte-identical to another set of the same event (`*_02`, `*_03` copies). `characterSets` there lists `characters.json` entries that could not be used.
 - A set byte-identical to one in another event stays in that event's list and reuses the stored files. Texture pages are stored once per content hash (`data/genshin-textures.json`); atlases are copied byte-for-byte except their page lines, which name the stored file. Skeleton JSON is byte-identical.
 - The default animation is the usual idle/loop choice among animations with a non-zero length.
 - Files: `assets/genshin/events/<slug>/<model-id>/`. Never touch `assets/spine` / `assets/ui`.
@@ -194,6 +199,8 @@ node scripts/import-spine.mjs --check
 - キャラ: like ZZZ (icon column, variant dropdown, names from the catalog, face framing). `?ip=genshin&character=<id>&variant=<v>`.
 - イベント: event `<select>` (newest first, `date title (count)`), model `<select>` with ◀ ▶ and ←/→ keys, all models of the event in catalog order. `?ip=genshin&mode=event&event=<slug>&model=<id>`. Non-character models use `framing.source: "bounds"` (centre + size of the skeleton bounds over its animation; the whole box is shown centred in the free area below the top controls, ×1.12 margin, recomputed on resize). Character models reuse the character's face framing.
 - Animation picker (bottom left) lists every animation of the loaded skeleton; a non-default choice is kept in `&anim=`.
+- Skins: many event models keep their art in named skins and draw little or nothing with the default skin. For IPs with `animationPicker` the viewer uses the named skin with the most attachments when it has more than the default skin, shows a スキン picker when there are two or more non-empty skins, and keeps a non-automatic choice in `&skin=`. anim-check applies the viewer's skin to the reference rigs.
+- Framing: `ips[genshin].framingProfile: "fit"` makes compute-framing accept faces anywhere in the upper 80 % of the silhouette (chibis, busts, stickers; detector rank >= 0.8) and size the view so the whole silhouette fits with the face at 28 % (face sizes differ between models). Character variants that draw nothing at t = 0 get `source: "bounds"`.
 
 ### Reference runtimes and `reader: "4.0"`
 

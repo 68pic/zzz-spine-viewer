@@ -1,0 +1,1428 @@
+{
+  "skeleton": {
+    "hash": "1O+TM+BlRTg",
+    "spine": "4.2.33",
+    "x": -770.49,
+    "y": -559.49,
+    "width": 1709.49,
+    "height": 1083.49
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "yy",
+      "parent": "root",
+      "x": 605.05,
+      "y": -469.02
+    },
+    {
+      "name": "mask",
+      "parent": "root",
+      "x": 160,
+      "y": -24
+    },
+    {
+      "name": "mask2",
+      "parent": "mask",
+      "x": -161,
+      "y": 24
+    },
+    {
+      "name": "m_a",
+      "parent": "mask2",
+      "length": 1408.01,
+      "rotation": -143.72,
+      "x": 471.06,
+      "y": 230.75
+    },
+    {
+      "name": "m_b",
+      "parent": "mask2",
+      "length": 874.56,
+      "rotation": -135.76,
+      "x": 490.74,
+      "y": -1.06
+    },
+    {
+      "name": "m_c",
+      "parent": "mask2",
+      "length": 665.88,
+      "rotation": -133.74,
+      "x": 567.59,
+      "y": -24.03
+    },
+    {
+      "name": "m_d",
+      "parent": "mask",
+      "length": 685.9,
+      "rotation": -131.06,
+      "x": 564.09,
+      "y": -1.17
+    },
+    {
+      "name": "m_e",
+      "parent": "mask",
+      "length": 741.83,
+      "rotation": -127.39,
+      "x": 704.05,
+      "y": 16.33
+    },
+    {
+      "name": "bone",
+      "parent": "root",
+      "x": 592.4,
+      "y": 177.44
+    },
+    {
+      "name": "st_ad",
+      "parent": "mask",
+      "x": -82.3,
+      "y": 30.13
+    },
+    {
+      "name": "st_ac",
+      "parent": "mask",
+      "x": -67.48,
+      "y": 145.96
+    },
+    {
+      "name": "st_ab",
+      "parent": "mask",
+      "x": -350.76,
+      "y": -28.21
+    },
+    {
+      "name": "st_aa",
+      "parent": "mask",
+      "x": -469.95,
+      "y": -147.43
+    },
+    {
+      "name": "st_bb",
+      "parent": "mask",
+      "x": 100.52,
+      "y": -75.32
+    },
+    {
+      "name": "st_ba",
+      "parent": "mask",
+      "x": -48.91,
+      "y": -179.1
+    },
+    {
+      "name": "st_ca",
+      "parent": "mask",
+      "x": 265.05,
+      "y": -108.96
+    },
+    {
+      "name": "st_cb",
+      "parent": "mask",
+      "x": 189.21,
+      "y": -189.68
+    },
+    {
+      "name": "st_d",
+      "parent": "mask",
+      "x": 231.58,
+      "y": -331.49
+    },
+    {
+      "name": "花窗",
+      "parent": "bone",
+      "x": 1.19,
+      "y": -2.74
+    }
+  ],
+  "slots": [
+    {
+      "name": "mask_e",
+      "bone": "mask",
+      "attachment": "mask_e"
+    },
+    {
+      "name": "sky_e",
+      "bone": "mask",
+      "attachment": "sky_e"
+    },
+    {
+      "name": "m_e",
+      "bone": "m_e",
+      "attachment": "m_e"
+    },
+    {
+      "name": "mask_d",
+      "bone": "mask",
+      "attachment": "mask_d"
+    },
+    {
+      "name": "sky_d",
+      "bone": "mask",
+      "attachment": "sky_d"
+    },
+    {
+      "name": "st_d",
+      "bone": "st_d",
+      "attachment": "st_d"
+    },
+    {
+      "name": "m_d",
+      "bone": "m_d",
+      "attachment": "m_d"
+    },
+    {
+      "name": "mask_c",
+      "bone": "mask",
+      "attachment": "mask_c"
+    },
+    {
+      "name": "sky_c",
+      "bone": "mask",
+      "attachment": "sky_c"
+    },
+    {
+      "name": "st_cb",
+      "bone": "st_cb",
+      "attachment": "st_cb"
+    },
+    {
+      "name": "st_ca",
+      "bone": "st_ca",
+      "attachment": "st_ca"
+    },
+    {
+      "name": "m_c",
+      "bone": "m_c",
+      "attachment": "m_c"
+    },
+    {
+      "name": "mask_b",
+      "bone": "mask",
+      "attachment": "mask_b"
+    },
+    {
+      "name": "sky_b",
+      "bone": "mask",
+      "attachment": "sky_b"
+    },
+    {
+      "name": "st_bb",
+      "bone": "st_bb",
+      "attachment": "st_bb"
+    },
+    {
+      "name": "st_ba",
+      "bone": "st_ba",
+      "attachment": "st_ba"
+    },
+    {
+      "name": "m_b",
+      "bone": "m_b",
+      "attachment": "m_b"
+    },
+    {
+      "name": "mask_a",
+      "bone": "mask",
+      "attachment": "mask_a"
+    },
+    {
+      "name": "sky_a",
+      "bone": "mask",
+      "attachment": "sky_a"
+    },
+    {
+      "name": "st_ad",
+      "bone": "st_ad",
+      "attachment": "st_ad"
+    },
+    {
+      "name": "st_ac",
+      "bone": "st_ac",
+      "attachment": "st_ac"
+    },
+    {
+      "name": "st_ab",
+      "bone": "st_ab",
+      "attachment": "st_ab"
+    },
+    {
+      "name": "st_aa",
+      "bone": "st_aa",
+      "attachment": "st_aa"
+    },
+    {
+      "name": "m_a",
+      "bone": "m_a",
+      "attachment": "m_a"
+    },
+    {
+      "name": "花窗",
+      "bone": "花窗",
+      "attachment": "花窗"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "mask_a": {
+          "mask_a": {
+            "type": "clipping",
+            "end": "m_a",
+            "vertexCount": 4,
+            "vertices": [
+              220.38,
+              361.84,
+              -930.49,
+              -355.61,
+              -775.04,
+              -535.49,
+              311.52,
+              265.62
+            ]
+          }
+        },
+        "mask_b": {
+          "mask_b": {
+            "type": "clipping",
+            "end": "m_b",
+            "vertexCount": 4,
+            "vertices": [
+              -386.59,
+              -408.11,
+              198,
+              68.24,
+              292.7,
+              -8.99,
+              -128.96,
+              -412.06
+            ]
+          }
+        },
+        "mask_c": {
+          "mask_c": {
+            "type": "clipping",
+            "end": "m_c",
+            "vertexCount": 4,
+            "vertices": [
+              324.19,
+              -21.4,
+              369.29,
+              -29.85,
+              -5.03,
+              -406.98,
+              -74.37,
+              -406.98
+            ]
+          }
+        },
+        "mask_d": {
+          "mask_d": {
+            "type": "clipping",
+            "end": "m_d",
+            "vertexCount": 5,
+            "vertices": [
+              150.76,
+              -407.18,
+              196.68,
+              -407.63,
+              539.61,
+              -21.95,
+              495.57,
+              -34.07,
+              403.04,
+              -129.16
+            ]
+          }
+        },
+        "mask_e": {
+          "mask_e": {
+            "type": "clipping",
+            "end": "m_e",
+            "vertexCount": 4,
+            "vertices": [
+              255.26,
+              -408.17,
+              365.26,
+              -408.64,
+              683.86,
+              -5.36,
+              609.73,
+              -4.41
+            ]
+          }
+        },
+        "m_a": {
+          "m_a": {
+            "type": "mesh",
+            "uvs": [
+              0.01185,
+              0.77317,
+              0.89603,
+              0.01498,
+              0.98718,
+              0.14192,
+              1,
+              0.18892,
+              0.20608,
+              1,
+              0.14775,
+              1
+            ],
+            "triangles": [
+              4,
+              0,
+              1,
+              3,
+              4,
+              1,
+              3,
+              1,
+              2,
+              5,
+              0,
+              4
+            ],
+            "vertices": [
+              1367.93,
+              -270.88,
+              39.09,
+              -162.56,
+              14,
+              1.04,
+              26.38,
+              45.71,
+              1290.65,
+              45.29,
+              1351.03,
+              0.97
+            ],
+            "hull": 6
+          }
+        },
+        "m_b": {
+          "m_b": {
+            "type": "mesh",
+            "uvs": [
+              0.84753,
+              0.02059,
+              0.98104,
+              0.16531,
+              1,
+              0.20968,
+              0.30748,
+              1,
+              0.25218,
+              1,
+              0.02058,
+              0.81983
+            ],
+            "triangles": [
+              3,
+              5,
+              0,
+              2,
+              3,
+              0,
+              2,
+              0,
+              1,
+              4,
+              5,
+              3
+            ],
+            "vertices": [
+              47.62,
+              -137.4,
+              38.24,
+              2.43,
+              47.66,
+              33.33,
+              791.88,
+              22.32,
+              822.82,
+              -7.81,
+              871.08,
+              -217.52
+            ],
+            "hull": 6
+          }
+        },
+        "m_c": {
+          "m_c": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.86603,
+              0.11484,
+              1,
+              0.20621,
+              1,
+              1,
+              0.16407,
+              1,
+              0,
+              0.85598,
+              0
+            ],
+            "triangles": [
+              5,
+              4,
+              3,
+              2,
+              0,
+              5,
+              2,
+              1,
+              0,
+              5,
+              3,
+              2
+            ],
+            "vertices": [
+              667.29,
+              -93.31,
+              676.89,
+              -0.84,
+              643.79,
+              33.76,
+              36.73,
+              28.58,
+              -25.99,
+              -31.42,
+              26.19,
+              -85.95
+            ],
+            "hull": 6
+          }
+        },
+        "m_d": {
+          "m_d": {
+            "type": "mesh",
+            "uvs": [
+              0.02147,
+              0.87082,
+              0.85777,
+              0,
+              1,
+              0.096,
+              0.15286,
+              1
+            ],
+            "triangles": [
+              3,
+              0,
+              1,
+              3,
+              1,
+              2
+            ],
+            "vertices": [
+              619.11,
+              -71.64,
+              11.35,
+              -62.01,
+              3.52,
+              22.84,
+              627.72,
+              20.55
+            ],
+            "hull": 4
+          }
+        },
+        "m_e": {
+          "m_e": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.86812,
+              0.82861,
+              0,
+              1,
+              0.06872,
+              1,
+              0.16181,
+              0.24877,
+              1,
+              0.12769,
+              1
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              0,
+              1,
+              3,
+              4,
+              5,
+              0,
+              3,
+              4,
+              0
+            ],
+            "vertices": [
+              664.9,
+              -108.59,
+              7.49,
+              -83.36,
+              -13.29,
+              9.91,
+              29.9,
+              42.93,
+              649.65,
+              38.2,
+              686.85,
+              -10.48
+            ],
+            "hull": 6
+          }
+        },
+        "sky_a": {
+          "sky_a": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.88936,
+              1,
+              0,
+              0.98784,
+              0.25477,
+              0.28385,
+              1,
+              0,
+              1
+            ],
+            "triangles": [
+              1,
+              3,
+              0,
+              3,
+              4,
+              0,
+              1,
+              2,
+              3
+            ],
+            "vertices": [
+              -919,
+              -343.25,
+              164,
+              330,
+              150.83,
+              137.14,
+              -611.59,
+              -427,
+              -919,
+              -427
+            ],
+            "hull": 5
+          }
+        },
+        "sky_b": {
+          "sky_b": {
+            "type": "mesh",
+            "uvs": [
+              0.00531,
+              1,
+              0.85965,
+              0.02087,
+              1,
+              0.18665,
+              0.41629,
+              1
+            ],
+            "triangles": [
+              3,
+              0,
+              1,
+              3,
+              1,
+              2
+            ],
+            "vertices": [
+              -434.1,
+              -427,
+              192.98,
+              73.34,
+              296,
+              -11.38,
+              -132.44,
+              -427
+            ],
+            "hull": 4
+          }
+        },
+        "sky_c": {
+          "sky_c": {
+            "type": "mesh",
+            "uvs": [
+              0.00621,
+              1,
+              0.86782,
+              0,
+              0.98702,
+              0.01965,
+              0.17979,
+              1
+            ],
+            "triangles": [
+              3,
+              0,
+              1,
+              3,
+              1,
+              2
+            ],
+            "vertices": [
+              -102.93,
+              -427,
+              322.7,
+              -17,
+              381.59,
+              -25.06,
+              -17.18,
+              -427
+            ],
+            "hull": 4
+          }
+        },
+        "sky_d": {
+          "sky_d": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              1,
+              0.14904,
+              1,
+              1,
+              0,
+              0.83539,
+              0.01652
+            ],
+            "triangles": [
+              1,
+              0,
+              3,
+              1,
+              3,
+              2
+            ],
+            "vertices": [
+              124,
+              -427,
+              188.83,
+              -427,
+              559,
+              -12,
+              487.39,
+              -18.86
+            ],
+            "hull": 4
+          }
+        },
+        "sky_e": {
+          "sky_e": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              1,
+              0.27024,
+              1,
+              1,
+              0,
+              0.7801,
+              0
+            ],
+            "triangles": [
+              1,
+              0,
+              3,
+              1,
+              3,
+              2
+            ],
+            "vertices": [
+              237,
+              -427,
+              362.39,
+              -427,
+              701,
+              11,
+              598.97,
+              11
+            ],
+            "hull": 4
+          }
+        },
+        "st_aa": {
+          "st_aa": {
+            "x": -1.05,
+            "y": -0.07,
+            "width": 68,
+            "height": 87
+          }
+        },
+        "st_ab": {
+          "st_ab": {
+            "x": -0.24,
+            "y": -0.29,
+            "width": 28,
+            "height": 33
+          }
+        },
+        "st_ac": {
+          "st_ac": {
+            "x": -0.02,
+            "y": 0.54,
+            "width": 17,
+            "height": 23
+          }
+        },
+        "st_ad": {
+          "st_ad": {
+            "x": 0.8,
+            "y": -2.13,
+            "width": 63,
+            "height": 86
+          }
+        },
+        "st_ba": {
+          "st_ba": {
+            "x": -0.09,
+            "y": -1.4,
+            "width": 30,
+            "height": 37
+          }
+        },
+        "st_bb": {
+          "st_bb": {
+            "x": -0.02,
+            "y": -1.68,
+            "width": 45,
+            "height": 54
+          }
+        },
+        "st_ca": {
+          "st_ca": {
+            "x": 0.95,
+            "y": -0.04,
+            "width": 22,
+            "height": 24
+          }
+        },
+        "st_cb": {
+          "st_cb": {
+            "x": 0.29,
+            "y": -0.32,
+            "width": 17,
+            "height": 20
+          }
+        },
+        "st_d": {
+          "st_d": {
+            "x": -0.08,
+            "y": -0.51,
+            "width": 23,
+            "height": 30
+          }
+        },
+        "花窗": {
+          "花窗": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              345.41,
+              -321.7,
+              -330.59,
+              -321.7,
+              -330.59,
+              349.29,
+              345.41,
+              349.29
+            ],
+            "hull": 4
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "a": {
+      "bones": {
+        "bone": {
+          "rotate": [
+            {
+              "value": 90
+            }
+          ]
+        },
+        "花窗": {
+          "rotate": [
+            {
+              "value": 90
+            }
+          ]
+        }
+      }
+    },
+    "a2b": {
+      "bones": {
+        "m_e": {
+          "rotate": [
+            {
+              "curve": [
+                0.333,
+                0,
+                1,
+                -4.55
+              ]
+            },
+            {
+              "time": 1,
+              "value": -4.78
+            }
+          ],
+          "translate": [
+            {
+              "curve": [
+                0.333,
+                0,
+                0.667,
+                -100.92,
+                0.333,
+                0,
+                1,
+                81.05
+              ]
+            },
+            {
+              "time": 1,
+              "x": -100.92,
+              "y": 80.14
+            }
+          ]
+        },
+        "m_d": {
+          "rotate": [
+            {
+              "curve": [
+                0.333,
+                0,
+                1,
+                -3.46
+              ]
+            },
+            {
+              "time": 1,
+              "value": -3.63
+            }
+          ],
+          "translate": [
+            {
+              "curve": [
+                0.333,
+                0,
+                0.667,
+                -83.9,
+                0.333,
+                0,
+                1,
+                73.91
+              ]
+            },
+            {
+              "time": 1,
+              "x": -83.9,
+              "y": 73.08
+            }
+          ]
+        },
+        "m_c": {
+          "rotate": [
+            {
+              "curve": [
+                0.333,
+                0,
+                1,
+                -4.83
+              ]
+            },
+            {
+              "time": 1,
+              "value": -5.07
+            }
+          ],
+          "translate": [
+            {
+              "curve": [
+                0.333,
+                0,
+                0.667,
+                -74.59,
+                0.333,
+                0,
+                1,
+                77.03
+              ]
+            },
+            {
+              "time": 1,
+              "x": -74.59,
+              "y": 76.16
+            }
+          ]
+        },
+        "m_b": {
+          "rotate": [
+            {
+              "curve": [
+                0.333,
+                0,
+                1,
+                -5.26
+              ]
+            },
+            {
+              "time": 1,
+              "value": -5.52
+            }
+          ],
+          "translate": [
+            {
+              "curve": [
+                0.333,
+                0,
+                0.667,
+                -105.06,
+                0.333,
+                0,
+                1,
+                109.98
+              ]
+            },
+            {
+              "time": 1,
+              "x": -105.06,
+              "y": 108.74
+            }
+          ]
+        },
+        "m_a": {
+          "rotate": [
+            {
+              "curve": [
+                0.333,
+                0,
+                1,
+                -3.92
+              ]
+            },
+            {
+              "time": 1,
+              "value": -4.12
+            }
+          ],
+          "translate": [
+            {},
+            {
+              "time": 1,
+              "x": -100.59,
+              "y": 137.03
+            }
+          ]
+        },
+        "花窗": {
+          "rotate": [
+            {
+              "value": 90,
+              "curve": [
+                0.222,
+                90,
+                0.444,
+                13.34
+              ]
+            },
+            {
+              "time": 0.6667,
+              "value": 6.67,
+              "curve": [
+                0.889,
+                0,
+                1.111,
+                0
+              ]
+            },
+            {
+              "time": 1.3333
+            }
+          ]
+        }
+      }
+    },
+    "a_in": {
+      "bones": {
+        "yy": {
+          "translate": [
+            {
+              "y": -115.05,
+              "curve": [
+                0.227,
+                0,
+                0.4,
+                0,
+                0.2,
+                -115.05,
+                0.4,
+                0
+              ]
+            },
+            {
+              "time": 0.6,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.1667
+            }
+          ],
+          "scale": [
+            {
+              "x": 1.351,
+              "y": 0.931,
+              "curve": [
+                0.2,
+                1.351,
+                0.4,
+                0.984,
+                0.2,
+                0.931,
+                0.4,
+                1.032
+              ]
+            },
+            {
+              "time": 0.6,
+              "x": 0.984,
+              "y": 1.032,
+              "curve": [
+                0.789,
+                0.984,
+                0.978,
+                0.995,
+                0.789,
+                1.032,
+                0.978,
+                1.011
+              ]
+            },
+            {
+              "time": 1.1667
+            }
+          ]
+        },
+        "bone": {
+          "rotate": [
+            {
+              "value": 90
+            }
+          ]
+        },
+        "花窗": {
+          "rotate": [
+            {
+              "value": 90
+            }
+          ]
+        }
+      }
+    },
+    "b": {
+      "bones": {
+        "m_e": {
+          "rotate": [
+            {
+              "value": -4.78
+            }
+          ],
+          "translate": [
+            {
+              "x": -100.92,
+              "y": 80.14
+            }
+          ]
+        },
+        "m_d": {
+          "rotate": [
+            {
+              "value": -3.63
+            }
+          ],
+          "translate": [
+            {
+              "x": -83.9,
+              "y": 73.08
+            }
+          ]
+        },
+        "m_c": {
+          "rotate": [
+            {
+              "value": -5.07
+            }
+          ],
+          "translate": [
+            {
+              "x": -74.59,
+              "y": 76.16
+            }
+          ]
+        },
+        "m_b": {
+          "rotate": [
+            {
+              "value": -5.52
+            }
+          ],
+          "translate": [
+            {
+              "x": -105.06,
+              "y": 108.74
+            }
+          ]
+        },
+        "m_a": {
+          "rotate": [
+            {
+              "value": -4.12
+            }
+          ],
+          "translate": [
+            {
+              "x": -100.59,
+              "y": 137.03
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extra": {
+    "bone": {
+      "rootBoneName": "bone",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "scaleXFreq": 5,
+          "scaleXAmp": 0.01,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "st_ad": {
+      "rootBoneName": "st_ad",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 7,
+          "moveXOctaves": 0,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveXSeed": 9954,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "st_ac": {
+      "rootBoneName": "st_ac",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 7,
+          "moveXOctaves": 0,
+          "moveXDelay": -0.23229414979117724,
+          "moveXCenter": 0,
+          "moveXSeed": 9949.487418495895,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -1.352687520519431,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "st_ab": {
+      "rootBoneName": "st_ab",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 7,
+          "moveXOctaves": 0,
+          "moveXDelay": 0.9445918759267695,
+          "moveXCenter": 0,
+          "moveXSeed": 9950.546735607715,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -6.176124919323742,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "st_aa": {
+      "rootBoneName": "st_aa",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 7,
+          "moveXOctaves": 0,
+          "moveXDelay": 3.9958386644401025,
+          "moveXCenter": 0,
+          "moveXSeed": 9949.38177678891,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -6.1762228600461215,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "st_bb": {
+      "rootBoneName": "st_bb",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 7,
+          "moveXOctaves": 0,
+          "moveXDelay": -4.152920384688754,
+          "moveXCenter": 0,
+          "moveXSeed": 9951.643846265768,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 3.1428451739784085,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "st_ba": {
+      "rootBoneName": "st_ba",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 7,
+          "moveXOctaves": 0,
+          "moveXDelay": -0.2634946618979844,
+          "moveXCenter": 0,
+          "moveXSeed": 9954.752572652353,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -2.1516981548441247,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "st_ca": {
+      "rootBoneName": "st_ca",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 7,
+          "moveXOctaves": 0,
+          "moveXDelay": -2.043221760184738,
+          "moveXCenter": 0,
+          "moveXSeed": 9959.407489525176,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0.018050834040112883,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "st_cb": {
+      "rootBoneName": "st_cb",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 7,
+          "moveXOctaves": 0,
+          "moveXDelay": -5.100973518358787,
+          "moveXCenter": 0,
+          "moveXSeed": 9955.67200258428,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -3.9049111962032987,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "st_d": {
+      "rootBoneName": "st_d",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 7,
+          "moveXOctaves": 0,
+          "moveXDelay": -0.2549863096120138,
+          "moveXCenter": 0,
+          "moveXSeed": 9950.390873660981,
+          "scaleXFreq": 0.6,
+          "scaleXAmp": 0.1,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 5.370983458310826,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

@@ -343,6 +343,13 @@ export function importGenshinEvents(options = {}) {
 
   const eventsMeta = new Map();
   for (const ev of readOptionalJson(path.join(src, "events.json"), [])) if (ev && ev.slug) eventsMeta.set(ev.slug, ev);
+  // Official Japanese event names researched separately: { "<slug>": { "ja", "source" } | null }.
+  const jaNames = readOptionalJson(path.join(src, "event-names-ja.json"), {});
+  for (const [slug, entry] of Object.entries(jaNames || {})) {
+    if (!entry || !entry.ja) continue;
+    const meta = eventsMeta.get(slug) || { slug };
+    if (!meta.ja) eventsMeta.set(slug, { ...meta, ja: entry.ja });
+  }
   const charactersPath = path.resolve(options.characters || path.join(src, "characters.json"));
   const characterSpecs = readOptionalJson(charactersPath, null);
 

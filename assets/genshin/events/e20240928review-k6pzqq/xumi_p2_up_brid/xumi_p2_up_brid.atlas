@@ -1,0 +1,15 @@
+xumi_p2_up_brid.webp
+size:202,292
+filter:Linear,Linear
+头
+bounds:119,100,109,83
+offsets:2,2,113,87
+rotate:90
+眼皮
+bounds:0,268,24,24
+offsets:2,2,28,28
+翅
+bounds:31,0,110,100
+rotate:180
+身体
+bounds:0,72,198,220

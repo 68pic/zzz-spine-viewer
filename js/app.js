@@ -12,7 +12,9 @@ const state = {
     eventId: null,
     modelId: null,
     // Animation chosen in the picker (null = the catalog animation).
-    animation: null
+    animation: null,
+    // Skin chosen in the picker (null = automatic, see chooseSkin).
+    skin: null
 };
 
 let spineCanvas = null;
@@ -205,6 +207,8 @@ function writeUrl() {
     params.set('ip', state.ipId);
     if (state.animation) params.set('anim', state.animation);
     else params.delete('anim');
+    if (state.skin) params.set('skin', state.skin);
+    else params.delete('skin');
     if (state.mode === 'event') {
         params.set('mode', 'event');
         params.set('event', state.eventId);
@@ -499,6 +503,7 @@ class CharacterApp {
         this.framing = validFraming(set.framing);
         this.framingMode = set.framing && set.framing.source === 'bounds' ? 'bounds' : 'face';
         this.preferredAnimation = state.animation;
+        this.preferredSkin = state.skin;
         this.skeleton = null;
         this.animationState = null;
         this.cameraController = null;
@@ -544,6 +549,7 @@ class CharacterApp {
 
         this.skeleton.x = 0;
         this.skeleton.y = 0;
+        this.applyInitialSkin();
 
         var animationStateData = new spine.AnimationStateData(skeletonData);
         this.animationState = new spine.AnimationState(animationStateData);
@@ -592,6 +598,33 @@ class CharacterApp {
 
         renderAnimationPicker(this);
         hideLoading();
+    }
+
+    // Skins (IPs with `animationPicker`, i.e. Genshin): many event models keep their art in
+    // named skins and draw little or nothing with the default skin alone. Without a choice in
+    // the URL the named skin with the most attachments is used when it has more than the
+    // default skin. Attachments a named skin lacks fall back to the default skin (spine-core).
+    applyInitialSkin() {
+        const ip = getIp(state.ipId);
+        this.skinNames = [];
+        this.skinName = null;
+        if (!ip || !ip.animationPicker) return;
+        const counts = skinAttachmentCounts(this.skeleton.data);
+        this.skinNames = counts.filter((item) => item.count > 0).map((item) => item.name);
+        const wanted = this.preferredSkin && this.skinNames.includes(this.preferredSkin) ? this.preferredSkin : chooseSkin(counts);
+        if (wanted && wanted !== 'default') {
+            this.skeleton.setSkinByName(wanted);
+            this.skeleton.setSlotsToSetupPose();
+        }
+        this.skinName = wanted || (this.skinNames.includes('default') ? 'default' : null);
+        this.autoSkin = chooseSkin(counts);
+    }
+
+    setSkin(name) {
+        if (!this.skeleton || !this.skinNames.includes(name)) return;
+        this.skeleton.setSkin(name === 'default' ? null : this.skeleton.data.findSkin(name));
+        this.skeleton.setSlotsToSetupPose();
+        this.skinName = name;
     }
 
     setAnimation(name) {
@@ -711,7 +744,10 @@ function switchTo(character, set, { updateUrl = false, force = false, keepAnimat
     if (!force && state.mode === 'character' && state.characterId === character.id && state.setId === set.id) return;
 
     showLoading();
-    if (!keepAnimation) state.animation = null;
+    if (!keepAnimation) {
+        state.animation = null;
+        state.skin = null;
+    }
     state.mode = 'character';
     document.body.classList.remove('mode-event');
     state.characterId = character.id;
@@ -736,7 +772,45 @@ function startLoad(character, set) {
     }, delay);
 }
 
-// ---- Animation picker (IPs with `animationPicker`) ----
+// ---- Animation and skin pickers (IPs with `animationPicker`) ----
+
+function skinAttachmentCounts(skeletonData) {
+    return (skeletonData.skins || []).map((skin) => {
+        let count = 0;
+        for (const slot of skin.attachments || []) if (slot) count += Object.keys(slot).length;
+        return { name: skin.name, count };
+    });
+}
+
+// The default skin, unless a named skin has more attachments (the richest one wins).
+function chooseSkin(counts) {
+    const base = counts.find((item) => item.name === 'default');
+    let best = null;
+    for (const item of counts) {
+        if (item.name === 'default' || item.count <= 0) continue;
+        if (!best || item.count > best.count) best = item;
+    }
+    if (best && best.count > (base ? base.count : 0)) return best.name;
+    return base && base.count > 0 ? 'default' : (best ? best.name : null);
+}
+
+function renderSkinPicker(app) {
+    const wrap = document.getElementById('skin-picker');
+    const select = document.getElementById('skin-select');
+    if (!wrap || !select) return;
+    const names = app && app.skinNames ? app.skinNames : [];
+    const show = names.length > 1;
+    wrap.hidden = !show;
+    select.replaceChildren();
+    if (!show) return;
+    for (const name of names) {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+    }
+    select.value = app.skinName || names[0];
+}
 
 function renderAnimationPicker(app) {
     const wrap = document.getElementById('animation-picker');
@@ -747,7 +821,10 @@ function renderAnimationPicker(app) {
     const show = Boolean(ip && ip.animationPicker && names.length > 1);
     wrap.hidden = !show;
     select.replaceChildren();
-    if (!show) return;
+    if (!show) {
+        renderSkinPicker(app);
+        return;
+    }
     for (const name of names) {
         const option = document.createElement('option');
         option.value = name;
@@ -755,6 +832,7 @@ function renderAnimationPicker(app) {
         select.appendChild(option);
     }
     select.value = app.animationName || names[0];
+    renderSkinPicker(app);
 }
 
 // ---- Event mode ----
@@ -842,7 +920,10 @@ function showEventModel(eventId, modelId, { updateUrl = false, force = false, ke
     const model = event.models.find((item) => item.id === modelId) || event.models[0];
     if (!force && state.mode === 'event' && state.eventId === event.id && state.modelId === model.id) return;
     showLoading();
-    if (!keepAnimation) state.animation = null;
+    if (!keepAnimation) {
+        state.animation = null;
+        state.skin = null;
+    }
     state.mode = 'event';
     state.eventId = event.id;
     state.modelId = model.id;
@@ -1007,6 +1088,17 @@ function bindStaticControls() {
         });
     }
 
+    const skinSelect = document.getElementById('skin-select');
+    if (skinSelect) {
+        skinSelect.addEventListener('change', () => {
+            if (!currentApp) return;
+            const name = skinSelect.value;
+            currentApp.setSkin(name);
+            state.skin = name === currentApp.autoSkin ? null : name;
+            writeUrl();
+        });
+    }
+
     const bonesToggle = document.getElementById('toggle-bones');
     if (bonesToggle) {
         bonesToggle.addEventListener('change', function () {
@@ -1036,6 +1128,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     renderIpSelect();
     const params = new URLSearchParams(location.search);
     state.animation = params.get('anim') || null;
+    state.skin = params.get('skin') || null;
     selectIp(params.get('ip') || state.catalog.defaultIp, {
         characterId: params.get('character'),
         setId: params.get('variant') || params.get('set'),
