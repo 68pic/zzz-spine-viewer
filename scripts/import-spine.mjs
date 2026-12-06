@@ -23,6 +23,7 @@
  *   --root <dir>         Repo root (default: cwd)
  *   --dry-run            Report actions without writing
  *   --check              Validate the catalog and referenced files, then exit
+ *   --record-spine-versions  Fill in / correct each variant's spineVersion, then exit
  *   --json               Print machine-readable JSON on stdout
  *   --help
  *
@@ -36,6 +37,12 @@
  * manifest.json or manifest_all.json (an array of extractor sets) is used when
  * result.json is absent. Each entry becomes one character. release_date is
  * stored on the character and the viewer lists newer dates first.
+ *
+ * Every skeleton's Spine version is detected before anything is copied
+ * (scripts/spine-version.mjs). Unsupported versions (3.x, 4.0, 4.3 that was
+ * not downgraded, 4.1 .skel, missing version) abort the import. Spine 4.1 JSON
+ * is accepted; its bone "transform" keys are reported and mapped to "inherit"
+ * by the viewer at load. Each variant records `spineVersion` in the catalog.
  */
 
 import crypto from "node:crypto";
@@ -43,6 +50,8 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { pathToFileURL } from "node:url";
+
+import { analyzeSkeletonFile, describeSpine } from "./spine-version.mjs";
 
 const IMAGE_EXTS = new Set([".png", ".webp", ".jpg", ".jpeg", ".gif"]);
 const COPY_EXTS = new Set([".json", ".skel", ".atlas", ...IMAGE_EXTS]);
@@ -71,6 +80,7 @@ export function parseArgs(argv) {
     else if (arg === "--dry-run") out.dryRun = true;
     else if (arg === "--check") out.check = true;
     else if (arg === "--json") out.json = true;
+    else if (arg === "--record-spine-versions") out.recordSpineVersions = true;
     else if (arg.startsWith("--")) {
       const key = arg.slice(2);
       const value = argv[i + 1];
@@ -824,6 +834,7 @@ function mergeCharacter(ip, planned, iconRel) {
         atlas: set.atlas,
         animation: set.animation,
         format: set.format,
+        spineVersion: set.spineVersion,
       };
     } else {
       variants.push({
@@ -833,13 +844,53 @@ function mergeCharacter(ip, planned, iconRel) {
         atlas: set.atlas,
         animation: set.animation,
         format: set.format,
+        spineVersion: set.spineVersion,
       });
     }
   }
   return character;
 }
 
+/**
+ * Detect every set's Spine version before anything is written. Throws one
+ * error listing every unsupported skeleton.
+ */
+function inspectSpineVersions(groups) {
+  const failures = [];
+  for (const group of groups) {
+    for (const set of group.sets) {
+      const skeletonSrc = pickSkeleton(set.dir);
+      const info = analyzeSkeletonFile(skeletonSrc);
+      set.spine = info;
+      const label = `${group.id}/${set.id} (${path.basename(skeletonSrc)})`;
+      if (!info.ok) failures.push(`- ${label}: ${info.errors.join("; ")}`);
+      else {
+        process.stderr.write(`${label}: ${describeSpine(info)}\n`);
+        for (const warning of info.warnings) process.stderr.write(`  warning: ${warning}\n`);
+      }
+    }
+  }
+  if (failures.length) {
+    throw new Error(
+      `Unsupported Spine skeleton version; nothing was imported.\n${failures.join("\n")}\n` +
+        "The viewer plays Spine 4.2 data (4.1 JSON is normalised). Re-export the skeleton as 4.2 (or 4.1 JSON)."
+    );
+  }
+}
+
+function spineSummary(info) {
+  return {
+    version: info.spineVersion,
+    format: info.format,
+    editor: info.editor,
+    legacyInheritBones: info.legacyInheritBones,
+    normalized: info.normalized,
+    warnings: info.warnings,
+  };
+}
+
 function installSets(root, ipId, groups, { dryRun }) {
+  inspectSpineVersions(groups);
   const copied = [];
   for (const group of groups) {
     group.installedSets = [];
@@ -883,6 +934,8 @@ function installSets(root, ipId, groups, { dryRun }) {
         atlas: atlasRel,
         animation,
         format,
+        spineVersion: set.spine.spineVersion,
+        spine: spineSummary(set.spine),
       });
     }
   }
@@ -1049,7 +1102,19 @@ export function validateCatalog(catalog, root) {
         const atlasPath = set.atlas ? path.join(root, set.atlas) : "";
         if (!set.skeleton || !fs.existsSync(skeletonPath)) {
           errors.push(`${ip.id}/${character.id}/${set.id} skeleton missing: ${set.skeleton}`);
-        } else if ((set.format || "json") !== "skel") {
+        } else {
+          const info = analyzeSkeletonFile(skeletonPath);
+          const key = `${ip.id}/${character.id}/${set.id}`;
+          for (const error of info.errors) errors.push(`${key} ${set.skeleton}: ${error}`);
+          if (info.ok && set.spineVersion !== info.spineVersion) {
+            errors.push(
+              set.spineVersion == null
+                ? `${key} spineVersion missing (skeleton is ${info.spineVersion}); run --record-spine-versions`
+                : `${key} spineVersion ${JSON.stringify(set.spineVersion)} does not match skeleton ${JSON.stringify(info.spineVersion)}; run --record-spine-versions`
+            );
+          }
+        }
+        if (set.skeleton && fs.existsSync(skeletonPath) && (set.format || "json") !== "skel") {
           try {
             const names = animationNames(readJson(skeletonPath));
             if (set.animation && names.length && !names.includes(set.animation)) {
@@ -1134,6 +1199,41 @@ export function checkCatalog(options = {}) {
   return { ...result, catalogPath: relPosix(root, catalogPath) };
 }
 
+/**
+ * Write each variant's detected spineVersion into the catalog. Unsupported
+ * skeletons are reported, not recorded.
+ */
+export function recordSpineVersions(options = {}) {
+  const root = path.resolve(options.root || process.cwd());
+  const catalogPath = path.resolve(root, options.catalogPath || path.join("data", "catalog.json"));
+  const catalog = loadCatalog(catalogPath);
+  const changed = [];
+  const errors = [];
+  for (const ip of catalog.ips) {
+    for (const character of ip.characters || []) {
+      for (const set of variantList(character)) {
+        const skeletonPath = set.skeleton ? path.join(root, set.skeleton) : "";
+        const key = `${ip.id}/${character.id}/${set.id}`;
+        if (!skeletonPath || !fs.existsSync(skeletonPath)) {
+          errors.push(`${key} skeleton missing: ${set.skeleton}`);
+          continue;
+        }
+        const info = analyzeSkeletonFile(skeletonPath);
+        if (!info.ok) {
+          errors.push(`${key} ${set.skeleton}: ${info.errors.join("; ")}`);
+          continue;
+        }
+        if (set.spineVersion !== info.spineVersion) {
+          set.spineVersion = info.spineVersion;
+          changed.push(`${key}: ${info.spineVersion}`);
+        }
+      }
+    }
+  }
+  const wrote = !options.dryRun && changed.length ? writeCatalog(catalogPath, catalog) : false;
+  return { ok: errors.length === 0, errors, changed, wroteCatalog: wrote, catalogPath: relPosix(root, catalogPath) };
+}
+
 function helpText() {
   return `Import extractor spine sets into the catalog.
 
@@ -1150,7 +1250,8 @@ Options:
   --catalog <path>     Default data/catalog.json
   --root <dir>         Default cwd (run from the repo root)
   --dry-run            Print the plan and write nothing
-  --check              Validate paths, atlas page sizes, animation names, and cross-set texture copies
+  --check              Validate paths, atlas page sizes, animation names, Spine versions, and cross-set texture copies
+  --record-spine-versions  Write each variant's detected spineVersion into the catalog
   --json               Machine-readable stdout
   --help               Show this help
 
@@ -1160,6 +1261,9 @@ New and updated characters without \`added\` record a monotonic order (higher is
 manifest.json / manifest_all.json (no result.json) imports one character per set and stores release_date.
 The viewer lists characters by release_date, newest first.
 Existing ZZZ files under assets/spine and assets/ui are left in place.
+Each skeleton's Spine version is detected first; unsupported versions (3.x, 4.0,
+4.3 not downgraded, 4.1 .skel, unknown) abort the import before any file is written.
+After importing, run python3 scripts/anim-check.py (see AGENTS.md) and publish only if it passes.
 `;
 }
 
@@ -1173,7 +1277,15 @@ function formatSummary(result) {
     `${result.dryRun ? "Dry run" : "Imported"} ${result.copied.length} file path(s) into ${result.ip}`,
   ];
   for (const character of result.characters) {
-    const variants = (character.variants || []).map((variant) => `${variant.id} [${variant.animation}]`).join(", ");
+    const variants = (character.variants || [])
+      .map((variant) => {
+        const spine = variant.spine;
+        const extra = spine
+          ? `, spine ${spine.version}${spine.legacyInheritBones ? `, ${spine.legacyInheritBones} transform->inherit bone(s)` : ""}`
+          : "";
+        return `${variant.id} [${variant.animation}${extra}]`;
+      })
+      .join(", ");
     lines.push(`- ${character.id}: ${variants}`);
   }
   lines.push(`catalog: ${result.catalogPath}${result.wroteCatalog ? "" : " (unchanged)"}`);
@@ -1194,6 +1306,18 @@ function main() {
     return;
   }
   try {
+    if (args.recordSpineVersions) {
+      const result = recordSpineVersions({ root: args.root, catalogPath: args.catalog, dryRun: args.dryRun });
+      if (args.json) process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+      else {
+        const lines = [`Recorded spineVersion for ${result.changed.length} variant(s)${result.wroteCatalog ? "" : " (catalog unchanged)"}`];
+        for (const item of result.changed) lines.push(`- ${item}`);
+        for (const error of result.errors) lines.push(`! ${error}`);
+        process.stdout.write(`${lines.join("\n")}\n`);
+      }
+      if (!result.ok) process.exitCode = 1;
+      return;
+    }
     if (args.check) {
       const result = checkCatalog({ root: args.root, catalogPath: args.catalog });
       const payload = { ok: result.ok, errors: result.errors, catalogPath: result.catalogPath };

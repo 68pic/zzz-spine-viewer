@@ -26,7 +26,8 @@
               "skeleton": "assets/spine/Chinatsu.json",
               "atlas": "assets/spine/Chinatsu.atlas",
               "animation": "idle",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2026-02-06"
@@ -43,7 +44,8 @@
               "skeleton": "assets/spine/Aria.json",
               "atlas": "assets/spine/Aria.atlas",
               "animation": "loop3",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2026-03-04"
@@ -60,7 +62,8 @@
               "skeleton": "assets/spine/YoShunkou.json",
               "atlas": "assets/spine/YoShunkou.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2025-12-30"
@@ -77,7 +80,8 @@
               "skeleton": "assets/spine/Zhao.json",
               "atlas": "assets/spine/Zhao.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2025-12-30"
@@ -94,7 +98,8 @@
               "skeleton": "assets/spine/Dialyn.json",
               "atlas": "assets/spine/Dialyn.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2025-11-26"
@@ -111,7 +116,8 @@
               "skeleton": "assets/spine/Banyue.json",
               "atlas": "assets/spine/Banyue.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2025-12-17"
@@ -128,7 +134,8 @@
               "skeleton": "assets/spine/リシュア.json",
               "atlas": "assets/spine/リシュア.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2025-10-15"
@@ -145,7 +152,8 @@
               "skeleton": "assets/spine/yidhari.json",
               "atlas": "assets/spine/yidhari.atlas",
               "animation": "idle",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2025-11-05"
@@ -162,7 +170,8 @@
               "skeleton": "assets/spine/seed.json",
               "atlas": "assets/spine/seed.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2025-09-04"
@@ -179,7 +188,8 @@
               "skeleton": "assets/spine/Aofeisi.json",
               "atlas": "assets/spine/Aofeisi.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2025-09-24"
@@ -196,7 +206,8 @@
               "skeleton": "assets/spine/柚叶.json",
               "atlas": "assets/spine/柚叶.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2025-07-16"
@@ -213,7 +224,8 @@
               "skeleton": "assets/spine/爱丽丝.json",
               "atlas": "assets/spine/爱丽丝.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "release_date": "2025-08-06"
@@ -230,7 +242,8 @@
               "skeleton": "assets/spine/橘福福.json",
               "atlas": "assets/spine/橘福福.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.42"
             }
           ],
           "release_date": "2025-06-25"
@@ -247,7 +260,8 @@
               "skeleton": "assets/spine/儀玄.json",
               "atlas": "assets/spine/儀玄.atlas",
               "animation": "idle",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.42"
             }
           ],
           "release_date": "2025-06-06"
@@ -264,7 +278,8 @@
               "skeleton": "assets/spine/SPアンビー.json",
               "atlas": "assets/spine/SPアンビー.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.40"
             }
           ],
           "release_date": "2025-03-12"
@@ -281,7 +296,8 @@
               "skeleton": "assets/spine/トリガー.json",
               "atlas": "assets/spine/トリガー.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.40"
             }
           ],
           "release_date": "2025-04-02"
@@ -298,7 +314,8 @@
               "skeleton": "assets/spine/Evelyn.json",
               "atlas": "assets/spine/Evelyn.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.38"
             }
           ],
           "release_date": "2025-02-12"
@@ -315,7 +332,8 @@
               "skeleton": "assets/spine/Yao.json",
               "atlas": "assets/spine/Yao.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.38"
             }
           ],
           "release_date": "2025-01-22"
@@ -332,7 +350,8 @@
               "skeleton": "assets/spine/Vivian.json",
               "atlas": "assets/spine/Vivian.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.40"
             }
           ],
           "release_date": "2025-04-23"
@@ -349,7 +368,8 @@
               "skeleton": "assets/spine/hugo.json",
               "atlas": "assets/spine/Hugo.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.40"
             }
           ],
           "release_date": "2025-05-14"
@@ -366,7 +386,8 @@
               "skeleton": "assets/spine/悠真.json",
               "atlas": "assets/spine/悠真.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.37"
             }
           ],
           "release_date": "2024-12-18"
@@ -383,7 +404,8 @@
               "skeleton": "assets/spine/雅.json",
               "atlas": "assets/spine/雅.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.37"
             }
           ],
           "release_date": "2024-12-18"
@@ -398,7 +420,8 @@
               "skeleton": "assets/zzz/characters/sunbringer/dracaene/4754774537117495324.json",
               "atlas": "assets/zzz/characters/sunbringer/dracaene/4754774537117495324.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1-from-4.2-from-4.3.26"
             },
             {
               "id": "form-01",
@@ -406,7 +429,8 @@
               "skeleton": "assets/zzz/characters/sunbringer/form-01/1673621272665804614.json",
               "atlas": "assets/zzz/characters/sunbringer/form-01/1673621272665804614.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1-from-4.2-from-4.3.26"
             },
             {
               "id": "lindverne",
@@ -414,7 +438,8 @@
               "skeleton": "assets/zzz/characters/sunbringer/lindverne/5955394330072518862.json",
               "atlas": "assets/zzz/characters/sunbringer/lindverne/5955394330072518862.atlas",
               "animation": "idle",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1-from-4.2-from-4.3.26"
             }
           ],
           "names": {
@@ -436,7 +461,8 @@
               "skeleton": "assets/zzz/characters/robin/default/711663425416219636.json",
               "atlas": "assets/zzz/characters/robin/default/711663425416219636.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1-from-4.2-from-4.3.26"
             }
           ],
           "names": {
@@ -458,7 +484,8 @@
               "skeleton": "assets/zzz/characters/kafka/default/7740474007734639494.json",
               "atlas": "assets/zzz/characters/kafka/default/7740474007734639494.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1-from-4.2-from-4.3.26"
             }
           ],
           "names": {
@@ -480,7 +507,8 @@
               "skeleton": "assets/zzz/characters/nangong-yu/default/UISpine_NangongYu.json",
               "atlas": "assets/zzz/characters/nangong-yu/default/UISpine_NangongYu.atlas",
               "animation": "idle",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "added": 4,
@@ -502,7 +530,8 @@
               "skeleton": "assets/zzz/characters/cissia/default/Xixifu.json",
               "atlas": "assets/zzz/characters/cissia/default/Xixifu.atlas",
               "animation": "idle",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2.43"
             }
           ],
           "added": 5,
@@ -524,7 +553,8 @@
               "skeleton": "assets/zzz/characters/promeia/default/UISpinePromeia.json",
               "atlas": "assets/zzz/characters/promeia/default/UISpinePromeia.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1.24"
             }
           ],
           "added": 6,
@@ -546,7 +576,8 @@
               "skeleton": "assets/zzz/characters/starlight-billy/default/UIspineSPBilly.json",
               "atlas": "assets/zzz/characters/starlight-billy/default/UIspineSPBilly.atlas",
               "animation": "Loop6",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1.24"
             }
           ],
           "added": 7,
@@ -568,7 +599,8 @@
               "skeleton": "assets/zzz/characters/velina/default/UISpineVelina.json",
               "atlas": "assets/zzz/characters/velina/default/UISpineVelina.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1.24"
             }
           ],
           "added": 8,
@@ -590,7 +622,8 @@
               "skeleton": "assets/zzz/characters/norma/default/UISpine_nuomu.json",
               "atlas": "assets/zzz/characters/norma/default/UISpine_nuomu.atlas",
               "animation": "idle",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1.24"
             }
           ],
           "added": 9,
@@ -612,7 +645,8 @@
               "skeleton": "assets/zzz/characters/remielle/default/UISpine_Remielle.json",
               "atlas": "assets/zzz/characters/remielle/default/UISpine_Remielle.atlas",
               "animation": "loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2-from-4.3.23"
             }
           ],
           "added": 10,
@@ -634,7 +668,8 @@
               "skeleton": "assets/zzz/characters/sigrid/default/UISpinexigelide.json",
               "atlas": "assets/zzz/characters/sigrid/default/UISpinexigelide.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2-from-4.3.23"
             }
           ],
           "added": 11,
@@ -656,7 +691,8 @@
               "skeleton": "assets/zzz/characters/claretta/default/UISpine_Claretta.json",
               "atlas": "assets/zzz/characters/claretta/default/UISpine_Claretta.atlas",
               "animation": "idle",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.2-from-4.3.23"
             }
           ],
           "added": 12,
@@ -678,7 +714,8 @@
               "skeleton": "assets/zzz/characters/roxy/default/UISpine_Pryce.json",
               "atlas": "assets/zzz/characters/roxy/default/UISpine_Pryce.atlas",
               "animation": "Loop",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1-from-4.2-from-4.3.23"
             }
           ],
           "added": 13,
@@ -700,7 +737,8 @@
               "skeleton": "assets/zzz/characters/fionie/default/UISpine_Fionie.json",
               "atlas": "assets/zzz/characters/fionie/default/UISpine_Fionie.atlas",
               "animation": "idle",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1-from-4.2-from-4.3.26"
             }
           ],
           "added": 14,
@@ -722,7 +760,8 @@
               "skeleton": "assets/zzz/characters/severian/default/UISpine_Severian.json",
               "atlas": "assets/zzz/characters/severian/default/UISpine_Severian.atlas",
               "animation": "idle2",
-              "format": "json"
+              "format": "json",
+              "spineVersion": "4.1-from-4.2-from-4.3.26"
             }
           ],
           "added": 15,
