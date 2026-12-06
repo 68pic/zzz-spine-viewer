@@ -17,6 +17,10 @@
     <!-- UIオーバーレイ -->
     <div class="ui-overlay">
         <div class="top-bar">
+            <div class="ip-switcher">
+                <label for="ip-select">IP</label>
+                <select id="ip-select" aria-label="IP"></select>
+            </div>
             <div class="character-info">
                 <div class="character-name-container" id="character-name-container">
                     <!-- Names will be injected here via JS -->
@@ -28,32 +32,12 @@
         </div>
 
         <div class="character-selector">
-            <img src="assets/ui/icon_Chinatsu.png" alt="千夏" class="character-icon" data-character="chinatsu">
-            <img src="assets/ui/icon_Aria.png" alt="爱芮" class="character-icon" data-character="aria">
-            <img src="assets/ui/icon_YoShunkou.png" alt="YoShunkou" class="character-icon" data-character="yoshunkou">
-            <img src="assets/ui/icon_zhao.png" alt="Zhao" class="character-icon" data-character="zhao">
-            <img src="assets/ui/icon_Dialyn.png" alt="Dialyn" class="character-icon" data-character="dialyn">
-            <img src="assets/ui/icon_Banyue.png" alt="Banyue" class="character-icon" data-character="banyue">
-            <img src="assets/ui/icon_Lucia.png" alt="リシュア" class="character-icon" data-character="lucia">
-            <img src="assets/ui/icon_Yidhari.png" alt="イドリー" class="character-icon" data-character="yidhari">
-            <img src="assets/ui/icon_Seed.png" alt="Seed" class="character-icon" data-character="seed">
-            <img src="assets/ui/icon_Aofeisi.png" alt="Aofeisi" class="character-icon" data-character="aofeisi">
-            <img src="assets/ui/icon_Youye.png" alt="柚叶" class="character-icon" data-character="youye">
-            <img src="assets/ui/icon_Alice.png" alt="爱丽丝" class="character-icon" data-character="alice">
-            <img src="assets/ui/icon_Jufufu.png" alt="橘福福" class="character-icon" data-character="jufufu">
-            <img src="assets/ui/icon_Yixuan.png" alt="儀玄" class="character-icon" data-character="yixuan">
-            <img src="assets/ui/icon_SPAnbi.png" alt="SPアンビー" class="character-icon" data-character="spanbi">
-            <img src="assets/ui/icon_Trigger.png" alt="トリガー" class="character-icon" data-character="trigger">
-            <img src="assets/ui/icon_Evelyn.png" alt="Evelyn" class="character-icon" data-character="evelyn">
-            <img src="assets/ui/icon_YaoJiayin.png" alt="Yao" class="character-icon" data-character="yao">
-            <img src="assets/ui/icon_Vivian.png" alt="Vivian" class="character-icon" data-character="vivian">
-            <img src="assets/ui/icon_Hugo.png" alt="Hugo" class="character-icon" data-character="hugo">
-            <img src="assets/ui/icon_Qianyuyouzhen.png" alt="悠真" class="character-icon" data-character="youzhen">
-            <img src="assets/ui/icon_Xingjianya.png" alt="雅" class="character-icon" data-character="xingjianya">
+            <div id="character-icons"></div>
         </div>
 
         <div class="bottom-bar">
             <div class="controls-ui">
+                <div class="set-selector" id="set-selector" hidden></div>
                 <label class="toggle-switch">
                     <input type="checkbox" id="toggle-bones">
                     <span class="toggle-slider"></span>
