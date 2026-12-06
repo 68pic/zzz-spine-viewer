@@ -29,4 +29,12 @@ node scripts/import-spine.mjs --check
 node --test scripts/import-spine.test.mjs
 ```
 
+Then frame the new character (face in the upper third, same scale for every character, desktop and mobile):
+
+```bash
+python3 scripts/compute-framing.py --only <character-id>
+```
+
+It needs Playwright, Pillow, numpy and `opencv-python-headless<5`, and writes contact sheets to `framing-out/`.
+
 `AGENTS.md` has the `result.json` fields, the set-id rules, and how to add an icon to a character that is already in the catalog.

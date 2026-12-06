@@ -8,7 +8,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 
-import { checkCatalog, imageSize, importSpine, recordSpineVersions, safeId } from "./import-spine.mjs";
+import { checkCatalog, framingErrors, imageSize, importSpine, recordSpineVersions, safeId } from "./import-spine.mjs";
 import { analyzeSkeletonBinary, analyzeSkeletonJson, parseSpineVersion, skelVersion } from "./spine-version.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -757,4 +757,114 @@ test("every catalog variant records the spine version of its skeleton", () => {
     formats.add(parseSpineVersion(v.spineVersion).format);
   }
   assert.deepEqual([...formats].sort(), ["4.1", "4.2"]);
+});
+
+// ---------------------------------------------------------------- framing
+
+function viewerFramingApi() {
+  const src = fs.readFileSync(path.join(repoRoot, "js/app.js"), "utf8");
+  const start = src.indexOf("const FRAMING_FACE_ANCHOR");
+  const end = src.indexOf("class CharacterApp");
+  assert.ok(start >= 0 && end > start, "framing helpers are defined in js/app.js");
+  return new Function(
+    `${src.slice(start, end)}\nreturn { validFraming, framingCamera, FRAMING_FACE_ANCHOR, FRAMING_MAX_WIDTH_ZOOM_OUT };`
+  )();
+}
+
+test("framingErrors accepts a compute-framing result and rejects malformed framings", () => {
+  assert.deepEqual(framingErrors(undefined), []);
+  assert.deepEqual(framingErrors({ x: -12.5, y: 3000, height: 9000, width: 3000, source: "face" }), []);
+  assert.deepEqual(framingErrors({ x: 0, y: 0, height: 1, width: 1, source: "manual" }), []);
+  assert.deepEqual(framingErrors(null), ["must be an object"]);
+  assert.deepEqual(framingErrors([1, 2]), ["must be an object"]);
+  const bad = framingErrors({ x: "1", y: null, height: 0, width: -3, source: "guess", zoom: 2 });
+  assert.deepEqual(bad, [
+    "x must be a finite number",
+    "y must be a finite number",
+    "height must be > 0",
+    "width must be > 0",
+    "source must be one of face, manual, auto",
+    'unknown key "zoom"',
+  ]);
+});
+
+test("check validates framing and a re-import keeps it", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-framing-"));
+  const input = path.join(root, "in");
+  writeSet(path.join(input, "organized", "hero"), { name: "hero", animation: "idle" });
+  importSpine({ root, ip: "demo", input, character: "hero" });
+  const catalogPath = path.join(root, "data", "catalog.json");
+  assert.deepEqual(checkCatalog({ root }).errors, [], "no framing is valid (viewer falls back to bounds)");
+
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  const framing = { x: 1, y: 2, height: 300, width: 100, source: "manual" };
+  catalog.ips[0].characters[0].variants[0].framing = framing;
+  fs.writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
+  assert.deepEqual(checkCatalog({ root }).errors, []);
+
+  importSpine({ root, ip: "demo", input, character: "hero" });
+  const again = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  assert.deepEqual(again.ips[0].characters[0].variants[0].framing, framing);
+
+  again.ips[0].characters[0].variants[0].framing = { ...framing, height: Number.NaN, source: "x" };
+  fs.writeFileSync(catalogPath, JSON.stringify(again));
+  const errors = checkCatalog({ root }).errors.join("\n");
+  assert.match(errors, /demo\/hero\/hero framing height must be a finite number/);
+  assert.match(errors, /demo\/hero\/hero framing source must be one of face, manual, auto/);
+});
+
+test("every catalog variant has a framing and the viewer accepts it", () => {
+  const { validFraming } = viewerFramingApi();
+  const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, "data/catalog.json"), "utf8"));
+  let count = 0;
+  for (const ip of catalog.ips) for (const ch of ip.characters) for (const v of ch.variants || []) {
+    assert.deepEqual(framingErrors(v.framing), [], `${ch.id}/${v.id}`);
+    assert.ok(v.framing, `${ch.id}/${v.id} has no framing; run scripts/compute-framing.py --only ${ch.id}`);
+    assert.ok(validFraming(v.framing), `${ch.id}/${v.id}`);
+    count++;
+  }
+  assert.ok(count >= 39);
+  assert.equal(validFraming({ x: 0, y: 0, height: 0, width: 1 }), null);
+  assert.equal(validFraming({ x: 0, y: 0, height: 1 }), null);
+  assert.equal(validFraming(null), null);
+});
+
+test("viewer framing constants match scripts/compute-framing.py", () => {
+  const { FRAMING_FACE_ANCHOR } = viewerFramingApi();
+  const py = fs.readFileSync(path.join(repoRoot, "scripts/compute-framing.py"), "utf8");
+  const anchor = Number(/^FACE_ANCHOR = ([\d.]+)/m.exec(py)[1]);
+  assert.equal(FRAMING_FACE_ANCHOR, anchor);
+});
+
+test("framingCamera puts the face at the anchor, keeps the face size per stage height, and fits narrow stages", () => {
+  const { framingCamera, FRAMING_FACE_ANCHOR, FRAMING_MAX_WIDTH_ZOOM_OUT } = viewerFramingApi();
+  const framing = { x: 100, y: 5000, height: 10000, width: 3000 };
+  // Screen y (CSS px from the top) of a world y, for a camera centred at view.y.
+  const screenY = (view, cssH, wy) => cssH / 2 - (wy - view.y) / view.perPx;
+  const screenX = (view, cssW, wx) => cssW / 2 + (wx - view.x) / view.perPx;
+
+  // Desktop: height-limited. The face is at the anchor and the framed height fills the stage.
+  const desktop = framingCamera(framing, 1920, 1080, { left: 114, top: 0, width: 1806, height: 1080 });
+  assert.ok(Math.abs(desktop.perPx - 10000 / 1080) < 1e-9);
+  assert.ok(Math.abs(screenY(desktop, 1080, 5000) - 1080 * FRAMING_FACE_ANCHOR) < 1e-6);
+  assert.ok(Math.abs(screenX(desktop, 1920, 100) - (114 + 1806 / 2)) < 1e-6);
+
+  // Same aspect at another size (or DPR): same picture, scaled.
+  const half = framingCamera(framing, 960, 540, { left: 57, top: 0, width: 903, height: 540 });
+  assert.ok(Math.abs(half.perPx - desktop.perPx * 2) < 1e-9);
+  assert.ok(Math.abs(screenY(half, 540, 5000) / 540 - FRAMING_FACE_ANCHOR) < 1e-9);
+
+  // Portrait phone: width-limited, the body width fits the stage and the face stays in the upper half.
+  const stage = { left: 84, top: 0, width: 306, height: 844 };
+  const slim = framingCamera(framing, 390, 844, stage); // 3000 wide fits at the height zoom
+  assert.ok(Math.abs(slim.perPx - 10000 / 844) < 1e-9);
+  const phone = framingCamera({ ...framing, width: 4500 }, 390, 844, stage);
+  assert.ok(Math.abs(phone.perPx - 4500 / 306) < 1e-9);
+  const faceY = screenY(phone, 844, 5000);
+  assert.ok(faceY > 844 * FRAMING_FACE_ANCHOR && faceY < 844 * 0.45, `face at ${faceY}`);
+  assert.ok(Math.abs(screenX(phone, 390, 100 - 2250) - 84) < 1e-6, "body left edge at the stage edge");
+
+  // Very wide props: the zoom-out is capped.
+  const wide = framingCamera({ ...framing, width: 30000 }, 390, 844, stage);
+  assert.ok(Math.abs(wide.perPx - (10000 / 844) * FRAMING_MAX_WIDTH_ZOOM_OUT) < 1e-9);
 });
