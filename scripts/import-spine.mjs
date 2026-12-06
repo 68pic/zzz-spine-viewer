@@ -1112,7 +1112,10 @@ export function validateCatalog(catalog, root) {
         if (!set.skeleton || !fs.existsSync(skeletonPath)) {
           errors.push(`${setKey} skeleton missing: ${set.skeleton}`);
         } else {
-          const info = once("spine", skeletonPath, () => analyzeSkeletonFile(skeletonPath));
+          // Genshin entries are matched against their official page's runtime (reader "4.0",
+          // or pageRuntime "4.2" for 4.0-format data a 4.2 page played).
+          const pageRuntime = set.reader === "4.0" ? "4.0" : set.pageRuntime || null;
+          const info = once(`spine:${pageRuntime}`, skeletonPath, () => analyzeSkeletonFile(skeletonPath, { pageRuntime }));
           const key = setKey;
           for (const error of info.errors) errors.push(`${key} ${set.skeleton}: ${error}`);
           if (info.ok && set.spineVersion !== info.spineVersion) {

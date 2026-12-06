@@ -77,25 +77,25 @@
       "event": "e20220303-birthday",
       "set": "index_chuanglian",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_chuanglian.png"
     },
     {
       "event": "e20220303-birthday",
       "set": "index_guizi",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_guizi.png"
     },
     {
       "event": "e20220303-birthday",
       "set": "index_tree",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_tree.png"
     },
     {
       "event": "e20220303-birthday",
       "set": "index_wall_image",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_wall_image.png"
     },
     {
       "event": "e20220303-birthday",
@@ -107,43 +107,43 @@
       "event": "e20220303-birthday",
       "set": "index2_guanmu_l",
       "spineVersion": "4.0-from-4.1.21",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.21 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index2_guanmu_l.png"
     },
     {
       "event": "e20220303-birthday",
       "set": "index2_guanmu_r",
       "spineVersion": "4.0-from-4.1.21",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.21 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index2_guanmu_r.png"
     },
     {
       "event": "e20220303-birthday",
       "set": "index2_hudie",
       "spineVersion": "4.0-from-4.1.21",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.21 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index2_hudie.png"
     },
     {
       "event": "e20220303-birthday",
       "set": "index2_pengquan",
       "spineVersion": "4.0-from-4.1.21",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.21 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index2_pengquan.png"
     },
     {
       "event": "e20220303-birthday",
       "set": "index2_salou",
       "spineVersion": "4.0-from-4.1.21",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.21 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: index2_salou.png"
     },
     {
       "event": "e20220303-birthday",
       "set": "index2_shuye",
       "spineVersion": "4.0-from-4.1.21",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.21 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index2_shuye.png"
     },
     {
       "event": "e20220303-birthday",
       "set": "index2_tree_l",
       "spineVersion": "4.0-from-4.1.21",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.21 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index2_tree_l.png"
     },
     {
       "event": "e20220303-birthday",
@@ -155,7 +155,7 @@
       "event": "e20220303-birthday",
       "set": "index2_yun",
       "spineVersion": "4.0-from-4.1.21",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.21 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index2_yun.png"
     },
     {
       "event": "e20220303-birthday",
@@ -167,13 +167,13 @@
       "event": "e20220303-birthday",
       "set": "paimon",
       "spineVersion": "4.0-from-4.1.19",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.19 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation, animation2 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: paimon.png"
     },
     {
       "event": "e20220303-birthday",
       "set": "paimon_sr",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: paimon_sr.png"
     },
     {
       "event": "e20220303ugc_sea",
@@ -197,13 +197,13 @@
       "event": "e20220526yelan-q8ne",
       "set": "boy_npc",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 1_IN_ScenesA_boy1, 1_IN_ScenesA_boy2, 2_OUT_ScenesA_boy1, 2_OUT_ScenesA_boy2, 3_stand_ScenesA_boy1, 3_stand_ScenesA_boy2, 4_stand_cry_ScenesB, 4_stand_normal_ScenesB, 5_OUT_ScenesB keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: boy_npc.png"
     },
     {
       "event": "e20220526yelan-q8ne",
       "set": "girl_npc",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 1_IN_ScenesA_girl1, 1_IN_ScenesA_girl2, 2_OUT_ScenesA_girl1, 2_OUT_ScenesA_girl2 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: girl_npc.png"
     },
     {
       "event": "e20220526yelan-q8ne",
@@ -215,25 +215,25 @@
       "event": "e20220526yelan-q8ne",
       "set": "qianyanjun",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 1_IN_ScenesA, 2_stand_loop_ScenesA, 4_OUT_ScenesA, 5_IN_ScenesB, 6_stand_loop_ScenesB, 7_OUT_ScenesB keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: qianyanjun.png"
     },
     {
       "event": "e20220526yelan-q8ne",
       "set": "ScenesA_zhongjing",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: ScenesA_zhongjing.png, ScenesA_zhongjing_2.png"
     },
     {
       "event": "e20220526yelan-q8ne",
       "set": "yelan",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 1_loop_buhuaihaoyi_ScenesA, 1_loop_fangsong_ScenesA, 1_loop_weixiao_ScenesA, 1_loop_yourenyouyu_ScenesA, 2_get_paper_ScenesA, 4_identify_ScenesB keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: yelan.png"
     },
     {
       "event": "e20220526yelan-q8ne",
       "set": "yelan_index",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: yelan_index.png, yelan_index_2.png"
     },
     {
       "event": "e20220613ugc_sea-5544",
@@ -249,333 +249,45 @@
     },
     {
       "event": "e20220722dream-6bgs",
-      "set": "amy_paimon",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "amy_wutai",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "index_bigshitou",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "index_btn",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "index_er_amy",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "index_er_mona",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "index_er_peimen",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "index_er_wangye",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "index_er_xinyan",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
       "set": "index_guanxin",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_guanxin.png"
     },
     {
       "event": "e20220722dream-6bgs",
       "set": "index_niao",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_niao.png"
     },
     {
       "event": "e20220722dream-6bgs",
       "set": "index_panxie",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "index_room",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "index_shan",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "index_shu",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "keli_baoxiang",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "keli_cao_qian",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "keli_hua",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "keli_paimon",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_panxie.png"
     },
     {
       "event": "e20220722dream-6bgs",
       "set": "keli_sky_yu",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: keli_sky_yu.png"
     },
     {
       "event": "e20220722dream-6bgs",
       "set": "keli_sun",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "kong",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "loading_bg_yun",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "loading_haidao",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: keli_sun.png"
     },
     {
       "event": "e20220722dream-6bgs",
       "set": "loading_title_fish",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "loading_title_text",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "loading_title_yun",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "loading_yun_top",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "menu_bg_yun",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "menu_close",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "mona_deng",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "mona_paimon",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "mona_shan",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "mona_xiangzi",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "mona_xingpan",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "mona_yinhe",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "mona_yun",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": null,
-      "spineVersion": null,
-      "reason": "event has no importable set"
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "paimon",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "wanye_baoxiang",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "wanye_bg_shan",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "wanye_cao",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "wanye_cao_gm",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "wanye_cao_rw",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "wanye_limao",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "wanye_paimon",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: loading_title_fish.png"
     },
     {
       "event": "e20220722dream-6bgs",
       "set": "wanye_piaofuling",
       "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "wanye_pig",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "xinyan_cao",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "xinyan_paimon",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "xinyan_qian_cao",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "xinyan_qiqiu",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "xinyan_qqer_a",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "xinyan_qqer_b",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20220722dream-6bgs",
-      "set": "ying",
-      "spineVersion": "4.0.33",
-      "reason": "unsupported Spine data: Spine 4.0.33 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: atlas lacks region(s) the skeleton uses: amy_bg_yun_a, amy_bg_yun_b"
     },
     {
       "event": "e20230809-photo",
@@ -641,103 +353,61 @@
       "event": "e20230922neuvillette",
       "set": "1-1",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: 1-1.png"
     },
     {
       "event": "e20230922neuvillette",
       "set": "1-2",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) in, loop keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: 1-2.png"
     },
     {
       "event": "e20230922neuvillette",
       "set": "1-3",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: 1-3.png"
     },
     {
       "event": "e20230922neuvillette",
       "set": "1-4",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: 1-4.png"
     },
     {
       "event": "e20230922neuvillette",
       "set": "2-1",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) loop keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: 2-1.png"
     },
     {
       "event": "e20230922neuvillette",
       "set": "2-2",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: 2-2.png"
     },
     {
       "event": "e20230922neuvillette",
       "set": "2-3",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: 2-3.png"
     },
     {
       "event": "e20230922neuvillette",
       "set": "3-1",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) titong, xiaohonghua keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: 3-1.png"
     },
     {
       "event": "e20230922neuvillette",
       "set": "beizi",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20230922neuvillette",
-      "set": "huapen",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: beizi.png"
     },
     {
       "event": "e20230922neuvillette",
       "set": "KV",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20230922neuvillette",
-      "set": "mlxc",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) loop, loop2, momotou keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20230922neuvillette",
-      "set": "mlxz",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) loop2, momotou, run1 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20230922neuvillette",
-      "set": null,
-      "spineVersion": null,
-      "reason": "event has no importable set"
-    },
-    {
-      "event": "e20230922neuvillette",
-      "set": "nwlt",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) angry, heshui, heshuiloop, hetong, hetongloop, loop, loop2, momotou, momotou2, rain, trust, walk, walk2, wunai, wunaiin, zhongshu, zhongshuloop keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20230922neuvillette",
-      "set": "suo",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20230922neuvillette",
-      "set": "zhuozi",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: KV_2.png"
     },
     {
       "event": "e20230928review",
@@ -759,285 +429,45 @@
     },
     {
       "event": "e20231012wriothesley",
-      "set": "lionc",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) loop keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20231012wriothesley",
       "set": "lionkv",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "lionz",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_举手in, 动作_举手out, 动作_举手看文件in, 动作_举手看文件loop, 动作_举手看文件out, 动作_扶额in, 动作_扶额out, 动作_抱胸in, 动作_抱胸loop, 动作_抱胸out, 动作_摸领带in, 动作_摸领带loop, 动作_摸领带out, 表情_叹气, 表情_开心嘴, 表情_开心嘴2, 表情_开心眼, 表情_思考, 表情_扑克脸, 表情_放松, 表情_无奈, 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: lionkv_2.png"
     },
     {
       "event": "e20231012wriothesley",
       "set": "miaobiao",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "mlx",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) loop keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "npcbsw",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "npcckd",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "npccls",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "npcdhq",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "npcfk",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "npcnt",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "npcpxk",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "npczy",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": null,
-      "spineVersion": null,
-      "reason": "event has no importable set"
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "shui",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "tc1",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "tc2",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "ymb",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231012wriothesley",
-      "set": "yz",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: miaobiao.png"
     },
     {
       "event": "e20231220sanxingdui",
       "set": "_mismatch",
       "spineVersion": null,
       "reason": "extractor `_mismatch` bucket (files that matched no atlas)"
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "game_a",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "game_b",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "game_c",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "game_d",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "game_taiyang",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "game_yun",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
     },
     {
       "event": "e20231220sanxingdui",
       "set": "index_dengguan",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "index_niao",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: atlas lacks region(s) the skeleton uses: game_shu_d"
     },
     {
       "event": "e20231220sanxingdui",
       "set": "index_zhongli",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "intro_npc_c",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "intro_npc_teizhui",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "intro_zhongli",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "loading_yun",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "menu_bg_yun",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "menu_book_niao",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "menu_book_yun_a",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "menu_shuzi_a",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_zhongli_2.png"
     },
     {
       "event": "e20231220sanxingdui",
       "set": "menu_shuzi_b",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "menu_zhongli",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": null,
-      "spineVersion": null,
-      "reason": "event has no importable set"
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "tujian_images_a",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "tujian_images_b",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "tujian_images_c",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "tujian_images_d",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: atlas lacks region(s) the skeleton uses: g"
     },
     {
       "event": "e20231220sanxingdui",
       "set": "tujian_naio",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "tujian_taiyang",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20231220sanxingdui",
-      "set": "tujian_yun",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: tujian_naio.png"
     },
     {
       "event": "e20240126xianyun-yzdnly",
@@ -1047,87 +477,33 @@
     },
     {
       "event": "e20240126xianyun-yzdnly",
-      "set": "bszm",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240126xianyun-yzdnly",
-      "set": "cmbsxr",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240126xianyun-yzdnly",
-      "set": "guo",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240126xianyun-yzdnly",
-      "set": "huaquan",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) in keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240126xianyun-yzdnly",
-      "set": "juanzhou",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240126xianyun-yzdnly",
-      "set": "loading_niao",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) loop keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240126xianyun-yzdnly",
-      "set": "loading_quan",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240126xianyun-yzdnly",
       "set": "loading_yuexian1",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: loading_yuexian1_2.png"
     },
     {
       "event": "e20240126xianyun-yzdnly",
       "set": "lxts",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: lxts.png"
     },
     {
       "event": "e20240126xianyun-yzdnly",
       "set": "qianjing",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240126xianyun-yzdnly",
-      "set": "shanzhanwei",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240126xianyun-yzdnly",
-      "set": "shouzhi",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: qianjing_2.png, qianjing_3.png"
     },
     {
       "event": "e20240126xianyun-yzdnly",
       "set": "tc",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: tc_2.png"
     },
     {
       "event": "e20240126xianyun-yzdnly",
       "set": "xianyun",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) eye, 一阶段loop, 一阶段思考, 一阶段推眼镜, 三阶段loop, 三阶段思考, 三阶段推眼镜, 二阶段loop, 二阶段分享前思考, 二阶段分享前推眼镜, 二阶段敲打 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: xianyun_2.png"
     },
     {
       "event": "e20240126xianyun-yzdnly",
@@ -1142,12 +518,6 @@
       "reason": "incomplete: texture page(s) missing: XianYun_KV_06_Background_2.png, XianYun_KV_06_Background_3.png"
     },
     {
-      "event": "e20240126xianyun-yzdnly",
-      "set": "xrzm",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
       "event": "e20240208lantern-vc7vnh",
       "set": "_mismatch",
       "spineVersion": null,
@@ -1157,7 +527,7 @@
       "event": "e20240208lantern-vc7vnh",
       "set": "g_kv_jiaming",
       "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) loop keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: g_kv_jiaming_2.png, g_kv_jiaming_3.png"
     },
     {
       "event": "e20240208lantern-vc7vnh",
@@ -1173,81 +543,15 @@
     },
     {
       "event": "e20240208lantern-vc7vnh",
-      "set": "g_kv_shiling",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
       "set": "g_kv_yanzi",
       "spineVersion": "4.2.09-beta",
       "reason": "incomplete: texture page(s) missing: g_kv_yanzi.png"
     },
     {
       "event": "e20240208lantern-vc7vnh",
-      "set": "game_1_option_1_emoji",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "game_1_option_3_emoji",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "game_1_option_A",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "game_1_option_B",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "game_1_option_C",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "game_2_option_2_emoji",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "game_2_option_3_emoji",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "game_3_option_3_emoji",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
       "set": "game_4_option_1_emoji",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "game_4_option_2_emoji",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "game_4_option_3_emoji",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: game_4_option_1_emoji.png"
     },
     {
       "event": "e20240208lantern-vc7vnh",
@@ -1260,24 +564,6 @@
       "set": "loading_C_cloud_a",
       "spineVersion": "4.2.09-beta",
       "reason": "incomplete: atlas lacks region(s) the skeleton uses: g_kv_Ayun_a"
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "tujian_b_1",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "tujian_b_2",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240208lantern-vc7vnh",
-      "set": "tujian_b_3",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) in keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
     },
     {
       "event": "e20240208lantern-vc7vnh",
@@ -1311,24 +597,6 @@
     },
     {
       "event": "e20240308chiori-cuesme",
-      "set": "Task_LXZ_boy",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 1stand_weixiao keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240308chiori-cuesme",
-      "set": "Task_LXZ_girl",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 1stand_weixiao keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240308chiori-cuesme",
-      "set": "Task_pass",
-      "spineVersion": "4.0-from-4.1-from-4.2.27-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.27-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 0_stay, 1_in, 2_line_in_1, 2_line_in_2, 2_line_in_3, 3_cut_1, 3_cut_2, 3_cut_3 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240308chiori-cuesme",
       "set": "TRAN",
       "spineVersion": "4.1-from-4.2.24-beta",
       "reason": "incomplete: texture page(s) missing: TRAN_2.png"
@@ -1338,12 +606,6 @@
       "set": "_mismatch",
       "spineVersion": null,
       "reason": "extractor `_mismatch` bucket (files that matched no atlas)"
-    },
-    {
-      "event": "e20240316discovery",
-      "set": "bird",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
     },
     {
       "event": "e20240316discovery",
@@ -1383,12 +645,6 @@
     },
     {
       "event": "e20240316discovery",
-      "set": "fox",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240316discovery",
       "set": "jokul_bohe_c",
       "spineVersion": "4.2.26-beta",
       "reason": "incomplete: texture page(s) missing: jokul_bohe_c.png"
@@ -1409,7 +665,7 @@
       "event": "e20240316discovery",
       "set": "jokul_fox",
       "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: jokul_fox.png"
     },
     {
       "event": "e20240316discovery",
@@ -1443,27 +699,15 @@
     },
     {
       "event": "e20240316discovery",
-      "set": "jokul_you_a",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240316discovery",
-      "set": "jokul_you_b",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240316discovery",
       "set": "kawei",
       "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) animation, animation_loop, style keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: kawei_2.png"
     },
     {
       "event": "e20240316discovery",
       "set": "loading_fox",
       "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to fox in the same event"
     },
     {
       "event": "e20240316discovery",
@@ -1568,54 +812,6 @@
       "reason": "incomplete: atlas lacks region(s) the skeleton uses: 图层 2, 图层 3, 图层 5"
     },
     {
-      "event": "e20240316discovery",
-      "set": "plants_left_b",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240316discovery",
-      "set": "plants_m_left",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240316discovery",
-      "set": "plants_m_right",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240316discovery",
-      "set": "plants_right_a",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240316discovery",
-      "set": "plants_right_b",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240316discovery",
-      "set": "qj_tree_a",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240316discovery",
-      "set": "tree_left_a",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240316discovery",
-      "set": "tree_right_a",
-      "spineVersion": "4.0-from-4.2.09-beta",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.2.09-beta JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
       "event": "e20240419arlecchino-vn0wpz",
       "set": "_mismatch",
       "spineVersion": null,
@@ -1623,81 +819,21 @@
     },
     {
       "event": "e20240419arlecchino-vn0wpz",
-      "set": "kv_out_fire_left",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "kv_out_fire_right",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "Loading",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "map_dw_gezi",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) fly, 逃跑, 逃跑2 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
       "set": "map1_1_蜡烛",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) loop2 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: map1_1_蜡烛.png"
     },
     {
       "event": "e20240419arlecchino-vn0wpz",
       "set": "map2_2_欧式窗_乌鸦",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) wuwuya, wuya keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "map2_5_cl",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) mao keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "p12",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "p3",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "p45",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "pangzi",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) in, loop, 惊讶, 疑惑, 走路 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "puren",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: map2_2_欧式窗_乌鸦.png"
     },
     {
       "event": "e20240419arlecchino-vn0wpz",
       "set": "sc_end_a_bubble",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: sc_end_a_bubble.png"
     },
     {
       "event": "e20240419arlecchino-vn0wpz",
@@ -1706,616 +842,172 @@
       "reason": "incomplete: texture page(s) missing: sc_end_a_character_2.png"
     },
     {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "sc_x_fire",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "sc_x_lizi_a",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "sc_x_x",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240419arlecchino-vn0wpz",
-      "set": "shouzi",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) loop, 入场1, 入场2, 害怕loop, 开门, 惊讶1, 惊讶2, 点火, 点火2, 点火3, 站切走, 走切站, 走切站2, 踩到液体, 蹲下摸索in, 蹲下摸索loop, 蹲下摸索out keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
       "event": "e20240429business-ad4okq",
       "set": "_mismatch",
       "spineVersion": null,
       "reason": "extractor `_mismatch` bucket (files that matched no atlas)"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "adjunct",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "adjunct_02",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "base_1",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "base_1_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "condiment_mask_click",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "game_beizi",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to adjunct in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "game_beizi_02",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "game_boom",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to game_beizi in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "game_boom_02",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke01",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心, 动作_开心in, 动作_生气, 动作_生气in, 表情_开心 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke01_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心, 动作_开心in, 动作_生气, 动作_生气in, 表情_开心 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心in, 动作_待机, 动作_生气in, 动作_走路, 表情_开心, 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke02_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心in, 动作_待机, 动作_生气in, 动作_走路, 表情_开心, 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke03",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心, 动作_开心in, 动作_开心out, 动作_生气in, 动作_生气out keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke03_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心, 动作_开心in, 动作_开心out, 动作_生气in, 动作_生气out keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke04",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_生气, 动作_生气in, 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke04_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_生气, 动作_生气in, 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke05",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心in, 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke05_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心in, 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke06",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心in keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke06_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心in keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke07",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心in, 表情_开心 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke07_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心in, 表情_开心 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke08",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke08_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke09",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心2走路, 动作_开心in, 动作_待机in, 动作_生气in, 动作_走路, 表情_开心 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke09_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心2走路, 动作_开心in, 动作_待机in, 动作_生气in, 动作_走路, 表情_开心 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke11",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心2走路, 动作_待机in, 动作_生气in, 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke11_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心2走路, 动作_待机in, 动作_生气in, 表情_生气 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke12",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心in, 动作_待机2走路, 动作_待机in, 动作_生气in keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "guke12_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_开心in, 动作_待机2走路, 动作_待机in, 动作_生气in keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_bg_hua_l",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_bg_hua_l_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to game_boom in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_bg_hua_l_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_bg_hua_r",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_bg_hua_r_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to index_bg_hua_l_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_bg_hua_r_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_btn_mouseover",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to index_bg_hua_r_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_btn_mouseover_02",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to index_btn_mouseover in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_dm_cao",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_dm_cao.png"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_dm_cao_02",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_dm_cao.png"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_hudie",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: index_hudie.png"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_hudie_02",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_kong",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 表情_开心, 表情_思考 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_kong_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 表情_开心, 表情_思考 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: texture page(s) missing: index_hudie.png"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_kong_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 表情_开心, 表情_思考 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_niao",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_niao_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to index_kong_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_niao_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_paimen",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_paimen_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_qiqiu_l",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_qiqiu_l_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to index_niao_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_qiqiu_l_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_qiqiu_r",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_qiqiu_r_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to index_qiqiu_l_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_qiqiu_r_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_shu",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to index_qiqiu_r_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_shu_02",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_ying",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_招揽, 表情_开心, 表情_思考 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "index_ying_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_招揽, 表情_开心, 表情_思考 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "duplicate: byte-identical to index_shu in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "index_ying_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 动作_招揽, 表情_开心, 表情_思考 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_huatang_l",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_huatang_l_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to index_ying_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "loading_huatang_l_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_huatang_r",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_huatang_r_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to loading_huatang_l_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "loading_huatang_r_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_peimen",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_peimen_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to loading_huatang_r_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "loading_peimen_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_qian_hua",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_qian_hua_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to loading_peimen_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "loading_qian_hua_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_shu_l",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_shu_l_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to loading_qian_hua_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "loading_shu_l_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_shu_r",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_shu_r_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to loading_shu_l_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "loading_shu_r_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_tree",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to loading_shu_r_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "loading_tree_02",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_user",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_user_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to loading_tree in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "loading_user_03",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "loading_yun",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to loading_user_02 in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "loading_yun_02",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "special_material_11",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "special_material_11_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "special_material_12",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "special_material_12_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "special_material_13",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "special_material_13_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "special_material_14",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240429business-ad4okq",
-      "set": "special_material_14_02",
-      "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "duplicate: byte-identical to loading_yun in the same event"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "xingxing",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: xingxing.png"
     },
     {
       "event": "e20240429business-ad4okq",
       "set": "xingxing_02",
       "spineVersion": "4.0-from-4.1.24",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.24 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: xingxing.png"
     },
     {
       "event": "e20240531clorinde-5k96dd",
@@ -2325,123 +1017,15 @@
     },
     {
       "event": "e20240531clorinde-5k96dd",
-      "set": "a_bg_yun",
-      "spineVersion": "4.0-from-4.1-from-4.2.20",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.20 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "a_end_photo",
-      "spineVersion": "4.0-from-4.1-from-4.2.20",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.20 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "b_end_photo",
-      "spineVersion": "4.0-from-4.1-from-4.2.20",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.20 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "c_end_photo",
-      "spineVersion": "4.0-from-4.1-from-4.2.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "gou",
-      "spineVersion": "4.0-from-4.1-from-4.2.20",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.20 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "haiou",
-      "spineVersion": "4.0-from-4.1-from-4.2.22",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.22 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 鸟1吃朝右飞, 鸟1吃朝左飞 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
       "set": "klld",
       "spineVersion": "4.0-from-4.1-from-4.2.26",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.26 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) eye, loop, walk2, walk3, 丢薯条(丢空)2, 拿气球 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: atlas lacks region(s) the skeleton uses: 组 502"
     },
     {
       "event": "e20240531clorinde-5k96dd",
       "set": "klld_tx",
       "spineVersion": "4.0-from-4.1-from-4.2.26",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.26 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) eye, loading_loop2, loading_loop3, loading_loop4, loop, walk2, walk3, walk5, 丢薯条(丢空), 丢薯条(丢空)2, 丢薯条(吃掉), 拍手, 拿气球, 摆摆手, 撩头发 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "klldzuo",
-      "spineVersion": "4.0-from-4.1-from-4.2.20",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.20 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) eye, 吃马卡龙, 喝咖啡, 喝咖啡loop, 喝枫达, 挥手 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "main_keluolinde",
-      "spineVersion": "4.0-from-4.1-from-4.2.22",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.22 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) in keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "nanjizhe",
-      "spineVersion": "4.0-from-4.1-from-4.2.20",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.20 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "ngkxc",
-      "spineVersion": "4.0-from-4.1-from-4.2.20",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.20 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "nwlt",
-      "spineVersion": "4.0-from-4.1-from-4.2.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) angry, heshui, heshuiloop, hetong, loop, loop2, rain, trust, walk, wunai, wunaiin keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "nwlt_ts",
-      "spineVersion": "4.0-from-4.1-from-4.2.26",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.26 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) angry, heshui, heshuiloop, hetong, loop, loop2, sikao, trust, walk, wunai, wunaiin keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "nwyxr",
-      "spineVersion": "4.0-from-4.1-from-4.2.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) eye, loop, loop严肃, 交互, 思考, 思考严肃, 打蛋清, 研磨, 礼物, 礼物loop, 端盘, 糖罐, 糖罐2, 裱花 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "nwyxr_tx",
-      "spineVersion": "4.0-from-4.1-from-4.2.26",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.26 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) eye, loop, loop严肃, 交互, 思考, 思考严肃, 打蛋清, 研磨, 礼物, 礼物loop, 端盘, 糖罐, 裱花 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "nyk",
-      "spineVersion": "4.0-from-4.1-from-4.2.26",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.26 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) 惊吓 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "xld",
-      "spineVersion": "4.0-from-4.1-from-4.2.26",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.26 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) eye, loop, loop2, loop3, loop严肃, loop拍照, loop拍照2, 思考 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "xld_tx",
-      "spineVersion": "4.0-from-4.1-from-4.2.26",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.26 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) eye, loop, loop严肃, loop拍照, 思考 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
-    },
-    {
-      "event": "e20240531clorinde-5k96dd",
-      "set": "xnh",
-      "spineVersion": "4.0-from-4.1-from-4.2.25",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.25 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ).; animation(s) eye, loop, na, na2, na2_203 keep deform timelines in the pre-4.1 \"deform\" section, which the 4.2 reader ignores"
+      "reason": "incomplete: atlas lacks region(s) the skeleton uses: 下弯嘴角, 抱臂上臂1, 抱臂上臂2, 抱臂小臂1, 抱臂小臂2, 拍手上臂1, 拍手上臂2, 拍手小臂1 (+6)"
     },
     {
       "event": "e20240620sigewinne-ktlz9u",
@@ -2466,18 +1050,6 @@
       "set": "main_yu_c",
       "spineVersion": "4.2.20",
       "reason": "incomplete: texture page(s) missing: main_yu_c.png"
-    },
-    {
-      "event": "e20240620sigewinne-ktlz9u",
-      "set": "xhy",
-      "spineVersion": "4.0-from-4.1-from-4.2.26",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.26 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
-    },
-    {
-      "event": "e20240620sigewinne-ktlz9u",
-      "set": "yuqun",
-      "spineVersion": "4.0-from-4.1-from-4.2.26",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1-from-4.2.26 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
     },
     {
       "event": "e20240620sigewinne-ktlz9u",
@@ -2796,12 +1368,6 @@
       "set": "_mismatch",
       "spineVersion": null,
       "reason": "extractor `_mismatch` bucket (files that matched no atlas)"
-    },
-    {
-      "event": "e20240928review-k6pzqq",
-      "set": "end_box_guang",
-      "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
     },
     {
       "event": "e20240928review-k6pzqq",
@@ -3641,7 +2207,7 @@
       "event": "e20251203ugc-0315w9",
       "set": "c_yun_d",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: c_yun_d.png"
     },
     {
       "event": "e20251203ugc-0315w9",
@@ -3653,7 +2219,7 @@
       "event": "e20251203ugc-0315w9",
       "set": "mainbg_tree_02",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: atlas lacks region(s) the skeleton uses: c_yun_d"
     },
     {
       "event": "e20251203ugc-0315w9",
@@ -3678,12 +2244,6 @@
       "set": "_mismatch",
       "spineVersion": null,
       "reason": "extractor `_mismatch` bucket (files that matched no atlas)"
-    },
-    {
-      "event": "e20251231reserve-ygor75",
-      "set": "DEFAULT_SPINE",
-      "spineVersion": "4.0.19",
-      "reason": "unsupported Spine data: Spine 4.0.19 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
     },
     {
       "event": "e20251231reserve-ygor75",
@@ -3719,7 +2279,7 @@
       "event": "e20260114invite-kst075",
       "set": "c_yun_d",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: c_yun_d.png"
     },
     {
       "event": "e20260114invite-kst075",
@@ -3749,7 +2309,7 @@
       "event": "e20260114invite-kst075",
       "set": "gc_flowers_b",
       "spineVersion": "4.0-from-4.1.23",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.23 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: atlas lacks region(s) the skeleton uses: c_yun_d"
     },
     {
       "event": "e20260114invite-kst075",
@@ -3803,13 +2363,13 @@
       "event": "e20260114invite-kst075",
       "set": "main_Dehya",
       "spineVersion": "4.0-from-4.1.19",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.19 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: main_Dehya_2.png"
     },
     {
       "event": "e20260114invite-kst075",
       "set": "main_Dehya_02",
       "spineVersion": "4.0-from-4.1.19",
-      "reason": "unsupported Spine data: Spine 4.0-from-4.1.19 JSON (format 4.0) is not supported; supported formats: 4.1, 4.2. Spine 4.2 cannot read this layout (bone/constraint/deform keys differ)."
+      "reason": "incomplete: texture page(s) missing: main_Dehya_2.png"
     },
     {
       "event": "e20260114invite-kst075",
