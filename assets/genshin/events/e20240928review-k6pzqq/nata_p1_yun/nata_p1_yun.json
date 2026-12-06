@@ -1,0 +1,127 @@
+{
+  "skeleton": {
+    "hash": "RyWY/03ZXYU",
+    "spine": "4.2.33",
+    "x": -474,
+    "y": -109.5,
+    "width": 948,
+    "height": 219
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "b",
+      "parent": "root",
+      "x": -354.49,
+      "y": -50.25
+    },
+    {
+      "name": "a",
+      "parent": "root",
+      "x": 233.02,
+      "y": -8.9
+    }
+  ],
+  "slots": [
+    {
+      "name": "a",
+      "bone": "a",
+      "attachment": "a"
+    },
+    {
+      "name": "b",
+      "bone": "b",
+      "attachment": "b"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "a": {
+          "a": {
+            "x": -38.52,
+            "y": 8.9,
+            "width": 559,
+            "height": 219
+          }
+        },
+        "b": {
+          "b": {
+            "x": -21.01,
+            "y": 5.25,
+            "width": 197,
+            "height": 61
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  },
+  "extra": {
+    "b": {
+      "rootBoneName": "b",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 15,
+          "moveXAmp": 20,
+          "moveXOctaves": 0,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveYFreq": 5,
+          "moveYAmp": 5,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "a": {
+      "rootBoneName": "a",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 15,
+          "moveXAmp": 20,
+          "moveXOctaves": 0,
+          "moveXDelay": -5.542585077430493,
+          "moveXCenter": 0,
+          "moveYFreq": 5,
+          "moveYAmp": 5,
+          "moveYOctaves": 0,
+          "moveYDelay": -3.291878439889326,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -3.7099095226137178,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

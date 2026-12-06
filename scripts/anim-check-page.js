@@ -12,8 +12,12 @@
     return new rt.SkeletonJson(new rt.AtlasAttachmentLoader(atlas)).readSkeletonData(raw);
   }
 
+  // Skin the viewer shows (Genshin models often keep their art in a named skin).
+  let skinName = null;
+
   function makeRig(rt, data, animName) {
     const skeleton = new rt.Skeleton(data);
+    if (skinName && skinName !== 'default') skeleton.setSkinByName(skinName);
     const state = new rt.AnimationState(new rt.AnimationStateData(data));
     const entry = state.setAnimation(0, animName, true);
     return { rt, skeleton, state, entry };
@@ -44,10 +48,13 @@
     if (a.bones.length !== b.bones.length || a.slots.length !== b.slots.length) {
       return { maxMat: Infinity, maxPos: Infinity, worstBone: 'bone/slot count differs', attMismatch: Infinity, maxDeform: Infinity, maxColor: Infinity, orderMismatch: true };
     }
+    // NaN on both sides (degenerate data both runtimes compute the same way) is a match;
+    // NaN on one side only stays a mismatch (NaN -> Infinity below).
+    const d = (u, w) => (Number.isNaN(u) && Number.isNaN(w) ? 0 : Math.abs(u - w));
     for (let i = 0; i < a.bones.length; i++) {
       const x = a.bones[i], y = b.bones[i];
-      const m = Math.max(...[0, 1, 2, 3].map((k) => Math.abs(x[k] - y[k])));
-      const p = Math.hypot(x[4] - y[4], x[5] - y[5]);
+      const m = Math.max(...[0, 1, 2, 3].map((k) => d(x[k], y[k])));
+      const p = Math.hypot(d(x[4], y[4]), d(x[5], y[5]));
       if (!(m <= maxMat)) maxMat = Number.isNaN(m) ? Infinity : m;
       if (!(p <= maxPos)) { maxPos = Number.isNaN(p) ? Infinity : p; worstBone = skel.bones[i].data.name; }
     }
@@ -56,7 +63,10 @@
       if (x.att !== y.att || x.seq !== y.seq) attMismatch++;
       for (let k = 0; k < 4; k++) maxColor = Math.max(maxColor, Math.abs(x.color[k] - y.color[k]));
       const n = Math.max(x.deform.length, y.deform.length);
-      for (let k = 0; k < n; k++) maxDeform = Math.max(maxDeform, Math.abs((x.deform[k] || 0) - (y.deform[k] || 0)));
+      for (let k = 0; k < n; k++) {
+        const dv = d(x.deform[k] === undefined ? 0 : x.deform[k], y.deform[k] === undefined ? 0 : y.deform[k]);
+        maxDeform = Math.max(maxDeform, Number.isNaN(dv) ? Infinity : dv);
+      }
     }
     const orderMismatch = a.order.join() !== b.order.join();
     return { maxMat, maxPos, worstBone, attMismatch, maxDeform, maxColor, orderMismatch };
@@ -105,12 +115,14 @@
       // The live skeleton has already run frames with Physics.update, and physics constraints
       // keep simulation state that Physics.pose still applies; the reference rigs start fresh.
       this.live = app.skeleton;
+      skinName = app.skeleton.skin ? app.skeleton.skin.name : null;
       this.viewer = makeRig(spine, app.skeleton.data, animName);
       this.officialData = loadData(O, raw, atlasText);
       this.official = makeRig(O, this.officialData, animName);
       this.unpatched = makeRig(spine, loadData(spine, raw, atlasText), animName);
       return {
         officialRuntime: officialSpine.runtime || 'zzz-4.2',
+        skin: skinName,
         animName, duration, dataVersion: parsed.skeleton && parsed.skeleton.spine, legacyBones,
         requestedAnimation: app.character.animation,
         animations: app.skeleton.data.animations.map((a) => [a.name, a.duration]),

@@ -1,0 +1,15 @@
+xumi_icon_kelai.webp
+size:605,295
+filter:Linear,Linear
+scale:0.25
+a
+bounds:309,4,291,279
+offsets:7,7,305,293
+rotate:90
+bg
+bounds:0,0,307,295
+offsets:7,7,321,309
+zui
+bounds:590,273,22,15
+offsets:7,7,36,29
+rotate:90

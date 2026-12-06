@@ -1,0 +1,604 @@
+{
+  "skeleton": {
+    "hash": "8kr5N51zBe4",
+    "spine": "4.2.33",
+    "x": -974.5,
+    "y": -585.5,
+    "width": 1243.96,
+    "height": 463.49
+  },
+  "bones": [
+    {
+      "name": "root"
+    }
+  ],
+  "slots": [
+    {
+      "name": "mengde_p6_yun_a",
+      "bone": "root",
+      "attachment": "mengde_p6_yun_g"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "mengde_p6_yun_a": {
+          "mengde_p6_yun_a": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.42443,
+              0,
+              0.91631,
+              0.39485,
+              1,
+              1,
+              0.67379,
+              1,
+              0.23997,
+              0.42335,
+              0,
+              0.11934,
+              0.11017
+            ],
+            "triangles": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0,
+              2,
+              6,
+              5,
+              2,
+              5,
+              3,
+              2,
+              0,
+              6
+            ],
+            "vertices": [
+              -267.5,
+              18.74,
+              -267.5,
+              -103.25,
+              -56.25,
+              -124,
+              267.5,
+              -43.1,
+              267.5,
+              64.49,
+              -41.01,
+              124,
+              -203.66,
+              96.68
+            ],
+            "hull": 7
+          },
+          "mengde_p6_yun_b": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0,
+              0,
+              1,
+              0.35542,
+              1,
+              1,
+              0.53998,
+              1,
+              0.22303,
+              0.46172,
+              0.19422,
+              0.25239,
+              0
+            ],
+            "triangles": [
+              5,
+              4,
+              3,
+              1,
+              0,
+              6,
+              2,
+              1,
+              6,
+              5,
+              2,
+              6,
+              2,
+              5,
+              3
+            ],
+            "vertices": [
+              -259,
+              147,
+              -259,
+              -147,
+              -74.89,
+              -147,
+              259,
+              -11.76,
+              259,
+              81.43,
+              -19.83,
+              89.9,
+              -128.26,
+              147
+            ],
+            "hull": 7
+          },
+          "mengde_p6_yun_c": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.52895,
+              0.23953,
+              0,
+              0.59992,
+              0,
+              1,
+              0.27979,
+              1,
+              0.63741,
+              0.54393,
+              0.97743,
+              0,
+              1
+            ],
+            "triangles": [
+              2,
+              3,
+              4,
+              5,
+              1,
+              2,
+              5,
+              2,
+              4,
+              0,
+              1,
+              5,
+              6,
+              0,
+              5
+            ],
+            "vertices": [
+              -295,
+              -8.37,
+              -153.67,
+              144.5,
+              58.96,
+              144.5,
+              295,
+              63.64,
+              295,
+              -39.71,
+              25.92,
+              -137.98,
+              -295,
+              -144.5
+            ],
+            "hull": 7
+          },
+          "mengde_p6_yun_d": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.53803,
+              0.30445,
+              0,
+              0.84883,
+              0,
+              1,
+              0.33395,
+              1,
+              0.74981,
+              0.74885,
+              1,
+              0,
+              1
+            ],
+            "triangles": [
+              5,
+              2,
+              3,
+              5,
+              6,
+              0,
+              5,
+              1,
+              2,
+              4,
+              5,
+              3,
+              5,
+              0,
+              1
+            ],
+            "vertices": [
+              -152.5,
+              -8.37,
+              -59.64,
+              110,
+              106.39,
+              110,
+              152.5,
+              36.53,
+              152.5,
+              -54.96,
+              75.9,
+              -110,
+              -152.5,
+              -110
+            ],
+            "hull": 7
+          },
+          "mengde_p6_yun_e": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.72025,
+              0.28331,
+              0.23245,
+              0.64403,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "triangles": [
+              5,
+              0,
+              1,
+              2,
+              3,
+              4,
+              1,
+              2,
+              4,
+              5,
+              1,
+              4
+            ],
+            "vertices": [
+              -337,
+              -107.48,
+              -146.05,
+              130.56,
+              97.08,
+              244,
+              337,
+              244,
+              337,
+              -244,
+              -337,
+              -244
+            ],
+            "hull": 6
+          },
+          "mengde_p6_yun_f": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.61691,
+              0.48696,
+              0,
+              0.7191,
+              0,
+              1,
+              0.31076,
+              1,
+              0.58336,
+              0.52361,
+              1,
+              0.01655,
+              1
+            ],
+            "triangles": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              0,
+              5,
+              1,
+              2,
+              5,
+              2,
+              4,
+              5,
+              0,
+              1
+            ],
+            "vertices": [
+              -208,
+              -23.61,
+              -5.43,
+              101,
+              91.15,
+              101,
+              208,
+              38.23,
+              208,
+              -16.84,
+              9.82,
+              -101,
+              -201.11,
+              -101
+            ],
+            "hull": 7
+          },
+          "mengde_p6_yun_g": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.60419,
+              0,
+              1,
+              0.63826,
+              1,
+              0.5819,
+              0.81816,
+              0.27286,
+              0.72751
+            ],
+            "triangles": [
+              1,
+              0,
+              4,
+              4,
+              3,
+              2,
+              1,
+              4,
+              2
+            ],
+            "vertices": [
+              -974.5,
+              -122.01,
+              -974.5,
+              -585.5,
+              269.46,
+              -585.5,
+              159.61,
+              -372.56,
+              -442.7,
+              -266.41
+            ],
+            "hull": 5
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "a": {
+      "slots": {
+        "mengde_p6_yun_a": {
+          "attachment": [
+            {
+              "name": "mengde_p6_yun_a"
+            }
+          ]
+        }
+      }
+    },
+    "b": {
+      "slots": {
+        "mengde_p6_yun_a": {
+          "attachment": [
+            {
+              "name": "mengde_p6_yun_b"
+            }
+          ]
+        }
+      }
+    },
+    "c": {
+      "slots": {
+        "mengde_p6_yun_a": {
+          "attachment": [
+            {
+              "name": "mengde_p6_yun_c"
+            }
+          ]
+        }
+      }
+    },
+    "d": {
+      "slots": {
+        "mengde_p6_yun_a": {
+          "attachment": [
+            {
+              "name": "mengde_p6_yun_d"
+            }
+          ]
+        }
+      }
+    },
+    "e": {
+      "slots": {
+        "mengde_p6_yun_a": {
+          "attachment": [
+            {
+              "name": "mengde_p6_yun_e"
+            }
+          ]
+        }
+      }
+    },
+    "f": {
+      "slots": {
+        "mengde_p6_yun_a": {
+          "attachment": [
+            {
+              "name": "mengde_p6_yun_f"
+            }
+          ]
+        }
+      }
+    },
+    "g": {
+      "slots": {
+        "mengde_p6_yun_a": {
+          "attachment": [
+            {
+              "name": "mengde_p6_yun_g"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extra": {
+    "root": {
+      "rootBoneName": "root",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 20,
+          "moveXOctaves": 0,
+          "moveXDelay": 4.016911809896507,
+          "moveXCenter": 0,
+          "moveYFreq": 30,
+          "moveYAmp": 10,
+          "moveYOctaves": 0,
+          "moveYDelay": 5.002914950818708,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -2.4348998467112484,
+          "scaleXCenter": 0
+        },
+        "a": {
+          "name": "a",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 20,
+          "moveXOctaves": 0,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveYFreq": 30,
+          "moveYAmp": 10,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        },
+        "c": {
+          "name": "c",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 20,
+          "moveXOctaves": 0,
+          "moveXDelay": 2.1000042359539206,
+          "moveXCenter": 0,
+          "moveYFreq": 30,
+          "moveYAmp": 10,
+          "moveYOctaves": 0,
+          "moveYDelay": -2.3990401163281168,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -2.819613411476815,
+          "scaleXCenter": 0
+        },
+        "d": {
+          "name": "d",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 20,
+          "moveXOctaves": 0,
+          "moveXDelay": -0.023291324297763705,
+          "moveXCenter": 0,
+          "moveYFreq": 30,
+          "moveYAmp": 10,
+          "moveYOctaves": 0,
+          "moveYDelay": -5.0491420175870125,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -3.889536163380335,
+          "scaleXCenter": 0
+        },
+        "e": {
+          "name": "e",
+          "mode": 3,
+          "moveXFreq": 8,
+          "moveXAmp": 25,
+          "moveXOctaves": 0,
+          "moveXDelay": -0.892226770782755,
+          "moveXCenter": 0,
+          "moveYFreq": 25,
+          "moveYAmp": 15,
+          "moveYOctaves": 0,
+          "moveYDelay": -0.4357738084639721,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 3.8479887889936495,
+          "scaleXCenter": 0
+        },
+        "f": {
+          "name": "f",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 20,
+          "moveXOctaves": 0,
+          "moveXDelay": 2.158456657309407,
+          "moveXCenter": 0,
+          "moveYFreq": 30,
+          "moveYAmp": 10,
+          "moveYOctaves": 0,
+          "moveYDelay": 0.6755196692662084,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 5.72279693086406,
+          "scaleXCenter": 0
+        },
+        "g": {
+          "name": "g",
+          "mode": 3,
+          "moveXFreq": 8,
+          "moveXAmp": 25,
+          "moveXOctaves": 0,
+          "moveXDelay": -2.8323244320219274,
+          "moveXCenter": 0,
+          "moveYFreq": 25,
+          "moveYAmp": 15,
+          "moveYOctaves": 0,
+          "moveYDelay": 4.194504461881274,
+          "moveYCenter": 0,
+          "scaleXFreq": 8,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0.4564538326172687,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

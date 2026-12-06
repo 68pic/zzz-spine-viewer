@@ -1,0 +1,350 @@
+{
+  "skeleton": {
+    "hash": "S4w3PUIjzrY",
+    "spine": "4.2.33",
+    "x": -451.06,
+    "y": -166.32,
+    "width": 902.12,
+    "height": 332.63,
+    "images": "./yiyue_p4_yun/tex/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "a",
+      "parent": "root"
+    }
+  ],
+  "slots": [
+    {
+      "name": "yiyue_p4_yun_a",
+      "bone": "a",
+      "attachment": "yiyue_p4_yun_a"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "yiyue_p4_yun_a": {
+          "yiyue_p4_yun_a": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              451.06,
+              -55.92,
+              -422.99,
+              -166.32,
+              -451.06,
+              55.92,
+              422.99,
+              166.32
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 881,
+            "height": 224
+          },
+          "yiyue_p4_yun_b": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              447.41,
+              72.38,
+              -417.08,
+              -185.03,
+              -466.74,
+              -18.27,
+              397.75,
+              239.15
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 902,
+            "height": 174
+          },
+          "yiyue_p4_yun_c": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              482.02,
+              198.85,
+              -394.19,
+              -344.48,
+              -491.69,
+              -187.25,
+              384.53,
+              356.07
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 1031,
+            "height": 185
+          },
+          "yiyue_p4_yun_d": {
+            "type": "mesh",
+            "uvs": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              1,
+              3,
+              0
+            ],
+            "vertices": [
+              513.45,
+              -81.95,
+              -390.01,
+              -298.29,
+              -480.6,
+              80.02,
+              422.86,
+              296.35
+            ],
+            "hull": 4,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              0,
+              6
+            ],
+            "width": 929,
+            "height": 389
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "a": {
+      "slots": {
+        "yiyue_p4_yun_a": {
+          "attachment": [
+            {
+              "name": "yiyue_p4_yun_a"
+            }
+          ]
+        }
+      }
+    },
+    "b": {
+      "slots": {
+        "yiyue_p4_yun_a": {
+          "attachment": [
+            {
+              "name": "yiyue_p4_yun_b"
+            }
+          ]
+        }
+      }
+    },
+    "c": {
+      "slots": {
+        "yiyue_p4_yun_a": {
+          "attachment": [
+            {
+              "name": "yiyue_p4_yun_c"
+            }
+          ]
+        }
+      }
+    },
+    "d": {
+      "slots": {
+        "yiyue_p4_yun_a": {
+          "attachment": [
+            {
+              "name": "yiyue_p4_yun_d"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extra": {
+    "a": {
+      "rootBoneName": "a",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "a": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 15,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveYFreq": 8,
+          "moveYAmp": 10,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        },
+        "b": {
+          "name": "b",
+          "mode": 3,
+          "moveXFreq": 15,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": -2.6560491608153365,
+          "moveXCenter": 0,
+          "moveYFreq": 8,
+          "moveYAmp": 10,
+          "moveYOctaves": 0,
+          "moveYDelay": -4.696018274500347,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 6.118021836711682,
+          "scaleXCenter": 0
+        },
+        "c": {
+          "name": "c",
+          "mode": 3,
+          "moveXFreq": 15,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": -6.247577700246933,
+          "moveXCenter": 0,
+          "moveYFreq": 8,
+          "moveYAmp": 10,
+          "moveYOctaves": 0,
+          "moveYDelay": 3.639404394667759,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -5.969059794393711,
+          "scaleXCenter": 0
+        },
+        "d": {
+          "name": "d",
+          "mode": 3,
+          "moveXFreq": 15,
+          "moveXAmp": 15,
+          "moveXOctaves": 0,
+          "moveXDelay": 1.4971158548487822,
+          "moveXCenter": 0,
+          "moveYFreq": 8,
+          "moveYAmp": 10,
+          "moveYOctaves": 0,
+          "moveYDelay": -3.2487608553188325,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.05,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -0.22594442221873529,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

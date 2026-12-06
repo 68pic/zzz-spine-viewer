@@ -86,6 +86,10 @@ function fixture() {
     { slug: "e20240101alpha-x", en: "Alpha", ja: "アルファ", date: "2024-01-02", url: "https://example.invalid/a/index.html" },
     { slug: "e20240301beta-y", en: "Beta", date: "2024-03-01" },
   ]));
+  fs.writeFileSync(path.join(src, "event-names-ja.json"), JSON.stringify({
+    "e20240301beta-y": { ja: "ベータ", source: "https://example.invalid/ja" },
+    "e20240101alpha-x": { ja: "使われない", source: "x" }, // events.json `ja` wins
+  }));
   fs.writeFileSync(path.join(src, "characters.json"), JSON.stringify([
     { id: "hero", ja: "ヒーロー", en: "Hero", cn: "英雄", release_date: "2024-01-01", sets: [
       { event: "e20240301beta-y", set: "hero", label: "KV" },
@@ -115,6 +119,7 @@ test("event import: complete sets in, everything else listed with a reason", () 
   assert.equal(beta.models[0].skeleton, alpha.models[0].skeleton, "byte-identical set in another event shares the files");
   assert.equal(beta.models[0].sharedWith, "e20240101alpha-x/hero");
   assert.equal(beta.models[1].spineVersion, "4.1.24");
+  assert.deepEqual(beta.title, { en: "Beta", ja: "ベータ" }, "official Japanese name from event-names-ja.json");
 
   const skipped = JSON.parse(fs.readFileSync(path.join(root, "data", "genshin-skipped.json"), "utf8"));
   const reason = (set) => skipped.skipped.find((s) => s.set === set).reason;
@@ -132,7 +137,7 @@ test("event import: complete sets in, everything else listed with a reason", () 
     ["20240301-hero", "e20240301beta-y", "hero"],
     ["20240101-hero", "e20240101alpha-x", "hero"],
   ]);
-  assert.equal(hero.variants[0].label, "2024-03-01 Beta / KV");
+  assert.equal(hero.variants[0].label, "2024-03-01 ベータ / KV");
   assert.equal(beta.models[0].character, "hero");
   assert.ok(result.models === 4);
 

@@ -1,0 +1,1097 @@
+{
+  "skeleton": {
+    "hash": "63geQQddtMw",
+    "spine": "4.2.33",
+    "x": -111.69,
+    "y": -134.91,
+    "width": 233.06,
+    "height": 262.95
+  },
+  "bones": [
+    {
+      "name": "root",
+      "scaleX": 0.215,
+      "scaleY": 0.215
+    },
+    {
+      "name": "头",
+      "parent": "root",
+      "length": 372.43,
+      "rotation": 91.27,
+      "x": 82.63,
+      "y": -378.95
+    },
+    {
+      "name": "嘴",
+      "parent": "头",
+      "x": 127.05,
+      "y": -64.1
+    },
+    {
+      "name": "头2",
+      "parent": "头",
+      "x": 619.49,
+      "y": -6.65
+    },
+    {
+      "name": "图层 1",
+      "parent": "头",
+      "x": 585.19,
+      "y": 293.47,
+      "scaleX": 0.2695,
+      "scaleY": 0.2695
+    },
+    {
+      "name": "气a_b",
+      "parent": "头2",
+      "length": 115.89,
+      "rotation": -44.21,
+      "x": 157.82,
+      "y": -271.04,
+      "scaleX": 0.3319,
+      "scaleY": 0.3319
+    },
+    {
+      "name": "气a",
+      "parent": "头2",
+      "length": 196.62,
+      "rotation": 57.71,
+      "x": 53.06,
+      "y": 373.62,
+      "scaleX": 0.3529,
+      "scaleY": 0.3529
+    },
+    {
+      "name": "gb0000",
+      "parent": "root",
+      "x": 242.88,
+      "y": -357.5,
+      "scaleX": 1.2,
+      "scaleY": 1.2
+    }
+  ],
+  "slots": [
+    {
+      "name": "头_b",
+      "bone": "头",
+      "attachment": "头_b"
+    },
+    {
+      "name": "气b_b",
+      "bone": "气a",
+      "color": "ffffff00",
+      "attachment": "气b_b"
+    },
+    {
+      "name": "气a_b",
+      "bone": "气a_b",
+      "color": "ffffff00",
+      "attachment": "气a_b"
+    },
+    {
+      "name": "头",
+      "bone": "头",
+      "attachment": "头"
+    },
+    {
+      "name": "气b",
+      "bone": "气a_b",
+      "color": "ffffff00",
+      "attachment": "气b"
+    },
+    {
+      "name": "气a",
+      "bone": "气a",
+      "color": "ffffff00",
+      "attachment": "气a"
+    },
+    {
+      "name": "嘴",
+      "bone": "嘴"
+    },
+    {
+      "name": "表情a",
+      "bone": "头",
+      "attachment": "表情a"
+    },
+    {
+      "name": "图层 1",
+      "bone": "图层 1",
+      "color": "ffffff00",
+      "attachment": "图层 1"
+    },
+    {
+      "name": "gb0000",
+      "bone": "gb0000"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "gb0000": {
+          "gb/gb0000": {
+            "rotation": 91.27,
+            "width": 300,
+            "height": 300
+          },
+          "gb/gb0001": {
+            "x": -0.05,
+            "y": -1,
+            "width": 300,
+            "height": 300
+          },
+          "gb/gb0002": {
+            "x": -0.05,
+            "y": -1,
+            "width": 300,
+            "height": 300
+          },
+          "gb/gb0003": {
+            "x": -0.05,
+            "y": -1,
+            "width": 300,
+            "height": 300
+          },
+          "gb/gb0004": {
+            "x": -0.05,
+            "y": -1,
+            "width": 300,
+            "height": 300
+          },
+          "gb/gb0005": {
+            "x": -0.05,
+            "y": -1,
+            "width": 300,
+            "height": 300
+          },
+          "gb/gb0006": {
+            "x": -0.05,
+            "y": -1,
+            "width": 300,
+            "height": 300
+          }
+        },
+        "嘴": {
+          "嘴": {
+            "x": -4.98,
+            "y": 0.51,
+            "rotation": -91.27,
+            "width": 92,
+            "height": 48
+          }
+        },
+        "图层 1": {
+          "图层 1": {
+            "x": -3.63,
+            "y": -1.15,
+            "rotation": -91.27,
+            "width": 194,
+            "height": 217
+          }
+        },
+        "头": {
+          "头": {
+            "x": 364.19,
+            "y": 52.07,
+            "rotation": -91.27,
+            "width": 1018,
+            "height": 1157
+          }
+        },
+        "头_b": {
+          "头_b": {
+            "x": 364.19,
+            "y": 52.07,
+            "rotation": -91.27,
+            "width": 1084,
+            "height": 1223
+          }
+        },
+        "气a": {
+          "气a": {
+            "x": 172.93,
+            "y": -0.66,
+            "rotation": -148.98,
+            "width": 171,
+            "height": 165
+          }
+        },
+        "气a_b": {
+          "气a_b": {
+            "x": 154.29,
+            "y": -1.86,
+            "rotation": -47.06,
+            "width": 222,
+            "height": 223
+          }
+        },
+        "气b": {
+          "气b": {
+            "x": 154.29,
+            "y": -1.86,
+            "rotation": -47.06,
+            "width": 156,
+            "height": 157
+          }
+        },
+        "气b_b": {
+          "气b_b": {
+            "x": 172.93,
+            "y": -0.66,
+            "rotation": -148.98,
+            "width": 237,
+            "height": 231
+          }
+        },
+        "表情a": {
+          "表情a": {
+            "x": 238.39,
+            "y": -50.17,
+            "rotation": -91.27,
+            "width": 324,
+            "height": 260
+          },
+          "表情气": {
+            "x": 290.05,
+            "y": -43.81,
+            "rotation": -91.27,
+            "width": 385,
+            "height": 251
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "0": {
+      "slots": {
+        "图层 1": {
+          "attachment": [
+            {}
+          ]
+        },
+        "头": {
+          "attachment": [
+            {}
+          ]
+        },
+        "头_b": {
+          "attachment": [
+            {}
+          ]
+        },
+        "气a": {
+          "attachment": [
+            {}
+          ]
+        },
+        "气a_b": {
+          "attachment": [
+            {}
+          ]
+        },
+        "气b": {
+          "attachment": [
+            {}
+          ]
+        },
+        "气b_b": {
+          "attachment": [
+            {}
+          ]
+        },
+        "表情a": {
+          "attachment": [
+            {}
+          ]
+        }
+      }
+    },
+    "a": {
+      "bones": {
+        "头": {
+          "rotate": [
+            {
+              "value": 0.26,
+              "curve": [
+                0.368,
+                1,
+                0.734,
+                3.07
+              ]
+            },
+            {
+              "time": 1.1,
+              "value": 3.07,
+              "curve": [
+                1.346,
+                3.07,
+                1.592,
+                2.15
+              ]
+            },
+            {
+              "time": 1.8333,
+              "value": 1.31,
+              "curve": [
+                2.036,
+                0.63,
+                2.235,
+                0
+              ]
+            },
+            {
+              "time": 2.4333,
+              "curve": [
+                2.512,
+                0,
+                2.59,
+                0.1
+              ]
+            },
+            {
+              "time": 2.6667,
+              "value": 0.26
+            }
+          ],
+          "translate": [
+            {
+              "y": -22.32,
+              "curve": [
+                0.168,
+                0,
+                0.334,
+                0,
+                0.168,
+                -28.03,
+                0.334,
+                -32.72
+              ]
+            },
+            {
+              "time": 0.5,
+              "y": -32.72,
+              "curve": [
+                0.944,
+                0,
+                1.389,
+                0,
+                0.944,
+                -32.72,
+                1.389,
+                0
+              ]
+            },
+            {
+              "time": 1.8333,
+              "curve": [
+                2.112,
+                0,
+                2.39,
+                0,
+                2.112,
+                0,
+                2.39,
+                -12.72
+              ]
+            },
+            {
+              "time": 2.6667,
+              "y": -22.32
+            }
+          ]
+        }
+      }
+    },
+    "b": {
+      "slots": {
+        "嘴": {
+          "attachment": [
+            {
+              "name": "嘴"
+            }
+          ]
+        },
+        "图层 1": {
+          "rgba": [
+            {
+              "color": "ffffffff"
+            }
+          ]
+        },
+        "表情a": {
+          "attachment": [
+            {
+              "name": "表情气"
+            }
+          ]
+        }
+      },
+      "bones": {
+        "头": {
+          "rotate": [
+            {
+              "value": 1.31,
+              "curve": [
+                0.052,
+                0.63,
+                0.116,
+                0
+              ]
+            },
+            {
+              "time": 0.1667,
+              "curve": [
+                0.28,
+                0,
+                0.387,
+                3.07
+              ]
+            },
+            {
+              "time": 0.5,
+              "value": 3.07,
+              "curve": [
+                0.563,
+                3.07,
+                0.605,
+                2.15
+              ]
+            },
+            {
+              "time": 0.6667,
+              "value": 1.31
+            }
+          ],
+          "translatex": [
+            {
+              "curve": "stepped"
+            },
+            {
+              "time": 0.3333,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.6667
+            }
+          ],
+          "translatey": [
+            {
+              "curve": [
+                0.111,
+                0,
+                0.222,
+                -45.05
+              ]
+            },
+            {
+              "time": 0.3333,
+              "value": -45.05,
+              "curve": [
+                0.444,
+                -45.05,
+                0.556,
+                0
+              ]
+            },
+            {
+              "time": 0.6667
+            }
+          ]
+        },
+        "嘴": {
+          "scale": [
+            {
+              "x": 1.136,
+              "y": 1.136,
+              "curve": [
+                0.067,
+                1.246,
+                0.134,
+                1.385,
+                0.067,
+                1.246,
+                0.134,
+                1.385
+              ]
+            },
+            {
+              "time": 0.2,
+              "x": 1.385,
+              "y": 1.385,
+              "curve": [
+                0.311,
+                1.385,
+                0.422,
+                1,
+                0.311,
+                1.385,
+                0.422,
+                1
+              ]
+            },
+            {
+              "time": 0.5333,
+              "curve": [
+                0.578,
+                1,
+                0.623,
+                1.061,
+                0.578,
+                1,
+                0.623,
+                1.061
+              ]
+            },
+            {
+              "time": 0.6667,
+              "x": 1.136,
+              "y": 1.136
+            }
+          ]
+        },
+        "图层 1": {
+          "scale": [
+            {
+              "x": 3.711,
+              "y": 3.711,
+              "curve": [
+                0.111,
+                3.711,
+                0.222,
+                4.122,
+                0.111,
+                3.711,
+                0.222,
+                4.122
+              ]
+            },
+            {
+              "time": 0.3333,
+              "x": 4.122,
+              "y": 4.122,
+              "curve": [
+                0.444,
+                4.122,
+                0.556,
+                3.711,
+                0.444,
+                4.122,
+                0.556,
+                3.711
+              ]
+            },
+            {
+              "time": 0.6667,
+              "x": 3.711,
+              "y": 3.711
+            }
+          ]
+        }
+      }
+    },
+    "气": {
+      "slots": {
+        "图层 1": {
+          "attachment": [
+            {}
+          ]
+        },
+        "头": {
+          "attachment": [
+            {}
+          ]
+        },
+        "头_b": {
+          "attachment": [
+            {}
+          ]
+        },
+        "气a": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.1333,
+              "color": "ffffffff",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.2333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.3333,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.3667,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "气a_b": {
+          "rgba": [
+            {
+              "color": "ffffffff",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.0333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.1333,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.1667,
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.3,
+              "color": "ffffffff",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.3667,
+              "color": "ffffffff"
+            }
+          ]
+        },
+        "气b": {
+          "rgba": [
+            {
+              "color": "ffffffff",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.0333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.1333,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.1667,
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.3,
+              "color": "ffffffff",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.3667,
+              "color": "ffffffff"
+            }
+          ]
+        },
+        "气b_b": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.1333,
+              "color": "ffffffff",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.2333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.3333,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.3667,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "表情a": {
+          "attachment": [
+            {}
+          ]
+        }
+      },
+      "bones": {
+        "气a": {
+          "translate": [
+            {},
+            {
+              "time": 0.3333,
+              "x": 70.58,
+              "y": 111.68,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.3667
+            }
+          ],
+          "scale": [
+            {},
+            {
+              "time": 0.1333,
+              "x": 2.841,
+              "y": 2.841,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.3667
+            }
+          ]
+        },
+        "气a_b": {
+          "translate": [
+            {
+              "x": 53.44,
+              "y": -51.99
+            },
+            {
+              "time": 0.1333,
+              "x": 89.07,
+              "y": -86.64,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.1667
+            },
+            {
+              "time": 0.3667,
+              "x": 53.44,
+              "y": -51.99
+            }
+          ],
+          "scale": [
+            {
+              "x": 2.841,
+              "y": 2.841,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.1667
+            },
+            {
+              "time": 0.3,
+              "x": 2.841,
+              "y": 2.841,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.3667,
+              "x": 2.841,
+              "y": 2.841
+            }
+          ]
+        }
+      }
+    },
+    "金币": {
+      "slots": {
+        "gb0000": {
+          "attachment": [
+            {
+              "name": "gb/gb0000"
+            },
+            {
+              "time": 0.0667,
+              "name": "gb/gb0001"
+            },
+            {
+              "time": 0.1333,
+              "name": "gb/gb0002"
+            },
+            {
+              "time": 0.2,
+              "name": "gb/gb0003"
+            },
+            {
+              "time": 0.2333,
+              "name": "gb/gb0004"
+            },
+            {
+              "time": 0.2667,
+              "name": "gb/gb0005"
+            },
+            {
+              "time": 0.3,
+              "name": "gb/gb0006"
+            },
+            {
+              "time": 0.3333,
+              "name": "gb/gb0002"
+            },
+            {
+              "time": 0.3667,
+              "name": "gb/gb0003"
+            },
+            {
+              "time": 0.4,
+              "name": "gb/gb0004"
+            },
+            {
+              "time": 0.4333,
+              "name": "gb/gb0005"
+            },
+            {
+              "time": 0.4667,
+              "name": "gb/gb0006"
+            },
+            {
+              "time": 0.5,
+              "name": "gb/gb0000"
+            },
+            {
+              "time": 0.5333,
+              "name": "gb/gb0001"
+            },
+            {
+              "time": 0.5667,
+              "name": "gb/gb0002"
+            },
+            {
+              "time": 0.6,
+              "name": "gb/gb0003"
+            },
+            {
+              "time": 0.6333,
+              "name": "gb/gb0004"
+            },
+            {
+              "time": 0.6667,
+              "name": "gb/gb0005"
+            },
+            {
+              "time": 0.7,
+              "name": "gb/gb0006"
+            },
+            {
+              "time": 0.7333,
+              "name": "gb/gb0000"
+            },
+            {
+              "time": 0.7667,
+              "name": "gb/gb0001"
+            },
+            {
+              "time": 0.8,
+              "name": "gb/gb0002"
+            },
+            {
+              "time": 0.8333,
+              "name": "gb/gb0003"
+            },
+            {
+              "time": 0.8667,
+              "name": "gb/gb0004"
+            },
+            {
+              "time": 0.9,
+              "name": "gb/gb0005"
+            },
+            {
+              "time": 0.9333,
+              "name": "gb/gb0006"
+            },
+            {
+              "time": 0.9667,
+              "name": "gb/gb0000"
+            },
+            {
+              "time": 1,
+              "name": "gb/gb0001"
+            },
+            {
+              "time": 1.0333,
+              "name": "gb/gb0002"
+            },
+            {
+              "time": 1.0667,
+              "name": "gb/gb0003"
+            },
+            {
+              "time": 1.1,
+              "name": "gb/gb0004"
+            },
+            {
+              "time": 1.1333,
+              "name": "gb/gb0005"
+            },
+            {
+              "time": 1.1667,
+              "name": "gb/gb0000"
+            },
+            {
+              "time": 1.2,
+              "name": "gb/gb0001"
+            },
+            {
+              "time": 1.2333,
+              "name": "gb/gb0002"
+            },
+            {
+              "time": 1.2667,
+              "name": "gb/gb0003"
+            },
+            {
+              "time": 1.3,
+              "name": "gb/gb0004"
+            },
+            {
+              "time": 1.3333,
+              "name": "gb/gb0005"
+            },
+            {
+              "time": 1.3667,
+              "name": "gb/gb0000"
+            },
+            {
+              "time": 1.4,
+              "name": "gb/gb0001"
+            },
+            {
+              "time": 1.4333,
+              "name": "gb/gb0002"
+            },
+            {
+              "time": 1.4667,
+              "name": "gb/gb0003"
+            },
+            {
+              "time": 1.5,
+              "name": "gb/gb0004"
+            },
+            {
+              "time": 1.5333,
+              "name": "gb/gb0005"
+            },
+            {
+              "time": 1.5667,
+              "name": "gb/gb0006"
+            }
+          ]
+        },
+        "图层 1": {
+          "attachment": [
+            {}
+          ]
+        },
+        "头": {
+          "attachment": [
+            {}
+          ]
+        },
+        "头_b": {
+          "attachment": [
+            {}
+          ]
+        },
+        "气a": {
+          "attachment": [
+            {}
+          ]
+        },
+        "气a_b": {
+          "attachment": [
+            {}
+          ]
+        },
+        "气b": {
+          "attachment": [
+            {}
+          ]
+        },
+        "气b_b": {
+          "attachment": [
+            {}
+          ]
+        },
+        "表情a": {
+          "attachment": [
+            {}
+          ]
+        }
+      },
+      "bones": {
+        "gb0000": {
+          "rotate": [
+            {
+              "value": 90,
+              "curve": [
+                0.389,
+                90,
+                0.778,
+                -700
+              ]
+            },
+            {
+              "time": 1.1667,
+              "value": -700
+            }
+          ],
+          "translatex": [
+            {},
+            {
+              "time": 0.6333,
+              "value": 544.88
+            }
+          ],
+          "translatey": [
+            {
+              "value": -115.2,
+              "curve": [
+                0.1,
+                116.26,
+                0.222,
+                376.49
+              ]
+            },
+            {
+              "time": 0.3333,
+              "value": 376.49,
+              "curve": [
+                0.433,
+                376.49,
+                0.533,
+                82.7
+              ]
+            },
+            {
+              "time": 0.6333,
+              "value": -352.13,
+              "curve": [
+                0.811,
+                -1125.17,
+                0.989,
+                -2164.47
+              ]
+            },
+            {
+              "time": 1.1667,
+              "value": -3070.64
+            }
+          ],
+          "scale": [
+            {
+              "x": 0.224,
+              "y": 0.224
+            },
+            {
+              "time": 0.2667
+            }
+          ]
+        }
+      }
+    }
+  }
+}

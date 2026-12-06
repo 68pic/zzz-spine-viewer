@@ -1,0 +1,170 @@
+nata_p5_niao.webp
+size:2048,948
+filter:Linear,Linear
+a/a 2_00000
+bounds:1444,230,131,264
+offsets:42,237,300,540
+rotate:90
+a/a 2_00001
+bounds:579,126,127,223
+offsets:56,239,300,540
+rotate:90
+a/a 2_00002
+bounds:203,14,173,101
+offsets:76,204,300,540
+a/a 2_00003
+bounds:0,158,207,152
+offsets:79,130,300,540
+a/a 2_00004
+bounds:1804,499,221,207
+offsets:79,76,300,540
+a/a 2_00005
+bounds:1806,708,221,240
+offsets:79,43,300,540
+a/a 2_00006
+bounds:0,480,212,240
+offsets:79,43,300,540
+a/a 2_00007
+bounds:214,490,205,230
+offsets:79,53,300,540
+a/a 2_00008
+bounds:1223,445,203,213
+offsets:78,69,300,540
+a/a 2_00009
+bounds:421,531,201,189
+offsets:77,93,300,540
+a/a 2_00010
+bounds:0,312,205,166
+offsets:68,125,300,540
+a/a 2_00011
+bounds:1392,93,197,135
+offsets:67,177,300,540
+a/a 2_00012
+bounds:568,20,174,104
+offsets:60,239,300,540
+a/a 2_00013
+bounds:384,52,131,182
+offsets:52,238,300,540
+rotate:90
+a/a 2_00014
+bounds:1142,162,127,248
+offsets:46,238,300,540
+rotate:90
+a/a 2_00015
+bounds:692,255,131,264
+offsets:42,237,300,540
+rotate:90
+b/b 2_00000
+bounds:0,41,115,201
+offsets:63,183,300,420
+rotate:90
+b/b 2_00001
+bounds:421,366,104,163
+offsets:73,184,300,420
+b/b 2_00002
+bounds:1428,523,120,78
+offsets:87,167,300,420
+b/b 2_00003
+bounds:1357,661,140,104
+offsets:90,121,300,420
+rotate:90
+b/b 2_00004
+bounds:1243,0,160,143
+offsets:90,82,300,420
+rotate:90
+b/b 2_00005
+bounds:394,185,175,183
+offsets:90,42,300,420
+rotate:90
+b/b 2_00006
+bounds:214,288,179,200
+offsets:90,25,300,420
+b/b 2_00007
+bounds:964,218,176,193
+offsets:90,32,300,420
+b/b 2_00008
+bounds:209,117,169,173
+offsets:89,52,300,420
+rotate:90
+b/b 2_00009
+bounds:1591,8,160,144
+offsets:88,80,300,420
+rotate:90
+b/b 2_00010
+bounds:624,599,156,121
+offsets:80,113,300,420
+b/b 2_00011
+bounds:1065,854,139,94
+offsets:81,157,300,420
+b/b 2_00012
+bounds:1252,356,117,87
+offsets:76,184,300,420
+b/b 2_00013
+bounds:1892,389,108,135
+offsets:69,183,300,420
+rotate:90
+b/b 2_00014
+bounds:1863,23,113,185
+offsets:65,183,300,420
+rotate:90
+b/b 2_00015
+bounds:1040,45,115,201
+offsets:63,183,300,420
+rotate:90
+cb
+bounds:1698,286,248,220
+rotate:180
+呆毛
+bounds:885,885,67,63
+offsets:0,2,68,65
+围脖
+bounds:1710,137,253,151
+offsets:0,0,253,152
+头
+bounds:1038,774,117,78
+尾羽a
+bounds:884,291,232,409
+rotate:270
+尾羽b
+bounds:1396,355,408,593
+offsets:0,0,409,593
+尾羽c
+bounds:548,355,515,593
+offsets:0,0,515,607
+尾羽d
+bounds:952,508,528,440
+rotate:180
+屁屁
+bounds:804,85,168,234
+rotate:270
+木板
+bounds:0,722,883,226
+offsets:4,4,891,234
+脚l_a
+bounds:947,887,47,61
+offsets:0,1,47,62
+脚l_b
+bounds:1474,896,41,43
+offsets:1,0,44,44
+脚l_c
+bounds:1022,759,52,35
+offsets:1,1,53,37
+脚l_d
+bounds:1239,890,51,26
+offsets:0,3,52,31
+脚r_a
+bounds:1206,893,45,55
+offsets:0,3,45,59
+脚r_b
+bounds:885,843,43,43
+offsets:2,0,48,43
+脚r_c
+bounds:1252,909,58,39
+offsets:1,2,61,42
+脚r_d
+bounds:1657,922,53,26
+offsets:8,1,94,52
+身体
+bounds:1463,598,350,265
+offsets:0,1,353,280
+rotate:90

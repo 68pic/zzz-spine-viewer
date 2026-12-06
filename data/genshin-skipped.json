@@ -4473,5 +4473,13 @@
       "set": "main_nike_02",
       "reason": "duplicate: byte-identical to main_nike in the same event"
     }
+  ],
+  "excludedAfterCheck": [
+    {
+      "event": "e20230809-photo",
+      "set": "paimon_M",
+      "model": "paimon_M",
+      "reason": "anim-check FAIL: animation 'P4' differs from official (pos 0.04053 at 6.00s, M_R_眼皮4); animation 'P5' differs from official (pos 0.04053 at 6.00s, M_R_眼皮4)"
+    }
   ]
 }
