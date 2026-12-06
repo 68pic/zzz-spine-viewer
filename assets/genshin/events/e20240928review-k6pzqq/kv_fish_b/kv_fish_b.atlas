@@ -1,0 +1,30 @@
+kv_fish_b.webp
+size:443,163
+filter:Linear,Linear
+kv_fish_b - 10
+bounds:43,157,16,5
+offsets:4,4,24,13
+kv_fish_b - 2
+bounds:182,2,29,64
+offsets:0,0,35,64
+kv_fish_b - 3
+bounds:1,3,42,64
+offsets:2,3,47,68
+kv_fish_b - 4
+bounds:357,36,59,97
+offsets:0,1,59,99
+kv_fish_b - 5
+bounds:101,4,80,73
+offsets:0,2,81,77
+kv_fish_b - 6
+bounds:1,20,111,81
+offsets:0,1,115,85
+kv_fish_b - 7
+bounds:1,1,441,161
+offsets:0,0,442,161
+kv_fish_b - 8
+bounds:1,106,13,21
+offsets:4,4,21,29
+kv_fish_b - 9
+bounds:102,129,81,33
+offsets:4,4,89,41

@@ -1,0 +1,127 @@
+{
+  "skeleton": {
+    "hash": "Zn/XWjL3QRk",
+    "spine": "4.2.33"
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "bone",
+      "parent": "root",
+      "x": 26.14,
+      "y": -79.79,
+      "scaleX": 2,
+      "scaleY": 2
+    }
+  ],
+  "slots": [
+    {
+      "name": "mian_fire_a2",
+      "bone": "bone"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "mian_fire_a2": {
+          "mr_00000": {
+            "x": -5.29,
+            "y": 60.35,
+            "width": 432,
+            "height": 294
+          },
+          "mr_00001": {
+            "x": -5.29,
+            "y": 60.35,
+            "width": 432,
+            "height": 294
+          },
+          "mr_00002": {
+            "x": -5.29,
+            "y": 60.35,
+            "width": 432,
+            "height": 294
+          },
+          "mr_00003": {
+            "x": -5.29,
+            "y": 60.35,
+            "width": 432,
+            "height": 294
+          },
+          "mr_00004": {
+            "x": -5.29,
+            "y": 60.35,
+            "width": 432,
+            "height": 294
+          },
+          "mr_00005": {
+            "x": -5.29,
+            "y": 60.35,
+            "width": 432,
+            "height": 294
+          },
+          "mr_00006": {
+            "x": -5.29,
+            "y": 60.35,
+            "width": 432,
+            "height": 294
+          },
+          "mr_00007": {
+            "x": -5.29,
+            "y": 60.35,
+            "width": 432,
+            "height": 294
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {
+      "slots": {
+        "mian_fire_a2": {
+          "attachment": [
+            {
+              "name": "mr_00000"
+            },
+            {
+              "time": 0.0667,
+              "name": "mr_00001"
+            },
+            {
+              "time": 0.1333,
+              "name": "mr_00002"
+            },
+            {
+              "time": 0.2,
+              "name": "mr_00003"
+            },
+            {
+              "time": 0.2667,
+              "name": "mr_00004"
+            },
+            {
+              "time": 0.3333,
+              "name": "mr_00005"
+            },
+            {
+              "time": 0.4,
+              "name": "mr_00006"
+            },
+            {
+              "time": 0.4667,
+              "name": "mr_00007"
+            },
+            {
+              "time": 0.5333,
+              "name": "mr_00007"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

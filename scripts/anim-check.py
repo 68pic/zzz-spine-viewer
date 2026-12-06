@@ -281,15 +281,22 @@ def main(argv=None):
         ctx = browser.new_context(viewport={"width": args.width, "height": args.height})
         genshin_cache = {}
         for ip_id, ch, v in jobs:
-            page = ctx.new_page()
-            try:
-                slug = ch.get("_event") or v.get("event")
-                ref_src = genshin_runtime(slug, genshin_cache) if (ip_id == "genshin" and slug) else official_src
-                rec = check_variant(page, base, ip_id, ch, v, args, fractions, ref_src, page_src, frames_dir)
-            except Exception as e:  # noqa: BLE001
-                rec = {"ip": ip_id, "character": ch["id"], "variant": v["id"], "skeleton": v.get("skeleton"),
-                       "errors": [repr(e)], "failures": []}
-            page.close()
+            slug = ch.get("_event") or v.get("event")
+            ref_src = genshin_runtime(slug, genshin_cache) if (ip_id == "genshin" and slug) else official_src
+            for attempt in (1, 2):
+                # A busy machine can time out a load or screenshot; try once more before failing.
+                page = ctx.new_page()
+                page.set_default_timeout(120000)
+                try:
+                    rec = check_variant(page, base, ip_id, ch, v, args, fractions, ref_src, page_src, frames_dir)
+                    retry = False
+                except Exception as e:  # noqa: BLE001
+                    rec = {"ip": ip_id, "character": ch["id"], "variant": v["id"], "skeleton": v.get("skeleton"),
+                           "errors": [repr(e)], "failures": []}
+                    retry = "Timeout" in repr(e)
+                page.close()
+                if not retry:
+                    break
             if rec["errors"]:
                 rec["failures"].append("page error: " + rec["errors"][0][:300])
             rec["pass"] = not rec["failures"]

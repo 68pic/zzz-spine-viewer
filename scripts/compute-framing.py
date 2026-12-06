@@ -73,7 +73,7 @@ FEET_MIN, FEET_MAX = 4.0, 11.0  # plausible face-centre-to-lowest-pixel distance
 # silhouette visible with the face at FACE_ANCHOR (so face sizes differ between models).
 PROFILES = {
     "fullbody": {"feet": (FEET_MIN, FEET_MAX), "upper": 0.45, "fit": False, "minRank": None},
-    "fit": {"feet": (0.3, FEET_MAX), "upper": 0.5, "fit": True, "minRank": 0.8},
+    "fit": {"feet": (0.3, FEET_MAX), "upper": 0.8, "fit": True, "minRank": 0.8},
 }
 PROFILE = PROFILES["fullbody"]
 FIT_MARGIN = 1.06

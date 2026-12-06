@@ -1,0 +1,3725 @@
+{
+  "version": 1,
+  "note": "Generated. Source texture sha256 -> stored file (scripts/import-genshin-events.mjs, scripts/genshin-textures.py).",
+  "textures": {
+    "00a6f9c05da00e84f1fee3a34dddfd3e771eb3e9f1213013a32eae776c605845": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/slogan_fire_l/slogan_fire_l.webp",
+      "width": 1053,
+      "height": 2018,
+      "bytes": 290538,
+      "losslessWebpFrom": "png"
+    },
+    "0148acaf883a2190a6153423c1c08dcab055f6af0503e28978e4bef04c778564": {
+      "path": "assets/genshin/events/e20260114invite-kst075/ct_menu/ct_menu.webp",
+      "width": 351,
+      "height": 168,
+      "bytes": 35322,
+      "losslessWebpFrom": "png"
+    },
+    "0239758742bc071113f440798a30976e36575d1b8a6c779faf67e400c76d97a2": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/ct_f_a/ct_f_a.webp",
+      "width": 505,
+      "height": 1306,
+      "bytes": 341668,
+      "losslessWebpFrom": "png"
+    },
+    "0245e6bb14e00b472103f041a47ce2ffc948f15192c71ccc81a497bfabd25f27": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/226_kong/226_kong.webp",
+      "width": 1601,
+      "height": 1296,
+      "bytes": 444368,
+      "losslessWebpFrom": "png"
+    },
+    "02d9a13a8c4716f91c778b8f802166f622a13eeba1cb591228fc0640670ba419": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p4_qiao/daoqi_p4_qiao.webp",
+      "width": 1490,
+      "height": 1063,
+      "bytes": 316288,
+      "losslessWebpFrom": "png"
+    },
+    "043c08f4dda9e941ae62a1abd2b3b9ca8693adf9abe3dc114aeee073814bf736": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/game_deng/game_deng.webp",
+      "width": 707,
+      "height": 658,
+      "bytes": 43812,
+      "losslessWebpFrom": "png"
+    },
+    "04f9b175726ebe7555dc0d16d46df2c4e8d1715304100f6f07af209a0bb87c66": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p2_speed/a_p2_speed.png",
+      "width": 275,
+      "height": 751,
+      "bytes": 24706
+    },
+    "0518429693e0a0d545cb1b9e74f369fa4c76f7f9b5d656fd3a0b05a82ecffaf9": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_xialuodi/fengdan_icon_xialuodi.webp",
+      "width": 227,
+      "height": 954,
+      "bytes": 52120,
+      "losslessWebpFrom": "png"
+    },
+    "05f9d31455dbe84b806bf929cf6076b6e641e7149c8e4a977d055157cb85fdbf": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p6_lizi/liyue_p6_lizi.webp",
+      "width": 121,
+      "height": 279,
+      "bytes": 14414,
+      "losslessWebpFrom": "png"
+    },
+    "0626a8b53dc34ff547ec5ab5ffb8a84d2c85a1941e585dd84c1b9eb104e35ceb": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p3_lan_c/c_p3_lan_c.png",
+      "width": 822,
+      "height": 259,
+      "bytes": 34096
+    },
+    "070fe9c8881e724481a6c839ef1a7d13563152db868d43e5fdba8648f4cbe527": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/index_qizhi/index_qizhi.webp",
+      "width": 634,
+      "height": 519,
+      "bytes": 41030,
+      "losslessWebpFrom": "png"
+    },
+    "07c27b7f1f06fce8a3deafdbf3c2de0e44ea685d6fde3bac8493ce6d49456b0f": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p3_flower_L/p3_flower_L.webp",
+      "width": 512,
+      "height": 1024,
+      "bytes": 195240,
+      "losslessWebpFrom": "png"
+    },
+    "0855f76d60e20b4b4d5689e9a180af7e4fbf8d32dc94d9d9047ef245bb1b8236": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_wls/kv_wls.webp",
+      "width": 2048,
+      "height": 765,
+      "bytes": 822640,
+      "losslessWebpFrom": "png"
+    },
+    "086bb171b07597b92debd8b4e8cef97bef365d7cad9d3bca90e9c81b76e9b73b": {
+      "path": "assets/genshin/events/e20260812winter-1npovj/task_ice_lizi/task_ice_lizi.webp",
+      "width": 257,
+      "height": 84,
+      "bytes": 26162,
+      "losslessWebpFrom": "png"
+    },
+    "0957a9c6140b200ec7c4f07fd025602de398eae9513ef6c246b0e92eff46d13b": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p5_ym_mao/daoqi_p5_ym_mao.webp",
+      "width": 748,
+      "height": 1251,
+      "bytes": 235284,
+      "losslessWebpFrom": "png"
+    },
+    "0aa0c9cf286ec62a774eb7f0b9cc332d1d32d719929c5244473c7478a0c04e83": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/dangao_cd_b/dangao_cd_b.webp",
+      "width": 985,
+      "height": 384,
+      "bytes": 40904,
+      "losslessWebpFrom": "png"
+    },
+    "0aeec9c30a6aadc7948cd70386d3f5122da0498b7511fc5442a5e7d7d63d6195": {
+      "path": "assets/genshin/events/e20250310nodkrai-skctj9/xingguai/xingguai.webp",
+      "width": 2043,
+      "height": 1347,
+      "bytes": 196226,
+      "losslessWebpFrom": "png"
+    },
+    "0b01d75172929f20bede601108dcae4cbfe82101555f9cc0ca71ff7f1d3ced3c": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_xinyan/liyue_icon_xinyan.webp",
+      "width": 317,
+      "height": 682,
+      "bytes": 51228,
+      "losslessWebpFrom": "png"
+    },
+    "0bab87ca40219dfab29f8cc09b51ea4b633f4d67c309b05c268ef5d7144e33a2": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_beizi_f/main_beizi_f.webp",
+      "width": 442,
+      "height": 141,
+      "bytes": 34476,
+      "losslessWebpFrom": "png"
+    },
+    "0bdd78b2872e17777ad87412fc0ba0073d7912ec084753eeae4db59553187318": {
+      "path": "assets/genshin/events/e20250310nodkrai-skctj9/story_a/story_a.png",
+      "width": 2048,
+      "height": 276,
+      "bytes": 54879
+    },
+    "0c39a6857c5840e356fdc5fcdcf8924ea85d430dca0323755a7fb1f5708f4268": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/diyman/diyman.webp",
+      "width": 2020,
+      "height": 593,
+      "bytes": 364380,
+      "losslessWebpFrom": "png"
+    },
+    "0deb2c39eaec0368a8821c609b5ea8bbd4f5828db0b9941fb3fceba4e67b900a": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/101b_hua_r/101b_hua_r.webp",
+      "width": 280,
+      "height": 103,
+      "bytes": 18022,
+      "losslessWebpFrom": "png"
+    },
+    "0e45f73caf77d764c5724fa7b71cf6e96122f7afa0bdf7e22ff43ec806ab6636": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/101b_kong_ying/101b_kong_ying.webp",
+      "width": 1135,
+      "height": 984,
+      "bytes": 586788,
+      "losslessWebpFrom": "png"
+    },
+    "0f98904a9b79f40db3ebfc09ffd08bc64add361c56482edec6e0ebfc11b31d24": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/loading_bg_img/loading_bg_img.webp",
+      "width": 1579,
+      "height": 1853,
+      "bytes": 117204,
+      "losslessWebpFrom": "png"
+    },
+    "10122757143c14d1484c29ac649ba89ebbd334036083e2a4a33690f167751bea": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/220_icon/220_icon.webp",
+      "width": 844,
+      "height": 290,
+      "bytes": 27312,
+      "losslessWebpFrom": "png"
+    },
+    "1029bc8bbc6cd39f6e458ed19b63d064d5b2f9d1ba4da335670d17cdd00cbd34": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/loading_bar/loading_bar.webp",
+      "width": 1685,
+      "height": 108,
+      "bytes": 46288,
+      "losslessWebpFrom": "png"
+    },
+    "1061653cbfe5f0b47c9b8c2eaddedbc788b22f3e36cab0f1dc8978d9f2d0fb66": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p6_shu/liyue_p6_shu.webp",
+      "width": 413,
+      "height": 272,
+      "bytes": 30830,
+      "losslessWebpFrom": "png"
+    },
+    "110baa001c0e9b9b76a902888c3bf03745105ceb7bc858e795b10bee38281788": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/219_ying/219_ying.webp",
+      "width": 520,
+      "height": 1501,
+      "bytes": 332076,
+      "losslessWebpFrom": "png"
+    },
+    "1147ba4e915db6926a66b7c5c94e893ad4cec62cf2be1b35c81efc89b5d312bb": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_explosion/kv_explosion.webp",
+      "width": 397,
+      "height": 161,
+      "bytes": 20728,
+      "losslessWebpFrom": "png"
+    },
+    "1161b55cdbdd96fa9a68a6336f2aab11e7a1842a715d865cfe24fa4ada069336": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/loading_star_b/loading_star_b.webp",
+      "width": 252,
+      "height": 356,
+      "bytes": 18902,
+      "losslessWebpFrom": "png"
+    },
+    "12053e65baa0fa5eba71c757b80100f0e9ab826091008e058d936a7374655b77": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_baizu/liyue_icon_baizu.webp",
+      "width": 740,
+      "height": 342,
+      "bytes": 55796,
+      "losslessWebpFrom": "png"
+    },
+    "126cc7c2d9ed470ff340668c94b1b5265885db4d8e1a766873ee14ce222b3483": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_wangye/daoqi_icon_wangye.webp",
+      "width": 813,
+      "height": 229,
+      "bytes": 45390,
+      "losslessWebpFrom": "png"
+    },
+    "129b0ac8f824175eaf6b912a08deb180c31b9ca099740001b394db1cb825e671": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/mian_fire_a/mian_fire_a.webp",
+      "width": 1867,
+      "height": 532,
+      "bytes": 99656,
+      "losslessWebpFrom": "png"
+    },
+    "12d226a863249ea6e492b377a07d6ae2cd113f29223acd9d0ce7e5ff030f83a0": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_p1_pei/fengdan_p1_pei.webp",
+      "width": 174,
+      "height": 1987,
+      "bytes": 99592,
+      "losslessWebpFrom": "png"
+    },
+    "12fdd8130401515c7ac720f5fb3db49db9a8f7b810aa4df5250054703d85c4f3": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/ct_d_c/ct_d_c.webp",
+      "width": 356,
+      "height": 675,
+      "bytes": 166466,
+      "losslessWebpFrom": "png"
+    },
+    "1304b2e89a9d2b90500e268a97c759b27c29eb2d292e861c0970b138158531f5": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p4_shu/daoqi_p4_shu.webp",
+      "width": 1455,
+      "height": 926,
+      "bytes": 210628,
+      "losslessWebpFrom": "png"
+    },
+    "1360eb032abb36c5085a237f6cf977d7a2e0790bc4ef930b0bae965715fe7233": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p7_l_b/liyue_p7_l_b.webp",
+      "width": 705,
+      "height": 244,
+      "bytes": 31882,
+      "losslessWebpFrom": "png"
+    },
+    "1367359dc1382c942e43ebdce4f60ecdffb5de1869483126c0282cb652053750": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/215_slime/215_slime.webp",
+      "width": 255,
+      "height": 165,
+      "bytes": 24928,
+      "losslessWebpFrom": "png"
+    },
+    "1458f00f9145774a594ea62c26755c2bd2e97b4917a1517b565a32d0f591af93": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p7_chuang/liyue_p7_chuang.webp",
+      "width": 1316,
+      "height": 715,
+      "bytes": 142700,
+      "losslessWebpFrom": "png"
+    },
+    "1459e22697538539b1430060e6e5ba4d3f3e4f9bab940680b768659d2cbe1eef": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_beizi_g/main_beizi_g.webp",
+      "width": 151,
+      "height": 152,
+      "bytes": 15906,
+      "losslessWebpFrom": "png"
+    },
+    "154724b7a2f6fb5120f16f71dd42ee5374a81105db3dc894682862dafbd03897": {
+      "path": "assets/genshin/events/e20260812winter-1npovj/loading_snow/loading_snow.webp",
+      "width": 568,
+      "height": 212,
+      "bytes": 48134,
+      "losslessWebpFrom": "png"
+    },
+    "16428634329f017bcce88cc5865e11bf48cc2fb0ca943ace892822fe22d01ed1": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p2_shu/daoqi_p2_shu.webp",
+      "width": 2048,
+      "height": 721,
+      "bytes": 258470,
+      "losslessWebpFrom": "png"
+    },
+    "1738718821af9a01ed59d446967b6dac0c1ddf67a475744b3e66d89ad7a2d1ce": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/game_bei_b/game_bei_b.webp",
+      "width": 1222,
+      "height": 308,
+      "bytes": 117994,
+      "losslessWebpFrom": "png"
+    },
+    "1741f6661487df630fc35df6b49cc8111e4eaf369e2f142552d6516ab366107e": {
+      "path": "assets/genshin/events/e20260114invite-kst075/loading_line_b_spine/loading_line_b_spine.webp",
+      "width": 983,
+      "height": 108,
+      "bytes": 58874,
+      "losslessWebpFrom": "png"
+    },
+    "17936058f98db72439014d7e0ee910557bd7c08e378e20865f93528f1edc2101": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/6AI_BG3/6AI_BG3.webp",
+      "width": 791,
+      "height": 510,
+      "bytes": 300278,
+      "losslessWebpFrom": "png"
+    },
+    "18cc6b132997d6884bcdae2d3ea793d94c0166c5bdecbd9c44a71b05ddfedb0e": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p5_yxg/daoqi_p5_yxg.webp",
+      "width": 2011,
+      "height": 1239,
+      "bytes": 601492,
+      "losslessWebpFrom": "png"
+    },
+    "18f3e8ab85d91ef1eff6d8b282236a36e28a88dbd3a1a6d148177af6e0b8bb4a": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_shaonv/kv_shaonv.webp",
+      "width": 2048,
+      "height": 1391,
+      "bytes": 1899086,
+      "losslessWebpFrom": "png"
+    },
+    "191d1f509d8668672a1165ed9f8fa911057fd180593bb61a71c4c5da3a7b0b11": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/game_xx_lizi/game_xx_lizi.webp",
+      "width": 107,
+      "height": 278,
+      "bytes": 8286,
+      "losslessWebpFrom": "png"
+    },
+    "19776225dfd2a7daa8ccb41201a72925a3c4a59ee3baa2821d2cef278ed4d4a4": {
+      "path": "assets/genshin/events/e20260408land-gmdt0n/loading_main/loading_main.webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1010852,
+      "losslessWebpFrom": "png"
+    },
+    "1a3e4c38dcb035bd02f3c17c0290f07e18e6bc72bbf3e20a4719869bcec55ae9": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_f/kv_dahua_f.webp",
+      "width": 185,
+      "height": 332,
+      "bytes": 43486,
+      "losslessWebpFrom": "png"
+    },
+    "1a547b08fd1b277c2c4cc4641f2b3442930d67f7c30fd702eaf3089e5947df6b": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/215_kong/215_kong.webp",
+      "width": 678,
+      "height": 869,
+      "bytes": 315504,
+      "losslessWebpFrom": "png"
+    },
+    "1a624bcf01d679fedf055e83d442221d1d61c4f4d6f5af3b0d40b41601e3295b": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/gs_clouds_b/gs_clouds_b.webp",
+      "width": 1859,
+      "height": 1273,
+      "bytes": 225352,
+      "losslessWebpFrom": "png"
+    },
+    "1a9e5e038c8aa47227dc4f50da2e5e076de6bf6e334378d8162b71477fc05147": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/loading_shuzi_l/loading_shuzi_l.webp",
+      "width": 1192,
+      "height": 587,
+      "bytes": 175240,
+      "losslessWebpFrom": "png"
+    },
+    "1aadbc7d85e499da414cc76cddbcd04b4bf08d4179aa7d0869790f2c57f4388e": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_index_chilun_a/fengdan_index_chilun_a.webp",
+      "width": 909,
+      "height": 365,
+      "bytes": 63718,
+      "losslessWebpFrom": "png"
+    },
+    "1c39a30b9b0eaea8c050918e3f9aaeac54d33fa5d5d3092da761582fcdbcb4c9": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/xnnpa/xnnpa.webp",
+      "width": 1500,
+      "height": 382,
+      "bytes": 254618,
+      "losslessWebpFrom": "png"
+    },
+    "1c4ef6fd2d05f6fc24d410e0a611d1c8b0ec1f252ea34ab76b03d9d416abf955": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/yinbo/yinbo.webp",
+      "width": 1479,
+      "height": 270,
+      "bytes": 43066,
+      "losslessWebpFrom": "png"
+    },
+    "1c819035e21a11a592e4c38f1636a4cb90030b6d7c6ee5f0d93bc08cce758ba0": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/main_kv_a_line_b/main_kv_a_line_b.png",
+      "width": 1083,
+      "height": 425,
+      "bytes": 90990
+    },
+    "1cd00422166152b4d11f24facf087a3d040aa3a34c5dcf8c61e426ad89ce1938": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/loading_bar/loading_bar.webp",
+      "width": 1055,
+      "height": 30,
+      "bytes": 18146,
+      "losslessWebpFrom": "png"
+    },
+    "1d0fb4a66091291fb485b91e35f47b4bdb7ab5e9b4d6b853545aa420e46c04c5": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/end_box_bg_2/end_box_bg_2.webp",
+      "width": 1204,
+      "height": 966,
+      "bytes": 91412,
+      "losslessWebpFrom": "png"
+    },
+    "1e021ecd35b01ab46d7bf496de38b6bf01985c7be1edad6d8cf6c295c3601c39": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/kv_fish_b/kv_fish_b.webp",
+      "width": 443,
+      "height": 163,
+      "bytes": 18732,
+      "losslessWebpFrom": "png"
+    },
+    "1e283c8109e2ec5d59dfc26d3f78b629abe6bd0c113d74b3769dc17a50622921": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/bg25d_xingxing/bg25d_xingxing.webp",
+      "width": 1381,
+      "height": 884,
+      "bytes": 304874,
+      "losslessWebpFrom": "png"
+    },
+    "1fc4e6793105619664fb20effa73f48627c574b3f54ab2389ce582dcddf5c964": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/b_p2_jinzhu/b_p2_jinzhu.webp",
+      "width": 1857,
+      "height": 496,
+      "bytes": 64144,
+      "losslessWebpFrom": "png"
+    },
+    "217ee84d39298e5a4b8e62a71ff4d0ad41bd2b3530be68b3c8942b77bf0a2dab": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/2AI_REN/2AI_REN.webp",
+      "width": 518,
+      "height": 1202,
+      "bytes": 595734,
+      "losslessWebpFrom": "png"
+    },
+    "218b3a9732f1fcd8554af7db5adf1147f2e5b94c88318f475a2557399f797216": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/loading_ms_fire/loading_ms_fire.webp",
+      "width": 1885,
+      "height": 1403,
+      "bytes": 625186,
+      "losslessWebpFrom": "png"
+    },
+    "21a8d3e89b2319bf923083da7d36ee71a8315dda93f96501b6e77cc965255604": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/c_yun/c_yun.webp",
+      "width": 731,
+      "height": 868,
+      "bytes": 35154,
+      "losslessWebpFrom": "png"
+    },
+    "2229159a5063deddef3c8ce3d6531cec66f9f678f643976c007d7c29d86c253c": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p6_di_b/daoqi_p6_di_b.webp",
+      "width": 1151,
+      "height": 619,
+      "bytes": 172828,
+      "losslessWebpFrom": "png"
+    },
+    "22c2c2c6f1ecd68824e237c87a6e908b4e0d240a780fff32d5aca1bd66a514ae": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p1_girl/p1_girl.webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1918020,
+      "losslessWebpFrom": "png"
+    },
+    "22d1cb986f1c97e97a54062d5bdd8670f953f853874d61d6a717799eadb543c8": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szy1_feng/szy1_feng.webp",
+      "width": 1286,
+      "height": 588,
+      "bytes": 340238,
+      "losslessWebpFrom": "png"
+    },
+    "23d6c906f76036b239cf3a3f97b513c83b87aab33ee1048b2af09dc5cc1bc064": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_l/kv_dahua_l.webp",
+      "width": 109,
+      "height": 629,
+      "bytes": 43138,
+      "losslessWebpFrom": "png"
+    },
+    "23fc4920fdaed7fc88a19ff3b81b4cc683d538dc8349a38c7f644ee609084b49": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/204_paimen/204_paimen.webp",
+      "width": 607,
+      "height": 1035,
+      "bytes": 229034,
+      "losslessWebpFrom": "png"
+    },
+    "246f500df97d8723f8ed736f17d3192b779f29af8bc3011680ebb60c8471eb20": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/225_bg/225_bg.webp",
+      "width": 490,
+      "height": 900,
+      "bytes": 36818,
+      "losslessWebpFrom": "png"
+    },
+    "2498d68005df377ff321f1e378d6ba9cb09c9f282a034c21165b0d015365ac85": {
+      "path": "assets/genshin/events/e20260812winter-1npovj/d_tips_bg/d_tips_bg.webp",
+      "width": 1190,
+      "height": 94,
+      "bytes": 28318,
+      "losslessWebpFrom": "png"
+    },
+    "24c731eefdd949ae154f2b05d823e4498c145d05d657084a2ccff00c6c3d66d9": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx6_huo_light/szx6_huo_light.webp",
+      "width": 515,
+      "height": 694,
+      "bytes": 160192,
+      "losslessWebpFrom": "png"
+    },
+    "259119030548699cba389b4639a0d0def29c97292cccd6107e49405dbb088543": {
+      "path": "assets/genshin/events/e20260408land-gmdt0n/sy_map4/sy_map4.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 132168,
+      "losslessWebpFrom": "png"
+    },
+    "259655b5e8107b8e0e4a88d376857e2290f931bcfd0388d11e099583483c7842": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p3_huo_d/liyue_p3_huo_d.webp",
+      "width": 1228,
+      "height": 492,
+      "bytes": 104496,
+      "losslessWebpFrom": "png"
+    },
+    "264ec4de94fcc4d49478ea8ff6e21457a40093a1c22192c39334ec32289c6965": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p6_shan_b/liyue_p6_shan_b.webp",
+      "width": 652,
+      "height": 136,
+      "bytes": 12134,
+      "losslessWebpFrom": "png"
+    },
+    "26e780eda2c8a9697c6d22e006217d7bc46433d765d07321664c3e29b3507519": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/map_img_yun/map_img_yun.png",
+      "width": 599,
+      "height": 329,
+      "bytes": 39899
+    },
+    "2783709dfef90df7df6ff27caffc4d8c79b3da3e2363a80d680c0fa8bde6b9ca": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/207_ying/207_ying.webp",
+      "width": 544,
+      "height": 1342,
+      "bytes": 235576,
+      "losslessWebpFrom": "png"
+    },
+    "27cb7cd2b9151a751dca1cf6da5725a44025d6466d0c01a3ac8e2933cce0713c": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/101a_yun/101a_yun.webp",
+      "width": 905,
+      "height": 520,
+      "bytes": 106952,
+      "losslessWebpFrom": "png"
+    },
+    "27f180cd34e3c738d75ab31062671a7ac9c4828131590b3e72d3f963680b935f": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/main_kv_a_line_a/main_kv_a_line_a.webp",
+      "width": 1442,
+      "height": 935,
+      "bytes": 107644,
+      "losslessWebpFrom": "png"
+    },
+    "2815fe14f0f9ada24238474cf09f899dc23de199702bdf6b875e287e0251e301": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_k/kv_dahua_k.webp",
+      "width": 206,
+      "height": 251,
+      "bytes": 29734,
+      "losslessWebpFrom": "png"
+    },
+    "284d64e791d65c541551b98b8d31ab9964a96ea6d8dbb6d73f9c89a260c00252": {
+      "path": "assets/genshin/events/e20260408land-gmdt0n/sy_map1/sy_map1.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 162510,
+      "losslessWebpFrom": "png"
+    },
+    "28612a15e163aa2b49699eb5d67e9f09076357e97894d0837af38f1a68eabd60": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/107_kong/107_kong.webp",
+      "width": 292,
+      "height": 1286,
+      "bytes": 153088,
+      "losslessWebpFrom": "png"
+    },
+    "289ddff10bad340a80ccac7fca9130a65585bdd4b13899aaf82173e5b1ca13b2": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p3_shu_c/daoqi_p3_shu_c.webp",
+      "width": 965,
+      "height": 332,
+      "bytes": 82948,
+      "losslessWebpFrom": "png"
+    },
+    "294009009ba7bde3a1ea33d443250ecdfc44a27819a6c0cfe0336c75778bf91e": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_bashen/daoqi_icon_bashen.webp",
+      "width": 244,
+      "height": 556,
+      "bytes": 33642,
+      "losslessWebpFrom": "png"
+    },
+    "29d9ad890c3c0d2d1ffb87b5dcca6450f8a4ff2c3c45d4e60a9f4653ca18318d": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/207_paimen/207_paimen.webp",
+      "width": 257,
+      "height": 664,
+      "bytes": 105494,
+      "losslessWebpFrom": "png"
+    },
+    "2b114febaf1d61a48e0b262a8fefeb4d833e55c872bfd4d579e52406bc72e57e": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p3_yin/liyue_p3_yin.webp",
+      "width": 479,
+      "height": 123,
+      "bytes": 18832,
+      "losslessWebpFrom": "png"
+    },
+    "2b2cb7066abf7781bb8995fbe1ff0c946d0bc5b087b456ca41d2c0fcfa231500": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/waleisha_side_qpk/waleisha_side_qpk.webp",
+      "width": 1358,
+      "height": 234,
+      "bytes": 106578,
+      "losslessWebpFrom": "png"
+    },
+    "2b4a9d0610f2ee2440b74ad18b999415ca0dbbbf0947f928e4067e187b4f4694": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p7_wutai/daoqi_p7_wutai.webp",
+      "width": 2048,
+      "height": 755,
+      "bytes": 327678,
+      "losslessWebpFrom": "png"
+    },
+    "2beaface72ad340eed6ed369a87fdb768be6c543858bf290592e8b50a4cac5b0": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p4_jinzhu_b/daoqi_p4_jinzhu_b.webp",
+      "width": 1377,
+      "height": 541,
+      "bytes": 176362,
+      "losslessWebpFrom": "png"
+    },
+    "2c88563a6564df782c80d108f22c6f75da478c9c06e5f40d9629c460c8d1e428": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_yezhi_a/kv_yezhi_a.webp",
+      "width": 194,
+      "height": 296,
+      "bytes": 36056,
+      "losslessWebpFrom": "png"
+    },
+    "2c8aa572ca786ec06a8dfb9bfb9a1be0440f3e1fd7f2b3d388ee7eccde584dcd": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/loading_fire_a/loading_fire_a.webp",
+      "width": 1006,
+      "height": 814,
+      "bytes": 14092,
+      "losslessWebpFrom": "png"
+    },
+    "2d10ffca4a40f519fcf4222cfd9346815d136cb0718a2cb6d00fbed2e7035246": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/index_mail/index_mail.webp",
+      "width": 1333,
+      "height": 1743,
+      "bytes": 65608,
+      "losslessWebpFrom": "png"
+    },
+    "2d31bc03a28bb4906138a9fde8395d282279f1ee905abae5452f3fb3c9443885": {
+      "path": "assets/genshin/events/e20260408land-gmdt0n/luopan/luopan.webp",
+      "width": 512,
+      "height": 1024,
+      "bytes": 136550,
+      "losslessWebpFrom": "png"
+    },
+    "2da2bb0598fd847f36e9055756ee0c2a13bccb29ac2314dfa4dafcbccaf3c1ff": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/main_xinxin/main_xinxin.webp",
+      "width": 144,
+      "height": 822,
+      "bytes": 33256,
+      "losslessWebpFrom": "png"
+    },
+    "2e182bd359642e63f3a382504e19eb3b3908950c9bc70c5e1d73819f6d6561a6": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p3_qiandong/daoqi_p3_qiandong.webp",
+      "width": 341,
+      "height": 148,
+      "bytes": 13528,
+      "losslessWebpFrom": "png"
+    },
+    "2eaa4dea17e6cf00818596482eafffeb5d6678598f96dcb1d235b8ee075aa626": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/108_diaozhui/108_diaozhui.webp",
+      "width": 101,
+      "height": 880,
+      "bytes": 15656,
+      "losslessWebpFrom": "png"
+    },
+    "2eeecdd07a6bf13314c3cf821bf243df0abb3441774b4456571091af8e036fc9": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p5_yinhua/liyue_p5_yinhua.webp",
+      "width": 157,
+      "height": 250,
+      "bytes": 14664,
+      "losslessWebpFrom": "png"
+    },
+    "30b956e46bffdaba2830c0d9c59469cb16552ac117b2db96fa419adc9d062036": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/bg25d_an_b/bg25d_an_b.webp",
+      "width": 806,
+      "height": 429,
+      "bytes": 43210,
+      "losslessWebpFrom": "png"
+    },
+    "30fb72133539723cef92142e9c587ac1dc0375280f471f188d051469a7cc7d0c": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/talk_fire/talk_fire.webp",
+      "width": 382,
+      "height": 1917,
+      "bytes": 46028,
+      "losslessWebpFrom": "png"
+    },
+    "32221c63c4fbe887086e0887f015a8da066a3346d8fffed6a784ab654f9b0c26": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/dangao_pd_a/dangao_pd_a.webp",
+      "width": 224,
+      "height": 560,
+      "bytes": 32674,
+      "losslessWebpFrom": "png"
+    },
+    "3266b64d5d760ef66012f70975578fa98b30d4f64a68980a7906eee4c1169b06": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/gs_fmountain/gs_fmountain.webp",
+      "width": 2011,
+      "height": 977,
+      "bytes": 522914,
+      "losslessWebpFrom": "png"
+    },
+    "328f64667594fe5e2f8a2c905bb59a067597bf604730b87237f8066ae68cd995": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/225_kong/225_kong.webp",
+      "width": 1069,
+      "height": 819,
+      "bytes": 318832,
+      "losslessWebpFrom": "png"
+    },
+    "32e5947a7735c38115d87042397ecc4f657f6fb58a8e6c1545ff8ca0bbe5ad8d": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_xinlin/main_xinlin.webp",
+      "width": 774,
+      "height": 920,
+      "bytes": 270172,
+      "losslessWebpFrom": "png"
+    },
+    "32f89503951fd04f280a54b60e37a8e591547134df509b9c69894d5050127bfd": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/6AI_BG6/6AI_BG6.webp",
+      "width": 1593,
+      "height": 1274,
+      "bytes": 1152222,
+      "losslessWebpFrom": "png"
+    },
+    "330909584434140e047b6307a7174cd5c50a7e16d50a09381a3fcd246fb2dc11": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p6_kezhang/liyue_p6_kezhang.webp",
+      "width": 638,
+      "height": 823,
+      "bytes": 161478,
+      "losslessWebpFrom": "png"
+    },
+    "33167f13797504ddc2508d7801ee1ef63599aea63d153d54b9e84bd3933dc443": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_d_books/main_d_books.webp",
+      "width": 2012,
+      "height": 250,
+      "bytes": 197842,
+      "losslessWebpFrom": "png"
+    },
+    "34560b7360b79314d62079117de36597a10f422e8ced5e15dff6f9bf85a7b885": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/kv_fs_paimeng/kv_fs_paimeng.webp",
+      "width": 679,
+      "height": 265,
+      "bytes": 30814,
+      "losslessWebpFrom": "png"
+    },
+    "346978b372c97ae5beb335f7266a8d3e0ff8b787260e4dcb57634c61459a5cca": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/yrz_puren/yrz_puren.webp",
+      "width": 622,
+      "height": 909,
+      "bytes": 344372,
+      "losslessWebpFrom": "png"
+    },
+    "354213925baa4e15f8a9384f99e1bc9bb8eb164f704d7a3f72ab58e12fe6fd53": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_bg_xiaodeng/liyue_bg_xiaodeng.webp",
+      "width": 390,
+      "height": 162,
+      "bytes": 30012,
+      "losslessWebpFrom": "png"
+    },
+    "35fff6f4d501f510e7177a8c0a9bc4444a201ee99c09bf282e46a5ddbacef1a2": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p3_hua/daoqi_p3_hua.webp",
+      "width": 1713,
+      "height": 473,
+      "bytes": 158868,
+      "losslessWebpFrom": "png"
+    },
+    "36d26bcb7181eb251fc2bc0f4d85cce71d6572e422feb2a7a9bfba9cc792e65e": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_fc_xhua_g/kv_fc_xhua_g.webp",
+      "width": 422,
+      "height": 125,
+      "bytes": 39024,
+      "losslessWebpFrom": "png"
+    },
+    "36e850c8b0817f05256c6443a6572ed2483d89e5c36ade1d1438a44bf332b890": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p1_leaf/p1_leaf.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 37492,
+      "losslessWebpFrom": "png"
+    },
+    "3729ba364a2af499c539f7001016ac76ae5af8cd216c4117c2a5b7d92e566817": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/slogan/slogan.png",
+      "width": 1496,
+      "height": 735,
+      "bytes": 172927
+    },
+    "381a7b17e3ba3af0ab01fe190f3b5fb764ecaf48733843be438bbbdb55f9d840": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_cao_f/main_cao_f.webp",
+      "width": 505,
+      "height": 405,
+      "bytes": 88008,
+      "losslessWebpFrom": "png"
+    },
+    "38b182dabc8d3f3f5dcb6910778a27e02e28ef83610fc64f6566254b10cc45c1": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/104_kong_npc/104_kong_npc.webp",
+      "width": 393,
+      "height": 1310,
+      "bytes": 198460,
+      "losslessWebpFrom": "png"
+    },
+    "39169673a11e69f25e87a17a857a2f8938fe39e93cb369304bafa08f1bbbef4e": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/208_paimen/208_paimen.webp",
+      "width": 257,
+      "height": 328,
+      "bytes": 56562,
+      "losslessWebpFrom": "png"
+    },
+    "3949d28f0b5a4eae069a20dd226f28db0bdb77659efb4aa387937cc40f81ca2f": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p5_yun/daoqi_p5_yun.webp",
+      "width": 725,
+      "height": 732,
+      "bytes": 81342,
+      "losslessWebpFrom": "png"
+    },
+    "39f6b2b5dc4620d20a05eb443d9e1d803090f5f43ccf5c5394167a968f94e279": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_p2_yu/fengdan_p2_yu.webp",
+      "width": 1425,
+      "height": 262,
+      "bytes": 66972,
+      "losslessWebpFrom": "png"
+    },
+    "3a11061e92d473cbf40a23342d8f15828106eb51ee814031482b2ad68633e2d9": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_qingzi/fengdan_icon_qingzi.webp",
+      "width": 573,
+      "height": 263,
+      "bytes": 33264,
+      "losslessWebpFrom": "png"
+    },
+    "3a154ddb1cdbcd66b6f3fd3e082e31182dc112a428989a245772ffae7d9d490b": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/108_kong/108_kong.webp",
+      "width": 495,
+      "height": 774,
+      "bytes": 100700,
+      "losslessWebpFrom": "png"
+    },
+    "3a1575a5126ea8bcddf515cf544009082dc7922adeed6f67e548c53de6a09227": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_fc_xhua_i/kv_fc_xhua_i.webp",
+      "width": 304,
+      "height": 327,
+      "bytes": 45494,
+      "losslessWebpFrom": "png"
+    },
+    "3a40d9d3918c8bff3cc2bc1e003c7ed4513899865a4a39fb7eb7d54cd2909b40": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/main_kv_a_bd/main_kv_a_bd.webp",
+      "width": 1953,
+      "height": 369,
+      "bytes": 47720,
+      "losslessWebpFrom": "png"
+    },
+    "3a595706e9977bd6d872eb38bf25b6ac5810c03d73f1aaca00e1ffa4e88d4170": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p4_xianyun/liyue_p4_xianyun.webp",
+      "width": 280,
+      "height": 546,
+      "bytes": 31582,
+      "losslessWebpFrom": "png"
+    },
+    "3b7336e4368e5059c19e81fc861eae7d4144ddd7875bed1ab17d032c9dd251a3": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p7_l_c/liyue_p7_l_c.webp",
+      "width": 794,
+      "height": 451,
+      "bytes": 57368,
+      "losslessWebpFrom": "png"
+    },
+    "3b97b2c3b5bf82f6fa15f464107b34bee2d6789ed9077c28c404f9d68f18f1a2": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/loading_bg_line/loading_bg_line.webp",
+      "width": 1345,
+      "height": 515,
+      "bytes": 181700,
+      "losslessWebpFrom": "png"
+    },
+    "3c60ed1942bf459bc9c941f3dd9b985687c7057eae0caa7def793b5f4be0dd58": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/main_er_a/main_er_a.webp",
+      "width": 428,
+      "height": 1502,
+      "bytes": 131332,
+      "losslessWebpFrom": "png"
+    },
+    "3c672c234de0944485833d685ec6bf391bc6968e5f52aae2d7db8f66f88f9b49": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/mengde_icon_abeiduo/mengde_icon_abeiduo.webp",
+      "width": 279,
+      "height": 634,
+      "bytes": 38458,
+      "losslessWebpFrom": "png"
+    },
+    "3cd4e92b5b335a475be2098b04a90e3539d0b359155489912c9bcfd5cb0e9c30": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_index_deng/daoqi_index_deng.webp",
+      "width": 103,
+      "height": 283,
+      "bytes": 13046,
+      "losslessWebpFrom": "png"
+    },
+    "3d7577c944b4c85c897e934ac4cb94457b944145bea9a2ecdb9e81506d5e4f6d": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/main_kv_a_VFX_b/main_kv_a_VFX_b.png",
+      "width": 1151,
+      "height": 322,
+      "bytes": 22693
+    },
+    "3e1c72beba0a70bf26f350fb300c0b08b9852382a0aae226944764f3e2af7d09": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/main_kv_a_floor/main_kv_a_floor.webp",
+      "width": 1966,
+      "height": 1108,
+      "bytes": 56654,
+      "losslessWebpFrom": "png"
+    },
+    "3e5f6d560d9f03ca48f16cf946cc70281e601b306a3d06976b3a3b965b8dc6f3": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/loading_qiqiu_a/loading_qiqiu_a.webp",
+      "width": 256,
+      "height": 552,
+      "bytes": 28080,
+      "losslessWebpFrom": "png"
+    },
+    "3e96acbd01632b55c3a5c907fbd0f7a7b2ce1d491f289e027aca1d75ab9650f7": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/main_yuan_yun_a/main_yuan_yun_a.webp",
+      "width": 393,
+      "height": 244,
+      "bytes": 21532,
+      "losslessWebpFrom": "png"
+    },
+    "3eefbaa1996bd926d0c4b9f97f2e40c8cd74576841a74e906a5acc952689a7dd": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/ct_b_b/ct_b_b.webp",
+      "width": 377,
+      "height": 1166,
+      "bytes": 260632,
+      "losslessWebpFrom": "png"
+    },
+    "3fd04468e2491b885f95380677eede0858445abdd1dd2aa5c01f18daf103f5af": {
+      "path": "assets/genshin/events/e20260408land-gmdt0n/sy_paimon/sy_paimon.webp",
+      "width": 2048,
+      "height": 1024,
+      "bytes": 516012,
+      "losslessWebpFrom": "png"
+    },
+    "402bb39f1b2e161e0deea9443d5b3e2ce6b1c43275ea03dd73bfe27481a27f42": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/105b_kong/105b_kong.webp",
+      "width": 367,
+      "height": 1883,
+      "bytes": 182246,
+      "losslessWebpFrom": "png"
+    },
+    "402da1f7a61cfb13b9720fdfe23d095181d18ad42d07c842782a97f34ef9dfd1": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/209_paimen/209_paimen.webp",
+      "width": 337,
+      "height": 502,
+      "bytes": 115966,
+      "losslessWebpFrom": "png"
+    },
+    "40b09797c0bbca56c85f4958bc0ca1f983d525f55a1daa4bfb0d8e59250e6aa3": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_qilianlian/daoqi_icon_qilianlian.webp",
+      "width": 928,
+      "height": 238,
+      "bytes": 57626,
+      "losslessWebpFrom": "png"
+    },
+    "423afe88b4b0d84d47067771c008d1c21b18357abe6c9d354d60bbc1ff79e057": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/jzt/jzt.webp",
+      "width": 552,
+      "height": 462,
+      "bytes": 128520,
+      "losslessWebpFrom": "png"
+    },
+    "42881af182d9fa0c288fe0d200792efb77d4b64a407e1f1ad993ee1de4367321": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/b_leqiqiu/b_leqiqiu.webp",
+      "width": 2048,
+      "height": 1163,
+      "bytes": 316052,
+      "losslessWebpFrom": "png"
+    },
+    "429edab69e9b99e5cd3211368166c02ea7de15168139b4d8833951e0c6d45254": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p6_shuiming_3d/liyue_p6_shuiming_3d.webp",
+      "width": 1202,
+      "height": 363,
+      "bytes": 43442,
+      "losslessWebpFrom": "png"
+    },
+    "42b2679b7edfbcd7cad3bd25363dea01880c6a45237093aa72244e25680122ab": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_beizi_d/main_beizi_d.webp",
+      "width": 458,
+      "height": 154,
+      "bytes": 34134,
+      "losslessWebpFrom": "png"
+    },
+    "42f221493a933801e75db4b431c4d33b608d18f2769250b98897e7d71cbc5e6a": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/107_ying/107_ying.webp",
+      "width": 369,
+      "height": 1037,
+      "bytes": 137582,
+      "losslessWebpFrom": "png"
+    },
+    "43a2ff0b998260654f98039e7f52926549ebcae0f6813e798f80020585f3788d": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p2_huiyi_d/p2_huiyi_d.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 580622,
+      "losslessWebpFrom": "png"
+    },
+    "43aa0199fa69ea244d9d8188907671c305b799290cdc1300868fa9483b4d3da0": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/index_maweika/index_maweika.webp",
+      "width": 2048,
+      "height": 1790,
+      "bytes": 864604,
+      "losslessWebpFrom": "png"
+    },
+    "43d5ce8f635a8ac9d75712a45453d47e47bef61b74347f79dc095f248d1d5448": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p7_dao/liyue_p7_dao.webp",
+      "width": 1113,
+      "height": 183,
+      "bytes": 27900,
+      "losslessWebpFrom": "png"
+    },
+    "4467805cdb81aef47d82a6f5defbb807bf6aeffcb83f586521dd9415e97a8e54": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_xianlin/liyue_icon_xianlin.webp",
+      "width": 312,
+      "height": 728,
+      "bytes": 42966,
+      "losslessWebpFrom": "png"
+    },
+    "44b2f15e3fc0b6a3daafe7d708aa13988a833dd5587e824a2cad78cc2ef55112": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p7_yun/liyue_p7_yun.webp",
+      "width": 1136,
+      "height": 158,
+      "bytes": 30398,
+      "losslessWebpFrom": "png"
+    },
+    "44bc518d483597463a8049ff553196ed0bd9b9e1eb47bdc709af97c00bf2ab72": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/p3_opo_a/p3_opo_a.webp",
+      "width": 2048,
+      "height": 619,
+      "bytes": 113662,
+      "losslessWebpFrom": "png"
+    },
+    "44f3a2aa4c93cab3d1f2aca024a46df19564e2b7657802c75b4c9e0ff4ac68dd": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_linnite/fengdan_icon_linnite.webp",
+      "width": 607,
+      "height": 263,
+      "bytes": 40444,
+      "losslessWebpFrom": "png"
+    },
+    "45f324cafe83e8b3deaf73669aecca1eda576dccac36685161bfdb98ad2674e1": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/d_ms_fire/d_ms_fire.webp",
+      "width": 1714,
+      "height": 1080,
+      "bytes": 310364,
+      "losslessWebpFrom": "png"
+    },
+    "464e7d13a2db70ce34fd47197061717a292eda40bcc1a65a04f47d2c24f3ca9a": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p1_floor/p1_floor.webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 2499304,
+      "losslessWebpFrom": "png"
+    },
+    "465f2bcc2182175f3f8a837f2030ded019ef1828567442309c492fb760c493d9": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/ct_d_b/ct_d_b.webp",
+      "width": 479,
+      "height": 1206,
+      "bytes": 262712,
+      "losslessWebpFrom": "png"
+    },
+    "4711721af92420167632a291cee6954908df37c751cb96ac1dff9bf985277126": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/qiasika/qiasika.webp",
+      "width": 2048,
+      "height": 1025,
+      "bytes": 296418,
+      "losslessWebpFrom": "png"
+    },
+    "47785e9479a1d9bfc951966e3d496ab6340d3a0d5d6246761a95a8f0bd7f09f0": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx3_lei/szx3_lei.webp",
+      "width": 1249,
+      "height": 496,
+      "bytes": 288766,
+      "losslessWebpFrom": "png"
+    },
+    "47c7edb89249c1a1a0349a899c80f4504bf02405cef5076933e05ed12f81ff63": {
+      "path": "assets/genshin/events/e20260114invite-kst075/ctc_bg/ctc_bg.webp",
+      "width": 1273,
+      "height": 1964,
+      "bytes": 489196,
+      "losslessWebpFrom": "png"
+    },
+    "49151d29dfec4345bf39ad6453d0720774b22575a4b662e51fda1a7592fa3b9f": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p6_lu/liyue_p6_lu.webp",
+      "width": 1230,
+      "height": 291,
+      "bytes": 108328,
+      "losslessWebpFrom": "png"
+    },
+    "4a7cdcb8065f72661d38ae2b0b417fc683236416b17655895d8fef3173aa4ea6": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/main_bg_deng/main_bg_deng.webp",
+      "width": 1448,
+      "height": 449,
+      "bytes": 181974,
+      "losslessWebpFrom": "png"
+    },
+    "4a8c3ea6232119a17bc8900d6fdd0c2abeb5ae0595cc0c9768ace672d962f82b": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/d_shan_b/d_shan_b.png",
+      "width": 1400,
+      "height": 486,
+      "bytes": 79032
+    },
+    "4ac5c28635f3eeeef1da4c0bd68d706f988afc08b05f5702a54e8fd3dad93b71": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx4_cao/szx4_cao.webp",
+      "width": 1459,
+      "height": 534,
+      "bytes": 325140,
+      "losslessWebpFrom": "png"
+    },
+    "4afc1d13dca31bd1842277086b01f89479c8284f30081dbcb932e1703b66ebaa": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/4FEI_REN/4FEI_REN.webp",
+      "width": 1021,
+      "height": 779,
+      "bytes": 825560,
+      "losslessWebpFrom": "png"
+    },
+    "4b9094bcd729b514d9c8434892e2a545335ecea8d75f842a0117ebcd63eb6701": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_cao_g/main_cao_g.webp",
+      "width": 123,
+      "height": 361,
+      "bytes": 28798,
+      "losslessWebpFrom": "png"
+    },
+    "4ba2acb8c3225df68b98a561ffac0e7fe32fa891a24961b0b789a5d846ec827b": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_xf_hua_a/kv_xf_hua_a.webp",
+      "width": 424,
+      "height": 218,
+      "bytes": 90950,
+      "losslessWebpFrom": "png"
+    },
+    "4bb967295be8824bbe24b7403bae38c154d8f42bbba2c049c0a5f1b3550ea9be": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/101b_hua_l/101b_hua_l.webp",
+      "width": 219,
+      "height": 740,
+      "bytes": 77644,
+      "losslessWebpFrom": "png"
+    },
+    "4bcef99c234515e5d5fb227049c49f15fb77ae0cfe8961556f3cdbfdee041a6e": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_xiaolu/daoqi_icon_xiaolu.webp",
+      "width": 278,
+      "height": 706,
+      "bytes": 42076,
+      "losslessWebpFrom": "png"
+    },
+    "4c05e01da13943b24c18ff64a2da2665b945b98b5f875afb60bd3e0cd34742fd": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/gs_dragon/gs_dragon.webp",
+      "width": 1454,
+      "height": 537,
+      "bytes": 201536,
+      "losslessWebpFrom": "png"
+    },
+    "4c39ddfe10f17e54c438774fc9ee416b3cf18b3c67b4ddf1861fd15fa697988b": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/mainbg_xingxing/mainbg_xingxing.webp",
+      "width": 80,
+      "height": 266,
+      "bytes": 13894,
+      "losslessWebpFrom": "png"
+    },
+    "4c96ee6836a97acb3015d623d35f1cefb157fb3f7d2423859de53be5695db8cb": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_laiosili/fengdan_icon_laiosili.webp",
+      "width": 534,
+      "height": 323,
+      "bytes": 33650,
+      "losslessWebpFrom": "png"
+    },
+    "4cd745d8feb75f5553bd13e3ae4e79c3dd95821771bc693bb1be1380ab2c151d": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/chuizi/chuizi.webp",
+      "width": 319,
+      "height": 125,
+      "bytes": 22208,
+      "losslessWebpFrom": "png"
+    },
+    "4e275bb054bb1ebdef59957739a311de4017ed3264e08b0703e9e690ab927eb7": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_fc_xhua_d/kv_fc_xhua_d.webp",
+      "width": 308,
+      "height": 281,
+      "bytes": 52338,
+      "losslessWebpFrom": "png"
+    },
+    "4f87f9bf96d0bc519e32c9ba07f5205bfa8ba52714e5d3278ee9eeeb024af3a5": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p3_speedline/a_p3_speedline.webp",
+      "width": 1429,
+      "height": 332,
+      "bytes": 41946,
+      "losslessWebpFrom": "png"
+    },
+    "50202af261f9d2ab9bc9e3b0235c790ba2be70f5c69446ad162fca07b30d6f91": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_fc_xhua_f/kv_fc_xhua_f.webp",
+      "width": 323,
+      "height": 191,
+      "bytes": 41998,
+      "losslessWebpFrom": "png"
+    },
+    "5072b05b7dda9aa82a3ea0ee90fda6c2027da6c64bad9ec2d3a92422413283cd": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_d/kv_dahua_d.webp",
+      "width": 1217,
+      "height": 165,
+      "bytes": 141902,
+      "losslessWebpFrom": "png"
+    },
+    "5109fd38e8b1188ff7ef7b2d166debaac566c2d9ad44a39f80094b660241c3b5": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/103_kong/103_kong.webp",
+      "width": 659,
+      "height": 1944,
+      "bytes": 484946,
+      "losslessWebpFrom": "png"
+    },
+    "525e13848927445b43e4f2a04ac56af4a4d66d37b3c3d35fd3a63d4efdec695b": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/0FG/0FG.webp",
+      "width": 63,
+      "height": 250,
+      "bytes": 17138,
+      "losslessWebpFrom": "png"
+    },
+    "527cf5211d496db8e9ccdd7f409581c044ef240af4c97a26d1bf9790e0966b9f": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/220_kong/220_kong.webp",
+      "width": 421,
+      "height": 1260,
+      "bytes": 158508,
+      "losslessWebpFrom": "png"
+    },
+    "53a43520650240afd1763703673dab33015055225bc0d65c68dd69089cc1905b": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/6AI_BG2/6AI_BG2.webp",
+      "width": 332,
+      "height": 1193,
+      "bytes": 183608,
+      "losslessWebpFrom": "png"
+    },
+    "5416943fd038436e347cc7d117b646071edbae5603d8ae86490203a39673ea6e": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/shu2/shu2.webp",
+      "width": 397,
+      "height": 452,
+      "bytes": 90102,
+      "losslessWebpFrom": "png"
+    },
+    "5428e9d2310e431416f74d45eea9047425c6c17e164a9a9b2fd8b566a11f1be9": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/zhiwu2/zhiwu2.webp",
+      "width": 1033,
+      "height": 304,
+      "bytes": 152734,
+      "losslessWebpFrom": "png"
+    },
+    "55a52e214e185df849b22c7783536f60f2fae2f67d2c8ea9fd5ca970b791771e": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p1_traveler/p1_traveler.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 256752,
+      "losslessWebpFrom": "png"
+    },
+    "55c938a07c62089af20ba21850e3535ac91bc2c8a2f5b6dcf6a0754ca13b7b63": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_xiaogong/daoqi_icon_xiaogong.webp",
+      "width": 259,
+      "height": 660,
+      "bytes": 46194,
+      "losslessWebpFrom": "png"
+    },
+    "55d9094474548e28fa932177fc5ed1f25edbf7cbcc3e60cf5c879167680dcb5c": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/yianshan_side/yianshan_side.webp",
+      "width": 1905,
+      "height": 396,
+      "bytes": 280598,
+      "losslessWebpFrom": "png"
+    },
+    "5610cbd81e4bb61d9a7482872a99f7a2aacd0e8057b8b02a85a3e03e68ef774e": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_zaoyou/daoqi_icon_zaoyou.webp",
+      "width": 238,
+      "height": 601,
+      "bytes": 37710,
+      "losslessWebpFrom": "png"
+    },
+    "5629d1a18aa48f19116375ebdab7d7bdcd3b772e7aa5db6e8c3c0e64785f640d": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/mengde_bg_yun/mengde_bg_yun.webp",
+      "width": 865,
+      "height": 707,
+      "bytes": 73240,
+      "losslessWebpFrom": "png"
+    },
+    "56359dc0f09bd9bee63d0026370dc1ff0477addc72fb4faf785b0de0efd72bf4": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p4_yinfei/liyue_p4_yinfei.webp",
+      "width": 259,
+      "height": 932,
+      "bytes": 60758,
+      "losslessWebpFrom": "png"
+    },
+    "5681830ac2999bcfad600af4baa637e80bc6c500af18acf4be68e94d9388cbc5": {
+      "path": "assets/genshin/events/e20260114invite-kst075/ctc_rewards/ctc_rewards.webp",
+      "width": 447,
+      "height": 93,
+      "bytes": 38294,
+      "losslessWebpFrom": "png"
+    },
+    "58f22c933bc462d542c4eaae219c5289fec48c06da7c40ad86ee8eef3809af72": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p1_diming_c/liyue_p1_diming_c.webp",
+      "width": 1278,
+      "height": 206,
+      "bytes": 50742,
+      "losslessWebpFrom": "png"
+    },
+    "5c1e733fde3da0b1a52ba57965eed3b2fbca403841886522bff11d0b2d30ee3b": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/204_ying/204_ying.webp",
+      "width": 334,
+      "height": 736,
+      "bytes": 100568,
+      "losslessWebpFrom": "png"
+    },
+    "5c3b4223a639a14371b9b2318fd62b17fe5f8b9989f9b7c9da641356a189582c": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p1_huiyi_line/p1_huiyi_line.webp",
+      "width": 2048,
+      "height": 512,
+      "bytes": 404796,
+      "losslessWebpFrom": "png"
+    },
+    "5c8529aecc81a779cbfe8b388df468385fe5ea1666e4289f7496af29dd012c6f": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/p2_er_a/p2_er_a.webp",
+      "width": 2048,
+      "height": 847,
+      "bytes": 1067790,
+      "losslessWebpFrom": "png"
+    },
+    "5ca507beddbe10f1a6a5603bfd518a443f51d5920ac48edf96b2dc303f280a30": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p1_yun_a/liyue_p1_yun_a.webp",
+      "width": 1592,
+      "height": 649,
+      "bytes": 146498,
+      "losslessWebpFrom": "png"
+    },
+    "5ce8ae7f50f8282423c389b0c3687cdcce3c5a00d0dab67641e7738d6f0e500f": {
+      "path": "assets/genshin/events/e20260114invite-kst075/gc_win/gc_win.webp",
+      "width": 1962,
+      "height": 360,
+      "bytes": 464290,
+      "losslessWebpFrom": "png"
+    },
+    "5ce9f422ecb0d61907b920ff5ad7116ff0ef4eef7cdbc1b12baca1213a24bd54": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/a_huotai/a_huotai.webp",
+      "width": 555,
+      "height": 354,
+      "bytes": 22120,
+      "losslessWebpFrom": "png"
+    },
+    "5d5658b6cb5abd424f263b0e6e6c67bd03dee0ab5dc294f6e23be50889df4f1e": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_fc_xhua_c/kv_fc_xhua_c.webp",
+      "width": 246,
+      "height": 351,
+      "bytes": 53496,
+      "losslessWebpFrom": "png"
+    },
+    "5e6fb4ecfa7a2c756a571ba775d1e41d6262409eeb659a8de544ad6a62f12758": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p1_yin_b/a_p1_yin_b.png",
+      "width": 976,
+      "height": 564,
+      "bytes": 49181
+    },
+    "5f36f26fca2d42882f0f3aa4e9522e81d230833a1e9d507abfa5b138288936bb": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/yrz_choujue/yrz_choujue.webp",
+      "width": 558,
+      "height": 1936,
+      "bytes": 570584,
+      "losslessWebpFrom": "png"
+    },
+    "5f424bd562c803229e94f1a4fd67c053ceee9d1e0f5d550fc74af0fe5125794e": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/104_ying_npc/104_ying_npc.webp",
+      "width": 307,
+      "height": 1465,
+      "bytes": 200106,
+      "losslessWebpFrom": "png"
+    },
+    "5f48758470fa8011a8b3fdb4748880008a13422503d4c7106ae531c373372831": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/209_ying/209_ying.webp",
+      "width": 425,
+      "height": 577,
+      "bytes": 165870,
+      "losslessWebpFrom": "png"
+    },
+    "5f7eeb3685ac510fd115a04735622fc2c6ae355b7153fcab4f0a1237a678f675": {
+      "path": "assets/genshin/events/e20260114invite-kst075/gc_sha_l/gc_sha_l.webp",
+      "width": 1039,
+      "height": 1093,
+      "bytes": 591032,
+      "losslessWebpFrom": "png"
+    },
+    "609845f9a49a58f1f23736344b7dacc73dc636378eab148824c26f7cbc756bb8": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/103_yinhua/103_yinhua.webp",
+      "width": 127,
+      "height": 423,
+      "bytes": 18040,
+      "losslessWebpFrom": "png"
+    },
+    "62012d80ae06959303a8e0beac71f5ad42879a4c38be0934c36867a925512f84": {
+      "path": "assets/genshin/events/e20261204album/loading_bar/loading_bar.webp",
+      "width": 861,
+      "height": 109,
+      "bytes": 9292,
+      "losslessWebpFrom": "png"
+    },
+    "62b7adbd9b5871c77d91e832cb691e292b8809efbbd415bc9f0c4eca1dc511d9": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_xhua_c/kv_xhua_c.webp",
+      "width": 450,
+      "height": 159,
+      "bytes": 55310,
+      "losslessWebpFrom": "png"
+    },
+    "62b895b9d9681795e6c6daa80e102f0c329100163174f20f0a1a050b6de90bf0": {
+      "path": "assets/genshin/events/e20260114invite-kst075/rlr_hua_r_b/rlr_hua_r_b.webp",
+      "width": 198,
+      "height": 291,
+      "bytes": 30822,
+      "losslessWebpFrom": "png"
+    },
+    "632138f7ece5c68b7a9535cc3e585d68ef09593c2e0452dcf8531b285d0f93fc": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_yanshan_wk/kv_yanshan_wk.webp",
+      "width": 2048,
+      "height": 950,
+      "bytes": 425080,
+      "losslessWebpFrom": "png"
+    },
+    "63ba0a7290a56fbb8da17680fec3b3a991c3db9c80fc07ed1b5b7f469d7b58c8": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/5GUODU/5GUODU.webp",
+      "width": 1010,
+      "height": 822,
+      "bytes": 373140,
+      "losslessWebpFrom": "png"
+    },
+    "63bace156d50b1cf4a00f5f61a5a8ab22b7d6020d5d443e3e980ab547a0812d3": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/227_kong/227_kong.webp",
+      "width": 800,
+      "height": 1741,
+      "bytes": 239706,
+      "losslessWebpFrom": "png"
+    },
+    "63f0236ca6e5949db941e00b52d9d17e3faf36f5ababdfaae8f6a634fe3fe041": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p1_lan_down/daoqi_p1_lan_down.webp",
+      "width": 1202,
+      "height": 1209,
+      "bytes": 188172,
+      "losslessWebpFrom": "png"
+    },
+    "6404e3827f8725c167ba997277d88c1133d2be364cfdd7a3f5d8b61f4bba7257": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/start_shizi/start_shizi.webp",
+      "width": 677,
+      "height": 842,
+      "bytes": 153540,
+      "losslessWebpFrom": "png"
+    },
+    "6425ed10f7f1ad06b68fada4952f1223cb648f576057518049d3ffcca34765d7": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_m_ice_a/kv_m_ice_a.webp",
+      "width": 562,
+      "height": 933,
+      "bytes": 46778,
+      "losslessWebpFrom": "png"
+    },
+    "642f14919bb4ec83dab8e1e6dc8fb4f8b44ddca35d81620e22b4856c86a8f215": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_beizi_e/main_beizi_e.webp",
+      "width": 631,
+      "height": 136,
+      "bytes": 46978,
+      "losslessWebpFrom": "png"
+    },
+    "645c8b18d8c0c6b91816c3a89691d1dd6033ea8affceca2c1931386a263bf195": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/index_long_a/index_long_a.webp",
+      "width": 1302,
+      "height": 221,
+      "bytes": 41858,
+      "losslessWebpFrom": "png"
+    },
+    "6476ac45bd4e9fd3b3bf0655cf92cd792998b7e63b986b5f38be6913cbf46af2": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/108_yinguancheng/108_yinguancheng.webp",
+      "width": 185,
+      "height": 1061,
+      "bytes": 39554,
+      "losslessWebpFrom": "png"
+    },
+    "647a7abcac5fcf8f9c432456d9c63c56037f3a197859d3be6082618fb6b312b9": {
+      "path": "assets/genshin/events/e20260114invite-kst075/rlr_hua_r_c/rlr_hua_r_c.webp",
+      "width": 270,
+      "height": 364,
+      "bytes": 46284,
+      "losslessWebpFrom": "png"
+    },
+    "64de3e1cf5159101e573946c096749e241fda7c48600f121f899152537cab649": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/npc_b_l/npc_b_l.webp",
+      "width": 753,
+      "height": 361,
+      "bytes": 54126,
+      "losslessWebpFrom": "png"
+    },
+    "65e663897d2d8322bccea59179f492ceeff315a67f9132ccf6bc6c139e46b1ee": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p6_moon/liyue_p6_moon.webp",
+      "width": 242,
+      "height": 391,
+      "bytes": 30974,
+      "losslessWebpFrom": "png"
+    },
+    "661c7b956933dd18944ace32fbdad268cc7176f165d78ff623d54bb093d5d7b9": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/kv_startape_star/kv_startape_star.webp",
+      "width": 482,
+      "height": 115,
+      "bytes": 17618,
+      "losslessWebpFrom": "png"
+    },
+    "668929f3cc2a53523fdbf0e4d57587bc461818675197e4599568662951b9f97e": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/226_ying/226_ying.webp",
+      "width": 1583,
+      "height": 1196,
+      "bytes": 417702,
+      "losslessWebpFrom": "png"
+    },
+    "675c8fc85fb2270c023556a3da0a5dea13ef54a00b1a231124b9f9d04400f137": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/main_flash_l/main_flash_l.webp",
+      "width": 130,
+      "height": 331,
+      "bytes": 15160,
+      "losslessWebpFrom": "png"
+    },
+    "6818114605ae31fbc17a44f761d2a94cb08ebf5aac752606784616aa69d75da2": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/loading_bar/loading_bar.webp",
+      "width": 1406,
+      "height": 538,
+      "bytes": 20850,
+      "losslessWebpFrom": "png"
+    },
+    "6897e6687818b7ef0d6256ba845630a3a735e7f803d0bd1205f3c44cd8dd7ef2": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/loading_zhuangshi/loading_zhuangshi.webp",
+      "width": 512,
+      "height": 128,
+      "bytes": 10062,
+      "losslessWebpFrom": "png"
+    },
+    "68eb6f499123ab8fc00b3a5164c3d8421fd1ef8eddce5f07ce446a3512663129": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_tx_flash/kv_tx_flash.webp",
+      "width": 525,
+      "height": 296,
+      "bytes": 33660,
+      "losslessWebpFrom": "png"
+    },
+    "6925a8eb9d69c34389597b22a320b3739e30fc8feda51dc936775f2d4ae0a37e": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_zc_hua_e/kv_zc_hua_e.webp",
+      "width": 323,
+      "height": 262,
+      "bytes": 74184,
+      "losslessWebpFrom": "png"
+    },
+    "6a505a51d5c898d8f343e97f06c9d12add6891d8f5ffe8b78897240d41816c46": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/d_line_h/d_line_h.png",
+      "width": 1747,
+      "height": 1443,
+      "bytes": 274838
+    },
+    "6a50e2f7818554a3fb62e4a88f8544bb24440872ed0ff253cec6bf5193998058": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/6AI_BG5/6AI_BG5.webp",
+      "width": 531,
+      "height": 470,
+      "bytes": 103026,
+      "losslessWebpFrom": "png"
+    },
+    "6aa913a9429d7b16fd87a1df3dfba01350610221a1ed16e6a43e51930c3ce152": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p6_shu/daoqi_p6_shu.webp",
+      "width": 619,
+      "height": 370,
+      "bytes": 30022,
+      "losslessWebpFrom": "png"
+    },
+    "6ac3b7c7b4814bcae0ffe765c108e45df916d56d4484142b2cb5f2cbfd95f798": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/dangao_qiqiu/dangao_qiqiu.webp",
+      "width": 350,
+      "height": 549,
+      "bytes": 51738,
+      "losslessWebpFrom": "png"
+    },
+    "6adf5cf3620ca40602292e7009462e8b51117e168657f85d598f14f92d02e9b3": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/d_yun/d_yun.png",
+      "width": 1102,
+      "height": 344,
+      "bytes": 35104
+    },
+    "6aefc4b9523f727fe9f7195f3f4fc11dbc9abcee8e45f476c6de68e1e1989d25": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/106_ying/106_ying.webp",
+      "width": 594,
+      "height": 836,
+      "bytes": 202212,
+      "losslessWebpFrom": "png"
+    },
+    "6b9f00e75d6c87bfdc2df7d0f49757d6cc582ccfec0db2fa2b7ffda72dba9e12": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/220_ying/220_ying.webp",
+      "width": 445,
+      "height": 1447,
+      "bytes": 155214,
+      "losslessWebpFrom": "png"
+    },
+    "6be51f1a162a56ee773c6a8bf18e4cb3cea01c8a88ece3b5efcdeaedede22fb6": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p2_mwk/c_p2_mwk.png",
+      "width": 746,
+      "height": 1024,
+      "bytes": 96137
+    },
+    "6c0b42f9a7ba990afd59d62ef3ecfca3ae486a1a69ec05dee93377845772b894": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_yanshan_k/kv_yanshan_k.webp",
+      "width": 686,
+      "height": 1597,
+      "bytes": 363136,
+      "losslessWebpFrom": "png"
+    },
+    "6cf088fbf0402c92e665ea20a61d2e28783dc147e537c2699bfa690093230ba0": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/main_qiliu_l/main_qiliu_l.webp",
+      "width": 496,
+      "height": 364,
+      "bytes": 26720,
+      "losslessWebpFrom": "png"
+    },
+    "6d8c407a52557b52c5a3de89ac4aea6a49c2b549c0ef91b7a9e4d2b1b61bb5ff": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/loading_shuzi_r_a/loading_shuzi_r_a.webp",
+      "width": 1521,
+      "height": 761,
+      "bytes": 174492,
+      "losslessWebpFrom": "png"
+    },
+    "6dfce7dc37f761f6becae4be1a9b14ef6354c823c461bc44fce4dc8c388102f2": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p4_hutao/liyue_p4_hutao.webp",
+      "width": 585,
+      "height": 260,
+      "bytes": 35194,
+      "losslessWebpFrom": "png"
+    },
+    "6f12fc86d5f619db254b0c5c0c75775133bd4b727cb2a45bb4c8e4925d3cabbd": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_jiaming/liyue_icon_jiaming.webp",
+      "width": 809,
+      "height": 243,
+      "bytes": 41452,
+      "losslessWebpFrom": "png"
+    },
+    "6f500d706ca81ae674397c2b80127b3b0eb42022baf660ec4ecb74489f9200ce": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/game_bei_a/game_bei_a.webp",
+      "width": 1223,
+      "height": 308,
+      "bytes": 138380,
+      "losslessWebpFrom": "png"
+    },
+    "6f97488199eaa9be1f8f4bf8d4585537928d10b926a6456dc52e4613ee3516e3": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/main_kv_a_VFX_a/main_kv_a_VFX_a.png",
+      "width": 683,
+      "height": 690,
+      "bytes": 38623
+    },
+    "6fb7b04f449d65a402459ffdbd5b81062fc13048d101a25924160493b2e99d26": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_yunjin/liyue_icon_yunjin.webp",
+      "width": 415,
+      "height": 950,
+      "bytes": 66848,
+      "losslessWebpFrom": "png"
+    },
+    "70550cadd4786524a09ee57cb53496b62cbf9687d3ac678155a1e388ef65c59f": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/game_bg_icon/game_bg_icon.webp",
+      "width": 519,
+      "height": 1040,
+      "bytes": 416566,
+      "losslessWebpFrom": "png"
+    },
+    "7146bf72d363828a1aec963abaf481bd1ef2a6d380827e29375363b42db13167": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/window_a/window_a.webp",
+      "width": 410,
+      "height": 110,
+      "bytes": 14448,
+      "losslessWebpFrom": "png"
+    },
+    "74cbd7d6bceab045fd4f07c695cbadd9deb05a21e06964770670ddf378aec8f2": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/game_shan_a_l/game_shan_a_l.webp",
+      "width": 901,
+      "height": 842,
+      "bytes": 150138,
+      "losslessWebpFrom": "png"
+    },
+    "7512a2ee1287a4b729d1e0a520ee7cde09b514a03a3ddd4b2197ef583459b7bd": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/main_sjqiu/main_sjqiu.webp",
+      "width": 1834,
+      "height": 951,
+      "bytes": 1017308,
+      "losslessWebpFrom": "png"
+    },
+    "75241d59108687d02a6c3a87942295c0ecd82471e566ec3005b39143257dce3e": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_la/kv_dahua_la.webp",
+      "width": 490,
+      "height": 376,
+      "bytes": 83854,
+      "losslessWebpFrom": "png"
+    },
+    "75bc2a6c7c656be0c3b1674e9d6308b5bab582bedd5f198b0d2aff82ec75f102": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p3_moon/p3_moon.webp",
+      "width": 2048,
+      "height": 512,
+      "bytes": 304374,
+      "losslessWebpFrom": "png"
+    },
+    "7666b5e2f8421c9e3e2ac66fedc6ef25f16fe0e6a5f469ab862810cff5cb9776": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/230_kong/230_kong.webp",
+      "width": 778,
+      "height": 840,
+      "bytes": 193998,
+      "losslessWebpFrom": "png"
+    },
+    "76a5884b21bcb5782b51e14122a9440d186d2f44819ebeb1517895b999da14c1": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_jiuzhiren/daoqi_icon_jiuzhiren.webp",
+      "width": 273,
+      "height": 650,
+      "bytes": 46532,
+      "losslessWebpFrom": "png"
+    },
+    "76d7d249c1fe174a1cb74c383d49caebca379d5fd4486d8062d2d3d960c34555": {
+      "path": "assets/genshin/events/e20261204album/main_tai_b/main_tai_b.webp",
+      "width": 338,
+      "height": 968,
+      "bytes": 143236,
+      "losslessWebpFrom": "png"
+    },
+    "7732191922830205dee08ba31394f3afa774cb9c5e4091db4497cb149ade3c81": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_shenhe/liyue_icon_shenhe.webp",
+      "width": 612,
+      "height": 335,
+      "bytes": 43930,
+      "losslessWebpFrom": "png"
+    },
+    "77705521ee9da285118081dbda6afee90e52872d6292324d894afd28447b30a8": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/215_paimen/215_paimen.webp",
+      "width": 286,
+      "height": 778,
+      "bytes": 150496,
+      "losslessWebpFrom": "png"
+    },
+    "78639810781db66e78b6df9bf7e04d2cd2d2ebecbcb9ee69948dba7249d77304": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_shenhe_hu/liyue_icon_shenhe_hu.webp",
+      "width": 347,
+      "height": 122,
+      "bytes": 11778,
+      "losslessWebpFrom": "png"
+    },
+    "797bdb7ce2000116f1ae79b873a55fad255365506b6e8a2bf79849972e894027": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/yrz_gongji/yrz_gongji.webp",
+      "width": 1502,
+      "height": 433,
+      "bytes": 367474,
+      "losslessWebpFrom": "png"
+    },
+    "79a516cb28d074ae6c38d6d2c2df13f24990666048715dd35f612eabbdca28ea": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/DEFAULT_SPINE/DEFAULT_SPINE.webp",
+      "width": 241,
+      "height": 325,
+      "bytes": 9006,
+      "losslessWebpFrom": "png"
+    },
+    "79a891b1bef723c906a445fbf28c53c31b7720abeedeb439679839d331c54399": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/108_icon/108_icon.webp",
+      "width": 929,
+      "height": 207,
+      "bytes": 50414,
+      "losslessWebpFrom": "png"
+    },
+    "79e69406b126bb1142f2ddb506136f3aa33c13dbaf7c858031084b514a821770": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/mengde_icon_aiernuo/mengde_icon_aiernuo.webp",
+      "width": 298,
+      "height": 647,
+      "bytes": 42256,
+      "losslessWebpFrom": "png"
+    },
+    "7a0b28600bc8a9b615924be7ba65de46315e5cda5b479aacede228bdd3e5b2fa": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p3_lan_b/c_p3_lan_b.png",
+      "width": 627,
+      "height": 528,
+      "bytes": 32933
+    },
+    "7a446472571e1076cbdb10ba59de56f2b562b0eb7bba143bea3522c46fe41890": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p6_qianshu/daoqi_p6_qianshu.webp",
+      "width": 763,
+      "height": 290,
+      "bytes": 67646,
+      "losslessWebpFrom": "png"
+    },
+    "7ab8b74a1d097e8c65ca242f9e6288351b44e7c7cfc90001a35824378278a168": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/npc_b_r/npc_b_r.png",
+      "width": 311,
+      "height": 933,
+      "bytes": 56764
+    },
+    "7ae8339867df3a8014c6f1761268ad3e059cb93f9d4cfa3a6b946d7967b01c46": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/loading_bar_lqq/loading_bar_lqq.png",
+      "width": 308,
+      "height": 473,
+      "bytes": 44284
+    },
+    "7b1d467aad3391cbaa11ed3850e7603d665e78f85a88605aa4a9ebd5b8423394": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p6_yun/liyue_p6_yun.webp",
+      "width": 2048,
+      "height": 601,
+      "bytes": 131896,
+      "losslessWebpFrom": "png"
+    },
+    "7b90923d73a29d6678a043e1cbb1dd45afa73c0c5bb09ef47515ebe76bba0ebd": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_index_chilun_b/fengdan_index_chilun_b.webp",
+      "width": 722,
+      "height": 1323,
+      "bytes": 212318,
+      "losslessWebpFrom": "png"
+    },
+    "7bd811c180a5f14b3e0112ed7f9a7cdfe240f0e5a97f9666f96ff701266256b2": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/index_long_b/index_long_b.webp",
+      "width": 321,
+      "height": 156,
+      "bytes": 14384,
+      "losslessWebpFrom": "png"
+    },
+    "7bd8f9819b38ac8e1a3d975b5cab19c1284bfe3332774a32d3ef3d588c5081ea": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_fc_xhua_h/kv_fc_xhua_h.webp",
+      "width": 397,
+      "height": 93,
+      "bytes": 42688,
+      "losslessWebpFrom": "png"
+    },
+    "7bf98879d9c23348bae1765d342b277863cecc49f393ea4e6ec92ff92984418e": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_lb/kv_dahua_lb.webp",
+      "width": 506,
+      "height": 1524,
+      "bytes": 364850,
+      "losslessWebpFrom": "png"
+    },
+    "7c7c442519e3c9e867e0ce7adad4046a9b114fd14ce2179a0b1bc27670837216": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/yy_dtree_r/yy_dtree_r.webp",
+      "width": 632,
+      "height": 1045,
+      "bytes": 498682,
+      "losslessWebpFrom": "png"
+    },
+    "7cb7961fe0a368987a2a1eea4ae78a32fa16c3fbbc0b5123975bcc9bcdd555d5": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/6AI_BG1/6AI_BG1.webp",
+      "width": 1271,
+      "height": 372,
+      "bytes": 178376,
+      "losslessWebpFrom": "png"
+    },
+    "7d4a72fb91b3bfa5be12a4c120555dc761efd89d34629f5250834acac8e4fff0": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/109_kong/109_kong.webp",
+      "width": 604,
+      "height": 420,
+      "bytes": 78276,
+      "losslessWebpFrom": "png"
+    },
+    "7d8c45b7ef5a9598bae35c08fd301dbc82053270402685abd4cd9b04cb9b9a4e": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/106_kvbg/106_kvbg.webp",
+      "width": 915,
+      "height": 307,
+      "bytes": 66186,
+      "losslessWebpFrom": "png"
+    },
+    "7dbc30e77ce892c9c36540d1144e6ef06819261397fb2b4ada0effa0fd4160f3": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p6_di_a/daoqi_p6_di_a.webp",
+      "width": 837,
+      "height": 152,
+      "bytes": 27128,
+      "losslessWebpFrom": "png"
+    },
+    "7f4028a22fb3f5e2870c9da77c8a3f72f607e70e33efc4a3eaf459ac51ca3d65": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/211_spine/211_spine.webp",
+      "width": 624,
+      "height": 1357,
+      "bytes": 455920,
+      "losslessWebpFrom": "png"
+    },
+    "7f4ef2efac4137c4e552fd776a00948fdd0ae1711b764a4dfa8f9c374d0fb7c9": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/p2_er_c/p2_er_c.webp",
+      "width": 308,
+      "height": 1364,
+      "bytes": 282534,
+      "losslessWebpFrom": "png"
+    },
+    "7fadb4b4580b4a4b586483ecfdcd1bf6e4ee6b06cf6dc02547029240704e50cc": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p3_cj_c/c_p3_cj_c.webp",
+      "width": 1249,
+      "height": 426,
+      "bytes": 69744,
+      "losslessWebpFrom": "png"
+    },
+    "818308a79844972c21fe51e193ad44694c8811b76e11e3311cfaadc7eb2db8b3": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_xiao/liyue_icon_xiao.webp",
+      "width": 295,
+      "height": 663,
+      "bytes": 38240,
+      "losslessWebpFrom": "png"
+    },
+    "8209b6be052585e1fcd68ef1fd057fdd582ec0ad5f855aa2d7e4c9f07d0f8c4f": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p2_yun_a/a_p2_yun_a.png",
+      "width": 481,
+      "height": 729,
+      "bytes": 20552
+    },
+    "82a71590d02978cd53cc163abfe49e3d20a6c68fefdc271135cdb74cfef4c02b": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_zc_hua_d/kv_zc_hua_d.webp",
+      "width": 484,
+      "height": 292,
+      "bytes": 89606,
+      "losslessWebpFrom": "png"
+    },
+    "82c88332b299e969eda47d16476c0d12c68cb37bbe500ac9003a6707cb6631d0": {
+      "path": "assets/genshin/events/e20260812winter-1npovj/main_btn/main_btn.webp",
+      "width": 697,
+      "height": 396,
+      "bytes": 308120,
+      "losslessWebpFrom": "png"
+    },
+    "837a2d320b4739be4a9d62f0b0221732f906547822695b159ff2da2babca5f75": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p3_flower_R/p3_flower_R.webp",
+      "width": 2048,
+      "height": 512,
+      "bytes": 434138,
+      "losslessWebpFrom": "png"
+    },
+    "83a2a3c3bed4d93fa97d93849a3ff814bc4e5d2d5c79411e694987b5a8577f50": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/6AI_BG4/6AI_BG4.webp",
+      "width": 302,
+      "height": 532,
+      "bytes": 57260,
+      "losslessWebpFrom": "png"
+    },
+    "84cb429d450a6eaf9ab405a1b989182500da105942b3bf5a7f4741ecfdc5735e": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/loading_bg_guan/loading_bg_guan.webp",
+      "width": 2012,
+      "height": 898,
+      "bytes": 66446,
+      "losslessWebpFrom": "png"
+    },
+    "855fedb91f3d758d8426e5f9e753f905fbd8f8626fc0d8c912b4ceea898126b7": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/kv_light/kv_light.webp",
+      "width": 1957,
+      "height": 831,
+      "bytes": 332486,
+      "losslessWebpFrom": "png"
+    },
+    "8575cb7b08255530ad3eede8e41f2aefe8eb7cf8ce0136cdcaf1fc9b592ab4f1": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/kv_fish_a/kv_fish_a.webp",
+      "width": 401,
+      "height": 300,
+      "bytes": 32650,
+      "losslessWebpFrom": "png"
+    },
+    "8596b037ccbd1755e81be7042fb504d49755002a1fb55cb310e9098a04f71094": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/hua2/hua2.webp",
+      "width": 97,
+      "height": 127,
+      "bytes": 11614,
+      "losslessWebpFrom": "png"
+    },
+    "85a40e564ee13b161a3857b307ecc4628873fe35a51ad461bed06691bf206856": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/game_bei_c/game_bei_c.webp",
+      "width": 1203,
+      "height": 308,
+      "bytes": 107036,
+      "losslessWebpFrom": "png"
+    },
+    "85e987e04c38ba307d9ea80da7de9bc321baa1b2aeebc5495b2d69e5fdb98b6a": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/gs_kkk/gs_kkk.webp",
+      "width": 348,
+      "height": 161,
+      "bytes": 28950,
+      "losslessWebpFrom": "png"
+    },
+    "85fdd6675f99546b13d951d7138856ee803b2e44c12ece493f6c6af6c6ec3d29": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p5_yun_def/liyue_p5_yun_def.webp",
+      "width": 1481,
+      "height": 236,
+      "bytes": 65030,
+      "losslessWebpFrom": "png"
+    },
+    "877b8af4d3b12c37c6cd331700976782d3b423d048f930ea9e724036f5f3b3ce": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/npc_fuqian/npc_fuqian.webp",
+      "width": 2048,
+      "height": 287,
+      "bytes": 71938,
+      "losslessWebpFrom": "png"
+    },
+    "87d2f2a046ed59a2c65fedb5b372210abf8f6aad8214003a5caa190085ce7b4f": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_guoba/liyue_icon_guoba.webp",
+      "width": 326,
+      "height": 261,
+      "bytes": 21584,
+      "losslessWebpFrom": "png"
+    },
+    "886ff8217624c7a14b012b8e81c2cccc72da0f09d40b6d10dcd159dec5a8a6cd": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/230_ying/230_ying.webp",
+      "width": 505,
+      "height": 1420,
+      "bytes": 194754,
+      "losslessWebpFrom": "png"
+    },
+    "8882e100e73a7e2e605f5add1f73a495bac4c54740d681dba0067e7126ae57bf": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/loading_xx/loading_xx.webp",
+      "width": 144,
+      "height": 572,
+      "bytes": 27436,
+      "losslessWebpFrom": "png"
+    },
+    "89dbb85a3387f8c4db38a466cda4094418f816607073badeaafc160d1ac69097": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_fc_xhua_b/kv_fc_xhua_b.webp",
+      "width": 313,
+      "height": 220,
+      "bytes": 42676,
+      "losslessWebpFrom": "png"
+    },
+    "89e5635df6740fc2789ae2655d370204f444eaf315fcebe16affbf9b97244c2b": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/103_ying/103_ying.webp",
+      "width": 614,
+      "height": 1999,
+      "bytes": 533960,
+      "losslessWebpFrom": "png"
+    },
+    "8a1e5e1ad3e7b3439e3f021ae9e0a444ca97274fba178e439190d4340196b498": {
+      "path": "assets/genshin/events/e20261204album/main_tai_e/main_tai_e.webp",
+      "width": 405,
+      "height": 683,
+      "bytes": 93078,
+      "losslessWebpFrom": "png"
+    },
+    "8a7aea36e29d38d84ffc75e71d22bd6e3b527f7fe95da4c9881d3be94b0d0ddc": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx_bing/szx_bing.webp",
+      "width": 413,
+      "height": 234,
+      "bytes": 65614,
+      "losslessWebpFrom": "png"
+    },
+    "8af3794efadf262c802a06ea225526bc5ef7ad240c29e23af6da8472bb5b64c0": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p3_lan_g/c_p3_lan_g.webp",
+      "width": 1419,
+      "height": 675,
+      "bytes": 67472,
+      "losslessWebpFrom": "png"
+    },
+    "8ca90f1af16bcdf24326e6c7a206faa7b22accf04a0b95640263a94fc64d8a96": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_e/kv_dahua_e.webp",
+      "width": 267,
+      "height": 478,
+      "bytes": 88988,
+      "losslessWebpFrom": "png"
+    },
+    "8d1b20b829c1d5eb3f403dacb4386d986fda958deb4e623eeb14c5b33741482b": {
+      "path": "assets/genshin/events/e20260114invite-kst075/rlr_hua_r_a/rlr_hua_r_a.webp",
+      "width": 389,
+      "height": 247,
+      "bytes": 82888,
+      "losslessWebpFrom": "png"
+    },
+    "8d502460772af1a902eba1317e20ea00ca915b9e365f6fc6303f91e600c9ef36": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_yuegui/liyue_icon_yuegui.webp",
+      "width": 299,
+      "height": 238,
+      "bytes": 15718,
+      "losslessWebpFrom": "png"
+    },
+    "8d8f6edb332d50794f4d815c3ea0d5b35b3102f87ee898ed3ed2f4b4dabd2448": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/d_shan_a/d_shan_a.webp",
+      "width": 866,
+      "height": 243,
+      "bytes": 18780,
+      "losslessWebpFrom": "png"
+    },
+    "8d908ee6b87c038254137d6c9744b4193526b351e1aeaeb54b907a15b4a0b001": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_tree_b/main_tree_b.webp",
+      "width": 734,
+      "height": 1450,
+      "bytes": 297220,
+      "losslessWebpFrom": "png"
+    },
+    "8d9d7775a82beb2a7cb17ffa5ecf207e8b883c474d997bfb4d1880e68c7122db": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/kv_jiguang/kv_jiguang.webp",
+      "width": 1930,
+      "height": 1939,
+      "bytes": 2519570,
+      "losslessWebpFrom": "png"
+    },
+    "8dc2ff05bed0915963f70e08974cff910664ab49a55bdd9c07e35cb68254a410": {
+      "path": "assets/genshin/events/e20260114invite-kst075/rlr_hua_l_b/rlr_hua_l_b.webp",
+      "width": 533,
+      "height": 359,
+      "bytes": 123070,
+      "losslessWebpFrom": "png"
+    },
+    "8ed601316c903d95c6437abc9bfbaa854fd68ea4deec9a76cb95f3d9b0b4778f": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p7_cao_a/liyue_p7_cao_a.webp",
+      "width": 61,
+      "height": 289,
+      "bytes": 13182,
+      "losslessWebpFrom": "png"
+    },
+    "8ef3ee5776a4d3bb5e0a2a41971d2f2522862dcd616b576092751a1cbaa57a66": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p2_feng/a_p2_feng.png",
+      "width": 1079,
+      "height": 223,
+      "bytes": 37932
+    },
+    "8f884a27029664adb1c97c1297b49a13daf5f2ffc5c71f5c48e85987e784c2d8": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/bg25d_an_a/bg25d_an_a.webp",
+      "width": 1162,
+      "height": 583,
+      "bytes": 114790,
+      "losslessWebpFrom": "png"
+    },
+    "8f92630b1fef334e2da264b51d8a3512595422cb2561ff7b6d45ab3a7b9408d7": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/206_kong/206_kong.webp",
+      "width": 824,
+      "height": 1013,
+      "bytes": 297318,
+      "losslessWebpFrom": "png"
+    },
+    "8fa795699624a500125a90cd6e80167712a9cda704efb2961d49a78314a50f2b": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p7_guanmu_h/liyue_p7_guanmu_h.webp",
+      "width": 712,
+      "height": 359,
+      "bytes": 63234,
+      "losslessWebpFrom": "png"
+    },
+    "903368b3f8beff6a1c15adc69aea8ea2866a4eb378f0f9b4b398ded55df32eaf": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/game_bg_yun/game_bg_yun.webp",
+      "width": 1736,
+      "height": 1424,
+      "bytes": 254788,
+      "losslessWebpFrom": "png"
+    },
+    "91c0a1f9e412979650e9ad2efc7447e645bd45ff4d6fd42518d128410a9ed452": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_yas/kv_yas.webp",
+      "width": 869,
+      "height": 206,
+      "bytes": 115824,
+      "losslessWebpFrom": "png"
+    },
+    "91c5dd673353830dc19eea3fbad7deb71d365937b8849df7c69520557b941f77": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/loading_pmbg/loading_pmbg.webp",
+      "width": 1626,
+      "height": 978,
+      "bytes": 261808,
+      "losslessWebpFrom": "png"
+    },
+    "9201ff263b2b5e817b702c92ab246142b921393f982f12efcc80ee7a8a192900": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_tree/kv_tree.webp",
+      "width": 1872,
+      "height": 436,
+      "bytes": 110458,
+      "losslessWebpFrom": "png"
+    },
+    "9304838bea480ea08d12ef80b2a1d945b2effd68756a9a15cdb8d5af0c6a3a4f": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_p7_pengquan/fengdan_p7_pengquan.webp",
+      "width": 1186,
+      "height": 392,
+      "bytes": 147714,
+      "losslessWebpFrom": "png"
+    },
+    "9381887a1df9efbc3dcba4e19d273cda27ddb168bb2a6b58819db95989b3c6ba": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_beidou/daoqi_icon_beidou.webp",
+      "width": 284,
+      "height": 920,
+      "bytes": 48952,
+      "losslessWebpFrom": "png"
+    },
+    "94089c43d88c403c1eb8e3d435ea20f86ef179cfb9fc0cfff92ca3c154c83055": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/p2_er_d/p2_er_d.webp",
+      "width": 976,
+      "height": 200,
+      "bytes": 159660,
+      "losslessWebpFrom": "png"
+    },
+    "940978fbf87cf6682a17fb8b3e649f2a125d5450633512ab5e5890542f81b432": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/210_paimen/210_paimen.webp",
+      "width": 264,
+      "height": 419,
+      "bytes": 81522,
+      "losslessWebpFrom": "png"
+    },
+    "94ab67a10f441799936bca15615b9bd7a6c3a4efbfe74c75fd07b85a0e7cfa04": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_tree_a/main_tree_a.webp",
+      "width": 598,
+      "height": 1373,
+      "bytes": 280082,
+      "losslessWebpFrom": "png"
+    },
+    "94db6c7fb9007f46e57413c78d00ed96809a330fec283d23c2a6eea7e949f3ff": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/longma/longma.webp",
+      "width": 2048,
+      "height": 964,
+      "bytes": 725444,
+      "losslessWebpFrom": "png"
+    },
+    "95f1198d9fc7c53fcf2f6f167aa63fa53b7aa57fb3ab6215bb5e39a21a3779d0": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/kv_yun/kv_yun.webp",
+      "width": 749,
+      "height": 529,
+      "bytes": 177944,
+      "losslessWebpFrom": "png"
+    },
+    "96c6f7c05012f946252a7f8888831c7e917a011fe0deb8d829aa4a9890e882b1": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_ningguan/liyue_icon_ningguan.webp",
+      "width": 254,
+      "height": 793,
+      "bytes": 47358,
+      "losslessWebpFrom": "png"
+    },
+    "96e0c66d2da2cdf4e755c9787372087177bb02be3ed17ec55e29bae1117e86f2": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_keqing/liyue_icon_keqing.webp",
+      "width": 572,
+      "height": 231,
+      "bytes": 33116,
+      "losslessWebpFrom": "png"
+    },
+    "9705fa0a8fa3b636f34e753fe531e60de1a23e88386dc03417d36ea75da3c05d": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_xingqiu/liyue_icon_xingqiu.webp",
+      "width": 1030,
+      "height": 276,
+      "bytes": 60912,
+      "losslessWebpFrom": "png"
+    },
+    "98b8d7cbcb8968b11c8a006e29e27192de19d18df86d1fae4870962e7bb8a50f": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/ren/ren.webp",
+      "width": 2048,
+      "height": 1969,
+      "bytes": 1528896,
+      "losslessWebpFrom": "png"
+    },
+    "99edcf66f7dfe96faec944d30d7113c8294475c75b56e10e7df4a8b546f38047": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/203_kong/203_kong.webp",
+      "width": 469,
+      "height": 613,
+      "bytes": 158262,
+      "losslessWebpFrom": "png"
+    },
+    "99fa42644094b9790eb9dc014f8d37eabca32a325c46182ccdcaf333491f440d": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p1_mwk/c_p1_mwk.png",
+      "width": 334,
+      "height": 317,
+      "bytes": 24992
+    },
+    "9a1abd3cb564d7cf0927094f875e8e016891479296bd03271715c8de58d5a7da": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/index_diaoshen/index_diaoshen.webp",
+      "width": 895,
+      "height": 553,
+      "bytes": 23934,
+      "losslessWebpFrom": "png"
+    },
+    "9cfc80b9c224ba0a437ff2f851c66d2d8b3757cc1f150302e666702ed6bb02d7": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_puren/fengdan_icon_puren.webp",
+      "width": 262,
+      "height": 622,
+      "bytes": 36728,
+      "losslessWebpFrom": "png"
+    },
+    "9d1bb54894672eec62cec0efeca84dd373b7f01d4485b78a1059b7ccbac1a414": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/loading_qiqiu_la/loading_qiqiu_la.webp",
+      "width": 458,
+      "height": 954,
+      "bytes": 95270,
+      "losslessWebpFrom": "png"
+    },
+    "9d44bc8abe2cf45e17fb724be13f74c790b7fcbfcf80592cf08b985b7218f170": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_m_ice_b/kv_m_ice_b.webp",
+      "width": 1270,
+      "height": 1017,
+      "bytes": 80666,
+      "losslessWebpFrom": "png"
+    },
+    "9dcebb7e6bc7c87a6aea977bde74a49c486068babff6e9e16f7167f75dae44cf": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_tx_a/kv_tx_a.webp",
+      "width": 1043,
+      "height": 212,
+      "bytes": 38684,
+      "losslessWebpFrom": "png"
+    },
+    "9dd665e3d7c683aacd7488ef7279d17c58d35fc98645754afeed549760109c1b": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/yrz_muer/yrz_muer.webp",
+      "width": 697,
+      "height": 949,
+      "bytes": 470934,
+      "losslessWebpFrom": "png"
+    },
+    "9ea4644b70b1a0820f37977b276661b213daebdec94940f937406d9d13f537ee": {
+      "path": "assets/genshin/events/e20260114invite-kst075/loading_line_c_spine/loading_line_c_spine.webp",
+      "width": 773,
+      "height": 89,
+      "bytes": 64614,
+      "losslessWebpFrom": "png"
+    },
+    "9f1b99f4a52457e5d1d6b40f8002f517382428288aff34c031c4005cc84cb74d": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_zhongli/liyue_icon_zhongli.webp",
+      "width": 256,
+      "height": 296,
+      "bytes": 25056,
+      "losslessWebpFrom": "png"
+    },
+    "9f268cc286ade5ee373f710e6b82bbdf88b507fb9f438f36bc6c6403becfd6c8": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_yaoyao/liyue_icon_yaoyao.webp",
+      "width": 551,
+      "height": 234,
+      "bytes": 32710,
+      "losslessWebpFrom": "png"
+    },
+    "9f45623b978a70181a7f358cc13276f526f6f6ea8dd52aae59d3fbdf809e4c0e": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p1_h/c_p1_h.png",
+      "width": 943,
+      "height": 466,
+      "bytes": 51550
+    },
+    "9f6fe3432fb29cb80d52b45c18fab2e82d5edce54fa2d1af21e8e0e40ff5c9f5": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx6_sp_b/szx6_sp_b.webp",
+      "width": 516,
+      "height": 313,
+      "bytes": 29090,
+      "losslessWebpFrom": "png"
+    },
+    "a0d9f1e22f604bafc391ffebc6b7280a6df2d67d5cb443b65299a6753b70a313": {
+      "path": "assets/genshin/events/e20261204album/room_btn/room_btn.webp",
+      "width": 422,
+      "height": 204,
+      "bytes": 12452,
+      "losslessWebpFrom": "png"
+    },
+    "a13f0721130f7de57cb3d44f7fa401b71906ef9c9253e59a9b01d70f89656097": {
+      "path": "assets/genshin/events/e20261204album/paimeng_move/paimeng_move.webp",
+      "width": 1188,
+      "height": 330,
+      "bytes": 201250,
+      "losslessWebpFrom": "png"
+    },
+    "a1de59f335cdfc7aeca9741bfaa4c99b8f31b31a278f9fa6de9529d194abe99b": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/main_icon/main_icon.webp",
+      "width": 338,
+      "height": 719,
+      "bytes": 78398,
+      "losslessWebpFrom": "png"
+    },
+    "a210c6289775c56e9fac427b0ab87df1eff5a0f212b84156d98bb7c95326c716": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/report_ct_bg/report_ct_bg.webp",
+      "width": 1501,
+      "height": 1560,
+      "bytes": 1150296,
+      "losslessWebpFrom": "png"
+    },
+    "a344d66cc6936b11034cfe67380a123a78e2f973c36c10de1771abb007a30c3e": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/105_jieming/105_jieming.webp",
+      "width": 489,
+      "height": 278,
+      "bytes": 36108,
+      "losslessWebpFrom": "png"
+    },
+    "a3afa8865766a9dcaad8b092d07c26ccf6c8b7b33ae56704f2a444ad4b477e70": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/loading_burger/loading_burger.webp",
+      "width": 1856,
+      "height": 933,
+      "bytes": 955006,
+      "losslessWebpFrom": "png"
+    },
+    "a3d7392c644ee93a90f4cd04f61ee3d1eb245c0e577ac6fdd7391277842b38c9": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p2_huiyi_a/p2_huiyi_a.webp",
+      "width": 2048,
+      "height": 512,
+      "bytes": 458204,
+      "losslessWebpFrom": "png"
+    },
+    "a41645d9f584044e07f345ffb586a4d80bf556359973e7fa8325812c9d7cdf82": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/p3_opo_b/p3_opo_b.png",
+      "width": 1782,
+      "height": 657,
+      "bytes": 100432
+    },
+    "a45002332f9f7220236e0d03522d478fb74e4534f3008aa94203af76fc74a0a1": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/215_ying/215_ying.webp",
+      "width": 568,
+      "height": 731,
+      "bytes": 204920,
+      "losslessWebpFrom": "png"
+    },
+    "a4c6097cf191b39aa28db0a7961d75526742a95b0b79216e30ea48cf13c575a5": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/207_kong/207_kong.webp",
+      "width": 551,
+      "height": 1334,
+      "bytes": 225668,
+      "losslessWebpFrom": "png"
+    },
+    "a5519c483a9399191ea4a01008478618f9a891b822e512d2d8369ad2b5152c93": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/main_k_a_character/main_k_a_character.webp",
+      "width": 1966,
+      "height": 274,
+      "bytes": 303394,
+      "losslessWebpFrom": "png"
+    },
+    "a59d6095595c1decb708823dcb127bc58aafc02d9d89cc3f61e13f8541693dbb": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/loading_wiemu/loading_wiemu.webp",
+      "width": 1307,
+      "height": 1841,
+      "bytes": 1309532,
+      "losslessWebpFrom": "png"
+    },
+    "a5b2fb641815d67d2955d61b5d53db5de15e2caaf6d1c9349771f7d6331976d6": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p3_shengshu/daoqi_p3_shengshu.webp",
+      "width": 1849,
+      "height": 550,
+      "bytes": 206892,
+      "losslessWebpFrom": "png"
+    },
+    "a5d5334a3c90ebedd362853a39defe7546f3ec85fc9d2961cfae875c22b8ec90": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p6_fangzi/daoqi_p6_fangzi.webp",
+      "width": 2040,
+      "height": 558,
+      "bytes": 316268,
+      "losslessWebpFrom": "png"
+    },
+    "a668e507f03d3c543f62d44b651d2b3e89d311ae21fe7a837348c7292f79e28b": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/zhiwu1/zhiwu1.webp",
+      "width": 388,
+      "height": 267,
+      "bytes": 50198,
+      "losslessWebpFrom": "png"
+    },
+    "a79142ed1db9498cc1cbb7aa0ed76dc16cf00e08edeabf778026cab88306b84c": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/main_er_cat/main_er_cat.webp",
+      "width": 1641,
+      "height": 521,
+      "bytes": 203314,
+      "losslessWebpFrom": "png"
+    },
+    "a851e4745d56454bf2ffe1ea293d296412cbbc874dc145d8fd56b20d273195ca": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/d_fs_fire_png_r/d_fs_fire_png_r.webp",
+      "width": 1697,
+      "height": 543,
+      "bytes": 102736,
+      "losslessWebpFrom": "png"
+    },
+    "a892190823210a27836a9f3ab94a4bd47c64261bea921051edf9b2b854bbc161": {
+      "path": "assets/genshin/events/e20260812winter-1npovj/loading_icon/loading_icon.webp",
+      "width": 280,
+      "height": 559,
+      "bytes": 68834,
+      "losslessWebpFrom": "png"
+    },
+    "a89b8b6c90bf550de9de73fca119cbcdaaca3731a0c54e0abeb3c2a31e8375fc": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/p2_er_e/p2_er_e.webp",
+      "width": 929,
+      "height": 148,
+      "bytes": 104300,
+      "losslessWebpFrom": "png"
+    },
+    "a9258a34a8bafd3ff35398a017f0f6cccf2e082110717617a56b5e6ca0d6bf46": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/loading_leqiqou_a/loading_leqiqou_a.png",
+      "width": 750,
+      "height": 550,
+      "bytes": 111583
+    },
+    "ab6f9b276a3dcdbe442b72084fa9ceab3a7a3e6037837de40a7fe566f67a562e": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/game_chuang/game_chuang.webp",
+      "width": 304,
+      "height": 204,
+      "bytes": 19270,
+      "losslessWebpFrom": "png"
+    },
+    "abd9234704866a391ba37494f01a023b523b2ccc9fdd80d5585d781450fde5d8": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p1_icon/p1_icon.webp",
+      "width": 2048,
+      "height": 256,
+      "bytes": 169342,
+      "losslessWebpFrom": "png"
+    },
+    "ad3706900f38af894206435ccd008ea3c90471210b37cd4ad831d73d6e902ad5": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/p3_opo_c/p3_opo_c.webp",
+      "width": 2048,
+      "height": 1183,
+      "bytes": 255884,
+      "losslessWebpFrom": "png"
+    },
+    "b0523be5d97694e53b650d9916eb522a94b1f67d827bcc6c014979e3f3e2b8bc": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_zc_hua_c/kv_zc_hua_c.webp",
+      "width": 632,
+      "height": 391,
+      "bytes": 112850,
+      "losslessWebpFrom": "png"
+    },
+    "b0a35d434a94d434d581c6f305f14abbdc5776436972e06158bb1f8d367e659a": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/main_kv_c_VFX/main_kv_c_VFX.webp",
+      "width": 915,
+      "height": 812,
+      "bytes": 62214,
+      "losslessWebpFrom": "png"
+    },
+    "b0d8c753f603f83d6786bd9948d5aa0f055e798469ff8b54ef2e874f9d37ccce": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_tuoma/daoqi_icon_tuoma.webp",
+      "width": 257,
+      "height": 835,
+      "bytes": 50450,
+      "losslessWebpFrom": "png"
+    },
+    "b0e502b1413b3b092634be07c37be7f1468da2b9185cde25c3fb64d740b12cbe": {
+      "path": "assets/genshin/events/e20260408land-gmdt0n/sy_map2/sy_map2.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 155198,
+      "losslessWebpFrom": "png"
+    },
+    "b0f6ed89eb4ba760e69eca867e7b45dcb09f501378e1ee8989f360157a6fa1fc": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p7_luo_r/daoqi_p7_luo_r.webp",
+      "width": 1067,
+      "height": 1634,
+      "bytes": 283252,
+      "losslessWebpFrom": "png"
+    },
+    "b125aca3cd2993bbd8f7878c688794bb602944053bd7d0f80a078173cafc1696": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_d_hua/main_d_hua.webp",
+      "width": 813,
+      "height": 484,
+      "bytes": 145604,
+      "losslessWebpFrom": "png"
+    },
+    "b23ea66338fc3af800d33022173349f02715f69caa3b405d6603acef27a434ff": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/206_yun/206_yun.webp",
+      "width": 1961,
+      "height": 299,
+      "bytes": 78078,
+      "losslessWebpFrom": "png"
+    },
+    "b2bf4fa0cc58b8c427cb1dc317513f30913e805698e9178fd2018c7993a2d6e2": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/kv_birds/kv_birds.webp",
+      "width": 65,
+      "height": 799,
+      "bytes": 21742,
+      "losslessWebpFrom": "png"
+    },
+    "b3b0eb822c118b9b95a82ffd9cfa1509ab19ce460e1b2129ebdd8c152b7f2f0d": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p1_yin_a/a_p1_yin_a.png",
+      "width": 916,
+      "height": 132,
+      "bytes": 16089
+    },
+    "b3b3bef0aeafc899c89e92ad9836843465e844e298cac60c509a6e1c08ccff82": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/yy_tree_r/yy_tree_r.webp",
+      "width": 665,
+      "height": 218,
+      "bytes": 91008,
+      "losslessWebpFrom": "png"
+    },
+    "b3c1e836cb8f23e958253995c1c2f500e629643c83caa47e2aa7dae4836c662a": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p4_sky/liyue_p4_sky.webp",
+      "width": 979,
+      "height": 453,
+      "bytes": 79554,
+      "losslessWebpFrom": "png"
+    },
+    "b3cf7d545444d9d69238590724ccb58e8041d80869c9779aeb43fb8333e2fdaa": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p5_shan/liyue_p5_shan.webp",
+      "width": 1311,
+      "height": 600,
+      "bytes": 203526,
+      "losslessWebpFrom": "png"
+    },
+    "b42f7e691a84030004457858b930e76e930577cb6d27cdddbeb057fba5654268": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/loading_processing_heart/loading_processing_heart.webp",
+      "width": 265,
+      "height": 106,
+      "bytes": 18014,
+      "losslessWebpFrom": "png"
+    },
+    "b432d76c5349b32623ccd311b36fe7adb171f34a9dc95bb33167cfcce7f59b1d": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/yrz_gongzhi/yrz_gongzhi.webp",
+      "width": 738,
+      "height": 1261,
+      "bytes": 626022,
+      "losslessWebpFrom": "png"
+    },
+    "b4339229d0597ccdb5b6548d319e56070b342081f83af091b295226be27139a3": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/105b_ying/105b_ying.webp",
+      "width": 305,
+      "height": 1898,
+      "bytes": 179090,
+      "losslessWebpFrom": "png"
+    },
+    "b452a69e6baa83e8e95861b922d0f5d5e6713f526b708df795ea0a33f6b3efc8": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/loading_lapao_a/loading_lapao_a.webp",
+      "width": 253,
+      "height": 1220,
+      "bytes": 94158,
+      "losslessWebpFrom": "png"
+    },
+    "b4fc26184fe8443b692761d954349c685a67c6f095dc569d2af7c2e350eb700b": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/209_kong/209_kong.webp",
+      "width": 416,
+      "height": 581,
+      "bytes": 168656,
+      "losslessWebpFrom": "png"
+    },
+    "b57d6c330fcc4c285b22420838a32cebcb57066cd029e66b1b8589f39f8f2bab": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p2_huiyi_c/p2_huiyi_c.webp",
+      "width": 512,
+      "height": 1024,
+      "bytes": 299758,
+      "losslessWebpFrom": "png"
+    },
+    "b5af36ac2cdfadd57a3fafbba9e37f13b0aed63fc76bda3e89583b3410bafa94": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/mainbg_tree/mainbg_tree.webp",
+      "width": 2037,
+      "height": 824,
+      "bytes": 108452,
+      "losslessWebpFrom": "png"
+    },
+    "b5c0a4f2bdbbb09fcc463c17ab8bb5f18d25d0816b738d478caed9d579d0235d": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/p2_er_f/p2_er_f.webp",
+      "width": 306,
+      "height": 704,
+      "bytes": 159228,
+      "losslessWebpFrom": "png"
+    },
+    "b604d95947cc52431f1c6cba33971f855079b56f72e6258b403eaa88dc9a6798": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/106_xing/106_xing.webp",
+      "width": 1000,
+      "height": 1183,
+      "bytes": 397298,
+      "losslessWebpFrom": "png"
+    },
+    "b6ab7849bc66f6164fd8a78eeb6f7a9fd9aa6fda6cee84e7e8a48477ae5a5515": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_xigeweng/fengdan_icon_xigeweng.webp",
+      "width": 623,
+      "height": 344,
+      "bytes": 54662,
+      "losslessWebpFrom": "png"
+    },
+    "b7824e282aa0f8699f8ee2b2d89a7159f72e4ba41693c0eb132c76b6cd4a9914": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/yy_dtree_l/yy_dtree_l.webp",
+      "width": 655,
+      "height": 1153,
+      "bytes": 1008958,
+      "losslessWebpFrom": "png"
+    },
+    "b824d1b68e9a13b04e3f785e1ba9cfe21cd47a74efd3afb7ebf8903a769529a1": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/main_kv_a_ms/main_kv_a_ms.webp",
+      "width": 1448,
+      "height": 551,
+      "bytes": 34966,
+      "losslessWebpFrom": "png"
+    },
+    "b88461ef7eb3d793f41facdecc9084785d34d1ff05fda002566ad4f84b46a0c6": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p3_sky/c_p3_sky.png",
+      "width": 1115,
+      "height": 1609,
+      "bytes": 156506
+    },
+    "b89887348518e219f1be90a1c30bbf6fbb4a63ec9dc5a21c3e332801facb5e48": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/game_yinhua/game_yinhua.webp",
+      "width": 289,
+      "height": 246,
+      "bytes": 10780,
+      "losslessWebpFrom": "png"
+    },
+    "b8ba110e74db3eaf409e8c042177e5a10b9aed283067f373dd253d186e82ca2a": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p3_lan_e/c_p3_lan_e.png",
+      "width": 457,
+      "height": 166,
+      "bytes": 15697
+    },
+    "b8f87b9ff6e0bfc8491e16fc3e778474f1accacaf44455e3a694f96230b48086": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_chongyun/liyue_icon_chongyun.webp",
+      "width": 303,
+      "height": 748,
+      "bytes": 43646,
+      "losslessWebpFrom": "png"
+    },
+    "b900491bec72050fe8bf2926bfa840f44b7bf1a7ac79c17dd0c62ebf5a830547": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/105_ying/105_ying.webp",
+      "width": 1985,
+      "height": 222,
+      "bytes": 176206,
+      "losslessWebpFrom": "png"
+    },
+    "b9ab82dde2bc6296b10a1d9f57d8b3dbfef355fae31755765da4c9120eef5781": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/dangao_xingixng/dangao_xingixng.webp",
+      "width": 91,
+      "height": 757,
+      "bytes": 28092,
+      "losslessWebpFrom": "png"
+    },
+    "b9eec5d9ba6fe2060710bb7b0a2d48bb522892ae632032a764778c764661dec5": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/loading_logo_huan/loading_logo_huan.webp",
+      "width": 1112,
+      "height": 597,
+      "bytes": 187648,
+      "losslessWebpFrom": "png"
+    },
+    "ba0a9582c6925558693b2a62320ba4e67fd47b7f7552005ed7b8f8dbad0cbc7d": {
+      "path": "assets/genshin/events/e20260114invite-kst075/loading_line_a_spine/loading_line_a_spine.webp",
+      "width": 1199,
+      "height": 232,
+      "bytes": 132536,
+      "losslessWebpFrom": "png"
+    },
+    "ba0c338a672d7c208fdbfa9f6441aaf668c6cb34c83c1fd22e97066f7e2e7a5f": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_b/kv_dahua_b.webp",
+      "width": 1430,
+      "height": 205,
+      "bytes": 211478,
+      "losslessWebpFrom": "png"
+    },
+    "babd48148bac0df2c4c9d6f38107111d015d9ead848bf115f33b902ae8b9d541": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_tiaoxianshi/fengdan_icon_tiaoxianshi.webp",
+      "width": 284,
+      "height": 789,
+      "bytes": 52650,
+      "losslessWebpFrom": "png"
+    },
+    "bb999115672a4047253ee545ee73a2b717dbff6716d61bdec639d377ee121218": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_linren/daoqi_icon_linren.webp",
+      "width": 242,
+      "height": 716,
+      "bytes": 42240,
+      "losslessWebpFrom": "png"
+    },
+    "bc609ff7277eca9f73f34880de1451993117f4e9f1fd3f241241517804772ea5": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/loading_er/loading_er.webp",
+      "width": 552,
+      "height": 45,
+      "bytes": 19050,
+      "losslessWebpFrom": "png"
+    },
+    "bcadf746eaf4b889a14efb5aef53cbe7a977eacedeada25d0b044cb0cf91354c": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p5_sun/daoqi_p5_sun.webp",
+      "width": 1216,
+      "height": 1474,
+      "bytes": 487608,
+      "losslessWebpFrom": "png"
+    },
+    "bd729a45fdbd1c7821bea0ddb4a537623f0862189965ab992b576ca2b2e87107": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/npc_shop/npc_shop.webp",
+      "width": 903,
+      "height": 410,
+      "bytes": 67098,
+      "losslessWebpFrom": "png"
+    },
+    "bd953794691c37f949f097b109a2385c07fc458c739f2c0ead7e7bf083527f65": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p7_r_a/liyue_p7_r_a.webp",
+      "width": 1249,
+      "height": 470,
+      "bytes": 97006,
+      "losslessWebpFrom": "png"
+    },
+    "bea306ca91fb355620efa735cea2316a5504f9a3d02209e667ba647818922edb": {
+      "path": "assets/genshin/events/e20260114invite-kst075/rlr_hua_l_c/rlr_hua_l_c.webp",
+      "width": 220,
+      "height": 329,
+      "bytes": 41414,
+      "losslessWebpFrom": "png"
+    },
+    "beb7c09fe7abebb3f2161749aa595d653a8841cb9dc06b5b794ec1a8d6676e8a": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/106_kong/106_kong.webp",
+      "width": 860,
+      "height": 583,
+      "bytes": 181834,
+      "losslessWebpFrom": "png"
+    },
+    "bee8c5f6e57e7f29bc5b31940857380a011382b3c68011dbc5c62055c3024860": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_zc_hua_b/kv_zc_hua_b.webp",
+      "width": 201,
+      "height": 141,
+      "bytes": 23414,
+      "losslessWebpFrom": "png"
+    },
+    "bf7be0603f03fcc9d6f38bd23e2b733913389714f55bddfa3323a7fc295460b0": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/loading_sjqiu/loading_sjqiu.webp",
+      "width": 755,
+      "height": 390,
+      "bytes": 227686,
+      "losslessWebpFrom": "png"
+    },
+    "bf99c78332a50af81bd353a42a0d16272589f81a89215c94cbcf6feaf00cba22": {
+      "path": "assets/genshin/events/e20261204album/main_tai_a/main_tai_a.webp",
+      "width": 843,
+      "height": 360,
+      "bytes": 99420,
+      "losslessWebpFrom": "png"
+    },
+    "bfdc841a76eaf2ad8498debfbefd7a765fc932418100419775cae22e6847f3fd": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_p2_penpenshou/fengdan_p2_penpenshou.webp",
+      "width": 532,
+      "height": 561,
+      "bytes": 82084,
+      "losslessWebpFrom": "png"
+    },
+    "c06ea4d47cb0f91b6a987836e9b4097815f0debb3dfa96e4f9a033eab14f93f3": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/game_xx/game_xx.webp",
+      "width": 188,
+      "height": 426,
+      "bytes": 33520,
+      "losslessWebpFrom": "png"
+    },
+    "c228528db337855019a58de56322f59f9403a5bf3fc503c44625d77eefa06003": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/dadietai/dadietai.webp",
+      "width": 459,
+      "height": 379,
+      "bytes": 115820,
+      "losslessWebpFrom": "png"
+    },
+    "c289dba525b2ff5c74f93d1468a7d8bf1a061581e91ace301ff96e5d506005ee": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/yltqian/yltqian.webp",
+      "width": 757,
+      "height": 1450,
+      "bytes": 329098,
+      "losslessWebpFrom": "png"
+    },
+    "c3737279517cd91ae4c5ce5259456ed5a527a81dd241e4b7a456843ae3288856": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/talk_bg/talk_bg.png",
+      "width": 1331,
+      "height": 500,
+      "bytes": 27989
+    },
+    "c37e0fc3451bdc0eff3d94aec926de45423f0b3b01685b3d10b88d396c186875": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx_lei/szx_lei.webp",
+      "width": 515,
+      "height": 286,
+      "bytes": 67550,
+      "losslessWebpFrom": "png"
+    },
+    "c3e1df260f2a7c36151bc7fdeaf31394dbc9b54f13e64d9d616692e1e0863534": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p1_l/liyue_p1_l.webp",
+      "width": 2029,
+      "height": 764,
+      "bytes": 227366,
+      "losslessWebpFrom": "png"
+    },
+    "c4492efc6b53a5d5ecf7cc8d4b08d20ecc083cfd0f082b74ae17ce617140a0df": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p1_lan_up/daoqi_p1_lan_up.webp",
+      "width": 1906,
+      "height": 802,
+      "bytes": 179914,
+      "losslessWebpFrom": "png"
+    },
+    "c63a0236c3de7a2510e9f7938e60405378c605804dc8acff9720f9e980eb206e": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/loading_moon/loading_moon.webp",
+      "width": 2048,
+      "height": 1024,
+      "bytes": 820634,
+      "losslessWebpFrom": "png"
+    },
+    "c7e17d4cdcbe3d18a4b0f6f3bc387837dddc9c3169efc7c44b5fb730c42223f5": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx_cao/szx_cao.webp",
+      "width": 517,
+      "height": 262,
+      "bytes": 53000,
+      "losslessWebpFrom": "png"
+    },
+    "c7e307cb9046f9879ce91ea5dbf4e7e37d2d15ff8085c4693f669ea482cef6b3": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_xinhai/daoqi_icon_xinhai.webp",
+      "width": 573,
+      "height": 303,
+      "bytes": 45666,
+      "losslessWebpFrom": "png"
+    },
+    "c8a23d6a5a51e95c122f268e6102961fb4a617e798a3c44f8a41d740c3092b20": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_i/kv_dahua_i.webp",
+      "width": 158,
+      "height": 262,
+      "bytes": 28528,
+      "losslessWebpFrom": "png"
+    },
+    "ca413969e57cdce0e6be8e5ef14dc11d2b7f464b9c5d40b99cda8c35eefa875f": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/main_kv_c_character/main_kv_c_character.webp",
+      "width": 1966,
+      "height": 905,
+      "bytes": 803894,
+      "losslessWebpFrom": "png"
+    },
+    "cb03142347b831b3f889ae0beeeb709cd457483d251750b3bd109223cabe7331": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/206_ying/206_ying.webp",
+      "width": 914,
+      "height": 980,
+      "bytes": 287258,
+      "losslessWebpFrom": "png"
+    },
+    "cc18d97790db9016b48ec05ad24c9f8653ed87c06ac1f3c43b2627722e0f3d5f": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_77/liyue_icon_77.webp",
+      "width": 240,
+      "height": 824,
+      "bytes": 47440,
+      "losslessWebpFrom": "png"
+    },
+    "cd0362d2348e7a83f87a076e3efdd5661378b46145bc131c50716aa744751a6b": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_leishen/daoqi_icon_leishen.webp",
+      "width": 240,
+      "height": 521,
+      "bytes": 31248,
+      "losslessWebpFrom": "png"
+    },
+    "cd7da3b593e8f949c4a9427e3a61b3ccc2f3224fca698fe1613cb83634a08b01": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/game_bei_d/game_bei_d.webp",
+      "width": 1305,
+      "height": 308,
+      "bytes": 182080,
+      "losslessWebpFrom": "png"
+    },
+    "cddb485863d5d372243c5b16eedc54f4a3179b025808b3eee070f98e19a31a7c": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/game_shu_l/game_shu_l.webp",
+      "width": 976,
+      "height": 613,
+      "bytes": 111284,
+      "losslessWebpFrom": "png"
+    },
+    "cea5d99383de3dc9ad9bea5ca2e91e34fe28fc4bf6d7a099b9829845ed4af0ef": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/tc1/tc1.webp",
+      "width": 1498,
+      "height": 1497,
+      "bytes": 753228,
+      "losslessWebpFrom": "png"
+    },
+    "cee83337dc3234998ffe6bfd22933e826fa71dfc280b0e4b2c65470b61ba6e77": {
+      "path": "assets/genshin/events/e20261204album/main_paimeng/main_paimeng.webp",
+      "width": 2048,
+      "height": 491,
+      "bytes": 372252,
+      "losslessWebpFrom": "png"
+    },
+    "cfe27dd72aa908e4316c205175501689d804c5b023afe096eb27008f648750f1": {
+      "path": "assets/genshin/events/e20260114invite-kst075/rlr_hua_l_d/rlr_hua_l_d.webp",
+      "width": 368,
+      "height": 287,
+      "bytes": 72318,
+      "losslessWebpFrom": "png"
+    },
+    "d023011a1dd013748795ef1ac03e9c0700da81a62baa420cb416ef6d3f6c5b09": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx5_shui/szx5_shui.webp",
+      "width": 1409,
+      "height": 568,
+      "bytes": 466814,
+      "losslessWebpFrom": "png"
+    },
+    "d1965285307734b9b34cfba753eba51e20f441e8f5225614bbe6f8a9e392eef8": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/217_bg/217_bg.webp",
+      "width": 428,
+      "height": 794,
+      "bytes": 263016,
+      "losslessWebpFrom": "png"
+    },
+    "d23bb6b7c490cca32c8f9a11d35062bd108fc0b54c1dc30786d35fc0a5d5bb96": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p3_moto/a_p3_moto.png",
+      "width": 167,
+      "height": 531,
+      "bytes": 20254
+    },
+    "d2746f6e0cece371ee5d0e20d99ea6ce9d4502d5c63a539fa0d080f5ef2c0163": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/mainbg_guanmu/mainbg_guanmu.webp",
+      "width": 311,
+      "height": 181,
+      "bytes": 22076,
+      "losslessWebpFrom": "png"
+    },
+    "d27ca18bdac25474b9313d7fc9ba5a2d294c61d4b5727850effce46aaa97d09a": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p4_boom/a_p4_boom.png",
+      "width": 2047,
+      "height": 1420,
+      "bytes": 202697
+    },
+    "d29e1c834dbaaeba0acfa9b3dc790488efe83914a321e96f6f7218ba3b9ca032": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/kv_b_love/kv_b_love.webp",
+      "width": 1963,
+      "height": 1761,
+      "bytes": 266090,
+      "losslessWebpFrom": "png"
+    },
+    "d2f39b9b8db68cdd07491d2f5a9d6951d7f2fed70bdd0f9e6e618577f6b4c49d": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/loading_star_c/loading_star_c.webp",
+      "width": 342,
+      "height": 173,
+      "bytes": 17312,
+      "losslessWebpFrom": "png"
+    },
+    "d32bbf3c69627b9e6ca3c36d6bcfba13be342d495745786e5369fc27975ace71": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_yc_hua_a/kv_yc_hua_a.webp",
+      "width": 301,
+      "height": 124,
+      "bytes": 22602,
+      "losslessWebpFrom": "png"
+    },
+    "d37150953a5b15473edc3dc49cd89b86fe43fe21584eefa78dd8ae587eae0f2a": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/b_p2_maweika/b_p2_maweika.webp",
+      "width": 2048,
+      "height": 710,
+      "bytes": 128924,
+      "losslessWebpFrom": "png"
+    },
+    "d3876f04195a498daefaf44a5312d105c02ba44b036582d0eeef6060d42b5d18": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/main_yuan_yun_e/main_yuan_yun_e.webp",
+      "width": 1422,
+      "height": 735,
+      "bytes": 84116,
+      "losslessWebpFrom": "png"
+    },
+    "d3d704cc12ad849109dd3b9f39b7e35520c1301d0cc09dd6977d4a266483402a": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/227_ying/227_ying.webp",
+      "width": 2048,
+      "height": 667,
+      "bytes": 216764,
+      "losslessWebpFrom": "png"
+    },
+    "d4342005c36345a6a17da1e52f40db7d846d158419afdabb7ba049cc9f2baf87": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/108_ying/108_ying.webp",
+      "width": 347,
+      "height": 1110,
+      "bytes": 99390,
+      "losslessWebpFrom": "png"
+    },
+    "d4350a37c721563fed94c94d8fdf82881325ed9bd142e981e94c13fd94991529": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p2_yun_b/liyue_p2_yun_b.webp",
+      "width": 1780,
+      "height": 776,
+      "bytes": 245074,
+      "losslessWebpFrom": "png"
+    },
+    "d471986619b7aafd5d85b85d88a01b1bd82b289eb5b8daae1d33de5deea6f691": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_yc_hua_b/kv_yc_hua_b.webp",
+      "width": 955,
+      "height": 594,
+      "bytes": 302400,
+      "losslessWebpFrom": "png"
+    },
+    "d4a86f8b4ee65a402ef6ee7ec31e45f1ee47f65d9f86e347a81e483015713bb1": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/103_card_kuang/103_card_kuang.webp",
+      "width": 755,
+      "height": 1719,
+      "bytes": 209996,
+      "losslessWebpFrom": "png"
+    },
+    "d4b9b38aee19687d6b15d8d04b9b60058d59ae2e59dea1727f5fb4d7f0aa1c67": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/kv_user/kv_user.webp",
+      "width": 621,
+      "height": 134,
+      "bytes": 52656,
+      "losslessWebpFrom": "png"
+    },
+    "d4c633f4a73d9a99684d41ea28710deec41cd2896d934a40391044be1a8b41aa": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/kv_fs_user/kv_fs_user.webp",
+      "width": 220,
+      "height": 558,
+      "bytes": 30160,
+      "losslessWebpFrom": "png"
+    },
+    "d52a44f1c34253fbf853a216668a2039755f7dc9972225633f3a5e6cc277a098": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/index_c_hongtiao/index_c_hongtiao.png",
+      "width": 995,
+      "height": 656,
+      "bytes": 37689
+    },
+    "d52fd853f5ad696425169b0caf69c6b6ebf0324fef8f9b8866fdc4f4c0665761": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/loading_img/loading_img.webp",
+      "width": 1145,
+      "height": 1646,
+      "bytes": 147100,
+      "losslessWebpFrom": "png"
+    },
+    "d663609cca0fab45a0972fe3396ea601ef7e613be52186e2536b541abab50f27": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_p7_meiluxin/fengdan_p7_meiluxin.webp",
+      "width": 643,
+      "height": 166,
+      "bytes": 41254,
+      "losslessWebpFrom": "png"
+    },
+    "d6b456aece56cefbc8189acbf3c151f925a0af789ffddbf457ce93c10e03bfb9": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/wujin/wujin.webp",
+      "width": 1001,
+      "height": 187,
+      "bytes": 42044,
+      "losslessWebpFrom": "png"
+    },
+    "d7adf3d1c18574a844ab59c708f442e0200dd96a9025ce6ddc0dbe17f0b42ef2": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p2_huiyi_line/p2_huiyi_line.webp",
+      "width": 512,
+      "height": 256,
+      "bytes": 44608,
+      "losslessWebpFrom": "png"
+    },
+    "d7dd55af270bec20542dee43900fe6507be9b61da6efd70eb4b6ad20913b0bbd": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/game_shu_r/game_shu_r.webp",
+      "width": 1140,
+      "height": 514,
+      "bytes": 122936,
+      "losslessWebpFrom": "png"
+    },
+    "d7e8295ffffd6b62d6c489deb84ef3fbbec0ebd943fbfa65664739442c03ca40": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx2_yan/szx2_yan.webp",
+      "width": 1168,
+      "height": 477,
+      "bytes": 374522,
+      "losslessWebpFrom": "png"
+    },
+    "d852ffb2dd6b1756877f9685dc29dfd464e48703cb784b0437dd5531761d4ba7": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_fc_xhua_e/kv_fc_xhua_e.webp",
+      "width": 297,
+      "height": 132,
+      "bytes": 34522,
+      "losslessWebpFrom": "png"
+    },
+    "d8b176c799ce150029a5e2d95a437b37cc9b8ec26f38c0f9f25e146ddd46dc28": {
+      "path": "assets/genshin/events/e20250310nodkrai-skctj9/p2_menu/p2_menu.webp",
+      "width": 1381,
+      "height": 105,
+      "bytes": 76178,
+      "losslessWebpFrom": "png"
+    },
+    "d9db407ead091dd01d090362f47394fab048f4893dbbdf0d9f8ad6d5ea4ee387": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p2_pop/c_p2_pop.webp",
+      "width": 1551,
+      "height": 652,
+      "bytes": 91634,
+      "losslessWebpFrom": "png"
+    },
+    "da1cddbe29c1fe4e32de7ea8ebb68fe33a0c438f6a5e19cc1159c97e6cbf2acf": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/101b_kuang/101b_kuang.webp",
+      "width": 1499,
+      "height": 664,
+      "bytes": 162838,
+      "losslessWebpFrom": "png"
+    },
+    "da6201938d37c1ec9379164f0f8e8f87604f30aa4f60cfdc69f4314489fefee0": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/204_kong/204_kong.webp",
+      "width": 836,
+      "height": 300,
+      "bytes": 115174,
+      "losslessWebpFrom": "png"
+    },
+    "daada69e2fc9702af44d2b1a717218f890e4c7d1f210aa273933688ac257ac24": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_funina/fengdan_icon_funina.webp",
+      "width": 555,
+      "height": 280,
+      "bytes": 42786,
+      "losslessWebpFrom": "png"
+    },
+    "dad28448facd89fe448be98fc192eae7f8d12913fae85487613bf4cabf60222f": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/pop_spine/pop_spine.png",
+      "width": 1805,
+      "height": 883,
+      "bytes": 195787
+    },
+    "db6495e80ea8dc3c7aab7e054ebef215b8915674fa7353f48c0a2ec3adf6002c": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/loading_bg_yun/loading_bg_yun.webp",
+      "width": 1086,
+      "height": 997,
+      "bytes": 184192,
+      "losslessWebpFrom": "png"
+    },
+    "db68a0ec68518b1296b8ac0aacd4ab975762ab0aa968556cfa24457c5227d68a": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/p1_sonw/p1_sonw.webp",
+      "width": 325,
+      "height": 1960,
+      "bytes": 177564,
+      "losslessWebpFrom": "png"
+    },
+    "db7b3ddb3ff7ff14b40a02e17072a80149fca28fda07c16242bb7c75b1dfa01c": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/ylt2hou/ylt2hou.webp",
+      "width": 1482,
+      "height": 1426,
+      "bytes": 656182,
+      "losslessWebpFrom": "png"
+    },
+    "dbc3bc19131e3d7a068a4f068b036f4f24dc92a3a01e2ea928b4d7c125b1ea40": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/loading_leqiqou_c/loading_leqiqou_c.png",
+      "width": 298,
+      "height": 461,
+      "bytes": 76665
+    },
+    "dc048edc16ff9bc9bfdc184c6fe7ae5c32493aaead25b003d03be6ea54dd5077": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/212_icon/212_icon.webp",
+      "width": 367,
+      "height": 1071,
+      "bytes": 216250,
+      "losslessWebpFrom": "png"
+    },
+    "dc888369d9901da2e3ad7384559805f860b30679e0f8d09e21da611280f59922": {
+      "path": "assets/genshin/events/e20260114invite-kst075/rlr_hua_l_a/rlr_hua_l_a.webp",
+      "width": 202,
+      "height": 296,
+      "bytes": 30094,
+      "losslessWebpFrom": "png"
+    },
+    "dd33c807fa33377bdf72cab4a012db6bf6b90951454873e5341a3a5529633752": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/229_cat/229_cat.webp",
+      "width": 538,
+      "height": 297,
+      "bytes": 122738,
+      "losslessWebpFrom": "png"
+    },
+    "dd3b96f7ba77c97c55f6f0de788101b736d77af547737e90b69d58dd9dade9df": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/219_pig/219_pig.webp",
+      "width": 480,
+      "height": 339,
+      "bytes": 82974,
+      "losslessWebpFrom": "png"
+    },
+    "de045220d7d31ec87b62959bbe7b01ba40d7b1c67b2e199bc3e2b9ff67739f50": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_p4_wt_mubu_a/fengdan_p4_wt_mubu_a.webp",
+      "width": 1986,
+      "height": 1245,
+      "bytes": 513584,
+      "losslessWebpFrom": "png"
+    },
+    "de181eb8edc665b93cef681b0aa8358c23fe77da954205627ad715209d276388": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_linni/fengdan_icon_linni.webp",
+      "width": 500,
+      "height": 317,
+      "bytes": 42426,
+      "losslessWebpFrom": "png"
+    },
+    "df30487d88c17427b5f3dffd5ebeab4b53e950b530c233ce4f5bef7683df9e2c": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/204_cao/204_cao.webp",
+      "width": 370,
+      "height": 303,
+      "bytes": 34280,
+      "losslessWebpFrom": "png"
+    },
+    "dfb076f5dc8ceac00e6835508ac5631c49ce34ef1aba9795ef7c630f1c0811c5": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/p2_huiyi_b/p2_huiyi_b.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 416766,
+      "losslessWebpFrom": "png"
+    },
+    "dfdcb82ea4044c8da60b9c178baf01ea74bfa2d11076432cc14ba4bd665e662c": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_qj_xhua_b/kv_qj_xhua_b.webp",
+      "width": 135,
+      "height": 202,
+      "bytes": 21898,
+      "losslessWebpFrom": "png"
+    },
+    "e0bb8a62e70ab19d25102e8c961753df3acd584e0cf214d7401c0192663c838f": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/kv_star_a/kv_star_a.webp",
+      "width": 555,
+      "height": 197,
+      "bytes": 49672,
+      "losslessWebpFrom": "png"
+    },
+    "e17eda24c19acbe7bbdf3f41d972dc640d64a12cfaaa533ef2cd4cb22bbd0c97": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/slogan_fire_r/slogan_fire_r.webp",
+      "width": 664,
+      "height": 1994,
+      "bytes": 181278,
+      "losslessWebpFrom": "png"
+    },
+    "e18b6a6fe4076fe22e910deae73297d7acbb83b9f3afa622367e71ba93cbadd5": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/216_ksl/216_ksl.webp",
+      "width": 639,
+      "height": 1020,
+      "bytes": 304782,
+      "losslessWebpFrom": "png"
+    },
+    "e1c7b8aa206b816116bc3c2cdf31cfc0a066604c448fdf459a8b48b46c5f20dd": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/219_kong/219_kong.webp",
+      "width": 1040,
+      "height": 653,
+      "bytes": 288794,
+      "losslessWebpFrom": "png"
+    },
+    "e2b2a224ef028a398caf17c0d92e8b93abd535723995e2e3d6629224b3eeba94": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/ct_f_b/ct_f_b.webp",
+      "width": 354,
+      "height": 510,
+      "bytes": 119256,
+      "losslessWebpFrom": "png"
+    },
+    "e3ec75b77651ec09eaaf8ff84d86cdb8e5c182bc6fbdf35bbe32a550da52acc3": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/204_bg/204_bg.webp",
+      "width": 661,
+      "height": 1077,
+      "bytes": 170186,
+      "losslessWebpFrom": "png"
+    },
+    "e41b73a0d7bf00917e2dfedeeba05496f38cfc3a39202d9b8cd8e59bec461ef4": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_c/kv_dahua_c.webp",
+      "width": 1173,
+      "height": 381,
+      "bytes": 263590,
+      "losslessWebpFrom": "png"
+    },
+    "e447fe348735a19203df76eb42bf72df4eecac5f7db432955d4f8bb12d8e50d1": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p2_a/c_p2_a.png",
+      "width": 1682,
+      "height": 291,
+      "bytes": 61637
+    },
+    "e4751003e84d4a76b36cc622464a0a90d480d84f38e0fb6183eca3c7e5f4d2c0": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/p2_er_g/p2_er_g.webp",
+      "width": 1134,
+      "height": 196,
+      "bytes": 151558,
+      "losslessWebpFrom": "png"
+    },
+    "e476a1610421ca96084382c40bbe96721fb5762a1f554050a6729d11921cc3fa": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_icon_ganyu/liyue_icon_ganyu.webp",
+      "width": 245,
+      "height": 571,
+      "bytes": 36332,
+      "losslessWebpFrom": "png"
+    },
+    "e518fe1fa61cfaf68eb139ef2a597c873df21afe2b98fe7299144d6a3a86526f": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/217_paimen/217_paimen.webp",
+      "width": 618,
+      "height": 719,
+      "bytes": 207256,
+      "losslessWebpFrom": "png"
+    },
+    "e533cedf780cf2755d4f1dbc7dcb8a4556161cf79622c0c97bde06d3ac5ef879": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/b_leqiqiu_huopeng/b_leqiqiu_huopeng.png",
+      "width": 457,
+      "height": 641,
+      "bytes": 32197
+    },
+    "e56db35645c6af0ab46c0622f41ee464085c4c40c39a244acea7ac8ed381645e": {
+      "path": "assets/genshin/events/e20250126lantern-a862tu/game_yun_b_r/game_yun_b_r.webp",
+      "width": 991,
+      "height": 693,
+      "bytes": 54122,
+      "losslessWebpFrom": "png"
+    },
+    "e59dbad5dc30f37d75d96610b80536f3b2e2b3b12be1e1550fc0fad6b64d523a": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/ytyanwu/ytyanwu.webp",
+      "width": 580,
+      "height": 1221,
+      "bytes": 185674,
+      "losslessWebpFrom": "png"
+    },
+    "e5b7102f74d1b88dd66d52f1e356a5796d72328a753a6fa6d1a076850247b179": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/201_yin/201_yin.webp",
+      "width": 713,
+      "height": 215,
+      "bytes": 50616,
+      "losslessWebpFrom": "png"
+    },
+    "e60fbd93e7723f21e265fc25518b9808e395de8b0177cf2704670d467f97f6c4": {
+      "path": "assets/genshin/events/e20261204album/index_book/index_book.webp",
+      "width": 703,
+      "height": 261,
+      "bytes": 60786,
+      "losslessWebpFrom": "png"
+    },
+    "e64733a9448087785a579bc77994425137533eaa81e746d1c6c428079f74113e": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/card_minicard_renwu/card_minicard_renwu.webp",
+      "width": 462,
+      "height": 1226,
+      "bytes": 224676,
+      "losslessWebpFrom": "png"
+    },
+    "e6688c28b62d79fc5fa83ac35838afee83ac11f5a88f36fd1582db7fd958f238": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/109_ying/109_ying.webp",
+      "width": 319,
+      "height": 887,
+      "bytes": 91280,
+      "losslessWebpFrom": "png"
+    },
+    "e67b3eda9010f913e3a68cf86ad74f2e13c2dc5322c25e1309a08579968eab37": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/kv_paimeng/kv_paimeng.webp",
+      "width": 296,
+      "height": 84,
+      "bytes": 16732,
+      "losslessWebpFrom": "png"
+    },
+    "e68f0e0ea0c2997f4f93d22a3b1f7c1a6b374bdd2a56bdda8827e191812560a7": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_qj_xhua_a/kv_qj_xhua_a.webp",
+      "width": 547,
+      "height": 59,
+      "bytes": 26012,
+      "losslessWebpFrom": "png"
+    },
+    "e6b05ae950cb25a878395caad44ab1012cf7a65dbbfedf17fed72922ec405a33": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/xnnkvzhiwu/xnnkvzhiwu.webp",
+      "width": 1926,
+      "height": 1192,
+      "bytes": 784440,
+      "losslessWebpFrom": "png"
+    },
+    "e6ef6ff8f14741898328d2c314eeb2310b560e3703a58501b2d65c2fe98729b4": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/loading_fs_fire_png/loading_fs_fire_png.webp",
+      "width": 1883,
+      "height": 1047,
+      "bytes": 287386,
+      "losslessWebpFrom": "png"
+    },
+    "e78fae6008c5c562961415110db34a152ca56af4bc08e6ce6f00611494ed527d": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_feimini/fengdan_icon_feimini.webp",
+      "width": 705,
+      "height": 318,
+      "bytes": 56148,
+      "losslessWebpFrom": "png"
+    },
+    "e81a1e0026bc939361da179b23392edad5c43f58c01d12caee1d42de384ad048": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_d_book_xfl/main_d_book_xfl.webp",
+      "width": 713,
+      "height": 252,
+      "bytes": 61838,
+      "losslessWebpFrom": "png"
+    },
+    "e84e09cb8a7fbeba5a85b22fdb1f517361cd7af933882eada9a204222b8ed7c3": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/main_yuan_yun_b/main_yuan_yun_b.webp",
+      "width": 320,
+      "height": 520,
+      "bytes": 27544,
+      "losslessWebpFrom": "png"
+    },
+    "e84ecf5b0a010b98b4db5e76ce50b33022e80a08dffdd15afc057cf3605cfb20": {
+      "path": "assets/genshin/events/e20260408land-gmdt0n/loading_jindu/loading_jindu.webp",
+      "width": 2048,
+      "height": 128,
+      "bytes": 57610,
+      "losslessWebpFrom": "png"
+    },
+    "e88ef74e62fc049b0d921af52ecb3e0d483f87a3e7dd760442e2a6c1c620bf9f": {
+      "path": "assets/genshin/events/e20251231reserve-ygor75/loading_pass/loading_pass.webp",
+      "width": 64,
+      "height": 256,
+      "bytes": 9224,
+      "losslessWebpFrom": "png"
+    },
+    "e8d0997384aaebecdef49910a6112eb2bfd74ea97b87c571451aae99df2c10dd": {
+      "path": "assets/genshin/events/e20241004xilonen-aevsua/tulong/tulong.webp",
+      "width": 242,
+      "height": 694,
+      "bytes": 105732,
+      "losslessWebpFrom": "png"
+    },
+    "ea802d8d1d746e28f2164ff927bbabcf99c475f0aa45ef79fe3f94888e96c614": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx_shui/szx_shui.webp",
+      "width": 644,
+      "height": 327,
+      "bytes": 84936,
+      "losslessWebpFrom": "png"
+    },
+    "eae9ec9736a42bc23b38b1d58dead7900a976de7d5d0cfbc33449b3473c7ad48": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/gs_position_cmeet/gs_position_cmeet.webp",
+      "width": 1947,
+      "height": 810,
+      "bytes": 250160,
+      "losslessWebpFrom": "png"
+    },
+    "eaf495566d96bda394ba22c00afc02803fd7cea320de905a33b69b4e876f9161": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/loading_processing/loading_processing.webp",
+      "width": 1819,
+      "height": 52,
+      "bytes": 54202,
+      "losslessWebpFrom": "png"
+    },
+    "eb842e7085a279870294b573d374daa7efca4be8305c990bdee35f0c1b87b304": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/kv_bg_startape_back/kv_bg_startape_back.webp",
+      "width": 293,
+      "height": 313,
+      "bytes": 23668,
+      "losslessWebpFrom": "png"
+    },
+    "ebb7d2c6db250dc91f5606023cda0dc18fda319af8eb4dec2cef8db3d7da157e": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p2_yinwu/a_p2_yinwu.webp",
+      "width": 1180,
+      "height": 431,
+      "bytes": 66638,
+      "losslessWebpFrom": "png"
+    },
+    "ec6eeed1aee1f07314fcb3d460172dae0078fb6050ab462014a678d5bd8c438c": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/101a_bg/101a_bg.webp",
+      "width": 915,
+      "height": 508,
+      "bytes": 96420,
+      "losslessWebpFrom": "png"
+    },
+    "ed4148e96a1e07d96ba405a4b39680a560dc3f0244fc0fe4c32160444ea72e1b": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/105_kong/105_kong.webp",
+      "width": 1377,
+      "height": 396,
+      "bytes": 188596,
+      "losslessWebpFrom": "png"
+    },
+    "ee5b52b7e99f7744ba149c35733a413750d6130441e4e5c0834a04ab4e4e0e10": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/loading_leqiqou_b/loading_leqiqou_b.webp",
+      "width": 686,
+      "height": 564,
+      "bytes": 32802,
+      "losslessWebpFrom": "png"
+    },
+    "ef0af230c0d7661f503158bcb45e4ac8f9758051e98bb87e29b1c2ed3c123248": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p3_lan_d/c_p3_lan_d.png",
+      "width": 790,
+      "height": 901,
+      "bytes": 81362
+    },
+    "ef87d06836c5518c1eade733a8b3b8d257344e1955bc90e090b2462eedb1bb4a": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/225_ying/225_ying.webp",
+      "width": 666,
+      "height": 1339,
+      "bytes": 309420,
+      "losslessWebpFrom": "png"
+    },
+    "efbd5aa48294c641b873373c56b3a021b7fef031caf6faafd9c474dcb2ea61e0": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p1_diming_a/liyue_p1_diming_a.webp",
+      "width": 226,
+      "height": 604,
+      "bytes": 48078,
+      "losslessWebpFrom": "png"
+    },
+    "f030a4394d1cae1ce5830f273ef90f43afe461891b3ee6658078745c5a1630d7": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/main_er_c/main_er_c.webp",
+      "width": 1350,
+      "height": 469,
+      "bytes": 144166,
+      "losslessWebpFrom": "png"
+    },
+    "f086bb00a609fed2e7716767d914f36c606be3c8ebc56258b2ba7a69f2d6d321": {
+      "path": "assets/genshin/events/e20241220preheat-thygrj/d_line_q/d_line_q.png",
+      "width": 1456,
+      "height": 1485,
+      "bytes": 223702
+    },
+    "f13b303b8f10fa9836f2af2251603744f185190b619dda3ccfedeb1f772fd20c": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_jiutiao/daoqi_icon_jiutiao.webp",
+      "width": 629,
+      "height": 325,
+      "bytes": 44492,
+      "losslessWebpFrom": "png"
+    },
+    "f18ac34380eb98935d993cf0bdb75fff033bdaf5f4cae173181dc4f8f82d8923": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/main_yuan_yun_d/main_yuan_yun_d.webp",
+      "width": 695,
+      "height": 571,
+      "bytes": 60976,
+      "losslessWebpFrom": "png"
+    },
+    "f19d2ee3249014acba84c0abbb03e6b3363587c9e59a122f27d619d0e572cc7d": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p1_moto/a_p1_moto.webp",
+      "width": 2000,
+      "height": 942,
+      "bytes": 163698,
+      "losslessWebpFrom": "png"
+    },
+    "f24d54f2ce3e6c0bc445cd98facaa2d8a6afc874978f568cff5483aacec43c29": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p3_lan_h/c_p3_lan_h.png",
+      "width": 704,
+      "height": 828,
+      "bytes": 71584
+    },
+    "f32e61c837645aad5ddf3a55ddf5dd840aeb5b6a5be34d0d978686618fbfe66d": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/c_p3_mwk/c_p3_mwk.png",
+      "width": 1092,
+      "height": 2045,
+      "bytes": 206586
+    },
+    "f33b680fe6c456f1ac02d7a30a2e9371f0e2450f00c836c617683a9942296b62": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_naweiya/fengdan_icon_naweiya.webp",
+      "width": 319,
+      "height": 790,
+      "bytes": 52464,
+      "losslessWebpFrom": "png"
+    },
+    "f36f44317df2d8e0ea2aa00dd0d2eb95d71587e8fd759251eb331917bb65f08c": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p2_moto/a_p2_moto.png",
+      "width": 631,
+      "height": 1990,
+      "bytes": 174126
+    },
+    "f59b837eb734544bf7da3c5702c83661d6a940808241e444b05fccb588da8b1f": {
+      "path": "assets/genshin/events/e20260520invite-19ccy4/main_d_dianxin/main_d_dianxin.webp",
+      "width": 426,
+      "height": 763,
+      "bytes": 229652,
+      "losslessWebpFrom": "png"
+    },
+    "f867e51d815c9dec71a6b3d0375b9da8a73e96c97d2b2413e1cec45a67378e42": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/203_ying/203_ying.webp",
+      "width": 407,
+      "height": 754,
+      "bytes": 149794,
+      "losslessWebpFrom": "png"
+    },
+    "f94bfc617c327ad36abf8d38cc1a7641617801d82ac52bbd3b5139dc767392f3": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p4_moto/a_p4_moto.webp",
+      "width": 991,
+      "height": 1574,
+      "bytes": 133052,
+      "losslessWebpFrom": "png"
+    },
+    "f9b2290f98f110db3260068d7fe68a1bd01620c5cedce1230b2cedb29b545045": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/main_qiqiu_a/main_qiqiu_a.webp",
+      "width": 182,
+      "height": 270,
+      "bytes": 18440,
+      "losslessWebpFrom": "png"
+    },
+    "f9b89cb6e3800109b0990a85f0b6b75796b075883aedeb9aaed83f0ec37658a5": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p1_speed_top/a_p1_speed_top.png",
+      "width": 536,
+      "height": 1204,
+      "bytes": 39746
+    },
+    "f9bbe067b2619567e86691f87f04c6019c60adc03fa005f29bb85997c59f8aab": {
+      "path": "assets/genshin/events/e20250326newland-8y7p93/waleisha_side/waleisha_side.webp",
+      "width": 1873,
+      "height": 713,
+      "bytes": 633222,
+      "losslessWebpFrom": "png"
+    },
+    "f9e44623a7c991bb02b673b4668bd2649a5a9515fc897124c25a1d168ed1b7b5": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_p1_flash/daoqi_p1_flash.webp",
+      "width": 854,
+      "height": 329,
+      "bytes": 26934,
+      "losslessWebpFrom": "png"
+    },
+    "fa351b395efac1574d844c7fbfd13bdb30206d080d5926a2fa576213ca02711b": {
+      "path": "assets/genshin/events/e20251203ugc-0315w9/p2_er_b/p2_er_b.webp",
+      "width": 883,
+      "height": 1102,
+      "bytes": 652670,
+      "losslessWebpFrom": "png"
+    },
+    "fa682d2f84eeb1aa0dc58712812cd38a54d677c1a0fa56f3c73e5447fa573be3": {
+      "path": "assets/genshin/events/e20260408land-gmdt0n/sy_map3/sy_map3.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 123158,
+      "losslessWebpFrom": "png"
+    },
+    "fa78ee22ad2d24a48da9f648f4e1f436994da860d726a5869ea22544ccc9a3c8": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/main_gz_line_a/main_gz_line_a.webp",
+      "width": 1788,
+      "height": 661,
+      "bytes": 176074,
+      "losslessWebpFrom": "png"
+    },
+    "fadd0abcdf364a47fc4c70651b3b25817b353bfe2fc460174242715653a1e491": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p1_speed_bg/a_p1_speed_bg.png",
+      "width": 1150,
+      "height": 150,
+      "bytes": 20907
+    },
+    "fb5f40f6e1cf76f35edb5c84eaa55d2b1e366c87ebc570b12a641f0700b4d352": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/liyue_p5_yun_abc/liyue_p5_yun_abc.webp",
+      "width": 1318,
+      "height": 1326,
+      "bytes": 263748,
+      "losslessWebpFrom": "png"
+    },
+    "fbaab68c7711dd3314e91bd56a6bd84ee69126a8e36d6255db735712b7b285db": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/szx_yan/szx_yan.webp",
+      "width": 642,
+      "height": 329,
+      "bytes": 131164,
+      "losslessWebpFrom": "png"
+    },
+    "fcb5d64052b61df9f36dc329e2badcee776eb851a20df69328cf6a95bd016862": {
+      "path": "assets/genshin/events/e20241115chasca-yjiwkp/shop_card/shop_card.webp",
+      "width": 1451,
+      "height": 2016,
+      "bytes": 209762,
+      "losslessWebpFrom": "png"
+    },
+    "fcd2827543673d5223c8c50f0a5f70ebccd1b52b02c35c7c6b0ce4fb1e3a03cc": {
+      "path": "assets/genshin/events/e20250928review-u3t1cg/main_yun_daquan/main_yun_daquan.webp",
+      "width": 1044,
+      "height": 1334,
+      "bytes": 105328,
+      "losslessWebpFrom": "png"
+    },
+    "fd2163183407bf5994c4f2272d6f2367639ed478d43f9c885048bd6283dc913b": {
+      "path": "assets/genshin/events/e20261001ugc-ali0ea/ct_d_a/ct_d_a.webp",
+      "width": 297,
+      "height": 492,
+      "bytes": 112482,
+      "losslessWebpFrom": "png"
+    },
+    "fd256240397496fc21f59dee4e534582c9a692619a14bbb14363e111ecdaced7": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_h/kv_dahua_h.webp",
+      "width": 376,
+      "height": 200,
+      "bytes": 44596,
+      "losslessWebpFrom": "png"
+    },
+    "fd8e6bb513396fa6e30c326d147c5422c4976cbedfaff7407d13c025dd7a6357": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/daoqi_icon_yidou/daoqi_icon_yidou.webp",
+      "width": 758,
+      "height": 251,
+      "bytes": 50912,
+      "losslessWebpFrom": "png"
+    },
+    "fdaf6014fc21ac61ea8865941cada231e91fc401bb204a4cd3ae9a9dce325826": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/kv_tree/kv_tree.webp",
+      "width": 1386,
+      "height": 1338,
+      "bytes": 266630,
+      "losslessWebpFrom": "png"
+    },
+    "fe7687931f638dd3bd0082f77609e31dee4df584a39901ba52cde3c63531830d": {
+      "path": "assets/genshin/events/e20250829reserve-6htzhx/1LA_REN/1LA_REN.webp",
+      "width": 2046,
+      "height": 501,
+      "bytes": 1019644,
+      "losslessWebpFrom": "png"
+    },
+    "fe88ad61ece8ebf6f86e6ae9a194b3060bf09a46c65a7ec64f87621702b71e1d": {
+      "path": "assets/genshin/events/e20240928review-k6pzqq/fengdan_icon_ddliya/fengdan_icon_ddliya.webp",
+      "width": 476,
+      "height": 260,
+      "bytes": 31984,
+      "losslessWebpFrom": "png"
+    },
+    "ff12b254204500b889821ba9d0f3a9649efd0f5cea9944f49773ca70148494e1": {
+      "path": "assets/genshin/events/e20260731reserve-y2xckt/yrz_furen/yrz_furen.webp",
+      "width": 584,
+      "height": 2030,
+      "bytes": 630504,
+      "losslessWebpFrom": "png"
+    },
+    "ffe392f534a0797a1f0597aa4c85ffe633f583c8c2a6a7b297365aff75239ee6": {
+      "path": "assets/genshin/events/e20260114invite-kst075/kv_dahua_g/kv_dahua_g.webp",
+      "width": 405,
+      "height": 184,
+      "bytes": 53982,
+      "losslessWebpFrom": "png"
+    },
+    "fff2c6415f7c0993da3b4338f863e2f3affeefe9c44790002777009fcc9cb78a": {
+      "path": "assets/genshin/events/e20241227mavuika-gtblhu/a_p1_yun/a_p1_yun.webp",
+      "width": 1077,
+      "height": 287,
+      "bytes": 14818,
+      "losslessWebpFrom": "png"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "skeleton": {
+    "hash": "OrqVzdqZQkc",
+    "spine": "4.2.33",
+    "x": -154,
+    "y": -156.5,
+    "width": 308,
+    "height": 313,
+    "images": "./liyue_p6_moon/tex/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "bone",
+      "parent": "root"
+    },
+    {
+      "name": "bone2",
+      "parent": "root"
+    }
+  ],
+  "slots": [
+    {
+      "name": "liyue_p6_moon",
+      "bone": "bone",
+      "attachment": "liyue_p6_moon"
+    },
+    {
+      "name": "liyue_p6_moon2",
+      "bone": "bone2",
+      "attachment": "liyue_p6_moon"
+    },
+    {
+      "name": "m",
+      "bone": "root",
+      "attachment": "m"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "liyue_p6_moon": {
+          "liyue_p6_moon": {
+            "width": 308,
+            "height": 313
+          }
+        },
+        "liyue_p6_moon2": {
+          "liyue_p6_moon": {
+            "width": 308,
+            "height": 313
+          }
+        },
+        "m": {
+          "m": {
+            "x": 2,
+            "y": -0.5,
+            "width": 184,
+            "height": 184
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {
+      "slots": {
+        "liyue_p6_moon": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 1.5,
+              "color": "ffffffff"
+            },
+            {
+              "time": 2.9333,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "liyue_p6_moon2": {
+          "rgba": [
+            {
+              "color": "ffffffff"
+            },
+            {
+              "time": 1.4333,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5,
+              "color": "ffffff00"
+            },
+            {
+              "time": 3,
+              "color": "ffffffff"
+            }
+          ]
+        }
+      },
+      "bones": {
+        "bone": {
+          "scale": [
+            {
+              "x": 0.74,
+              "y": 0.74
+            },
+            {
+              "time": 2.9333,
+              "curve": "stepped"
+            },
+            {
+              "time": 3,
+              "x": 0.74,
+              "y": 0.74
+            }
+          ]
+        },
+        "bone2": {
+          "scale": [
+            {
+              "x": 0.872,
+              "y": 0.872
+            },
+            {
+              "time": 1.4333,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5,
+              "x": 0.74,
+              "y": 0.74
+            },
+            {
+              "time": 3,
+              "x": 0.872,
+              "y": 0.872
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "skeleton": {
+    "hash": "dERAtp+5jyQ",
+    "spine": "4.2.33",
+    "x": -420.5,
+    "y": -209.5,
+    "width": 841,
+    "height": 419
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "liyue_p3_yin_a",
+      "parent": "root",
+      "x": -375.7,
+      "y": 54.44
+    },
+    {
+      "name": "liyue_p3_yin_b",
+      "parent": "root",
+      "x": 78.03,
+      "y": -33.98
+    },
+    {
+      "name": "liyue_p3_yin_c",
+      "parent": "root",
+      "x": 210.08,
+      "y": -160.2
+    }
+  ],
+  "slots": [
+    {
+      "name": "liyue_p3_yin_c",
+      "bone": "liyue_p3_yin_c",
+      "attachment": "liyue_p3_yin_c"
+    },
+    {
+      "name": "liyue_p3_yin_b",
+      "bone": "liyue_p3_yin_b",
+      "attachment": "liyue_p3_yin_b"
+    },
+    {
+      "name": "liyue_p3_yin_a",
+      "bone": "liyue_p3_yin_a",
+      "attachment": "liyue_p3_yin_a"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "liyue_p3_yin_a": {
+          "liyue_p3_yin_a": {
+            "x": 70.7,
+            "y": 49.56,
+            "width": 231,
+            "height": 211
+          }
+        },
+        "liyue_p3_yin_b": {
+          "liyue_p3_yin_b": {
+            "x": 66.47,
+            "y": 23.98,
+            "width": 222,
+            "height": 209
+          }
+        },
+        "liyue_p3_yin_c": {
+          "liyue_p3_yin_c": {
+            "x": 49.92,
+            "y": 34.2,
+            "width": 321,
+            "height": 167
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {
+      "slots": {
+        "liyue_p3_yin_a": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.6667,
+              "color": "ffffffff"
+            },
+            {
+              "time": 2,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 2.1,
+              "color": "ffffff00"
+            }
+          ]
+        },
+        "liyue_p3_yin_b": {
+          "rgba": [
+            {
+              "color": "ffffff8c"
+            },
+            {
+              "time": 0.7333,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 0.8333,
+              "color": "ffffff00"
+            },
+            {
+              "time": 1.5,
+              "color": "ffffffff"
+            },
+            {
+              "time": 2.1,
+              "color": "ffffff8c"
+            }
+          ]
+        },
+        "liyue_p3_yin_c": {
+          "rgba": [
+            {
+              "color": "ffffffd9"
+            },
+            {
+              "time": 0.1,
+              "color": "ffffffff"
+            },
+            {
+              "time": 1.4333,
+              "color": "ffffff00",
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5333,
+              "color": "ffffff00"
+            },
+            {
+              "time": 2.1,
+              "color": "ffffffd9"
+            }
+          ]
+        }
+      },
+      "bones": {
+        "liyue_p3_yin_c": {
+          "translate": [
+            {
+              "x": 29.64,
+              "y": 30.72
+            },
+            {
+              "time": 1.4333,
+              "x": 104.62,
+              "y": 108.41,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5333
+            },
+            {
+              "time": 2.1,
+              "x": 29.64,
+              "y": 30.72
+            }
+          ],
+          "scale": [
+            {
+              "x": 0.697,
+              "y": 0.697
+            },
+            {
+              "time": 1.4333,
+              "x": 0.929,
+              "y": 0.929,
+              "curve": "stepped"
+            },
+            {
+              "time": 1.5333,
+              "x": 0.604,
+              "y": 0.604
+            },
+            {
+              "time": 2.1,
+              "x": 0.697,
+              "y": 0.697
+            }
+          ]
+        },
+        "liyue_p3_yin_b": {
+          "translate": [
+            {
+              "x": 66.26,
+              "y": 68.66
+            },
+            {
+              "time": 0.7333,
+              "x": 104.62,
+              "y": 108.41,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.8333
+            },
+            {
+              "time": 2.1,
+              "x": 66.26,
+              "y": 68.66
+            }
+          ],
+          "scale": [
+            {
+              "x": 0.81,
+              "y": 0.81
+            },
+            {
+              "time": 0.7333,
+              "x": 0.929,
+              "y": 0.929,
+              "curve": "stepped"
+            },
+            {
+              "time": 0.8333,
+              "x": 0.604,
+              "y": 0.604
+            },
+            {
+              "time": 2.1,
+              "x": 0.81,
+              "y": 0.81
+            }
+          ]
+        },
+        "liyue_p3_yin_a": {
+          "translate": [
+            {},
+            {
+              "time": 2,
+              "x": 104.62,
+              "y": 108.41,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.1
+            }
+          ],
+          "scale": [
+            {
+              "x": 0.604,
+              "y": 0.604
+            },
+            {
+              "time": 2,
+              "x": 0.929,
+              "y": 0.929,
+              "curve": "stepped"
+            },
+            {
+              "time": 2.1,
+              "x": 0.604,
+              "y": 0.604
+            }
+          ]
+        }
+      }
+    }
+  }
+}

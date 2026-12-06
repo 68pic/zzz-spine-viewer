@@ -1,0 +1,123 @@
+{
+  "skeleton": {
+    "hash": "umY6flkfb+0",
+    "spine": "4.2.33",
+    "x": -127.82,
+    "y": -147.92,
+    "width": 255.64,
+    "height": 295.84,
+    "images": "./liyue_icon_zhongli/tex/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root",
+      "scaleX": 0.215,
+      "scaleY": 0.215
+    },
+    {
+      "name": "liyue_icon_zhongli",
+      "parent": "root",
+      "length": 189.09,
+      "rotation": 89.42,
+      "x": 103.26,
+      "y": -571.55
+    }
+  ],
+  "slots": [
+    {
+      "name": "liyue_icon_zhongli",
+      "bone": "liyue_icon_zhongli",
+      "attachment": "liyue_icon_zhongli"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "liyue_icon_zhongli": {
+          "liyue_icon_zhongli": {
+            "x": 570.48,
+            "y": 109.02,
+            "rotation": -89.42,
+            "width": 1189,
+            "height": 1376
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {
+      "bones": {
+        "liyue_icon_zhongli": {
+          "rotate": [
+            {
+              "value": 0.98,
+              "curve": [
+                0.223,
+                0.47,
+                0.445,
+                0
+              ]
+            },
+            {
+              "time": 0.6667,
+              "curve": [
+                1.167,
+                0,
+                1.667,
+                2.35
+              ]
+            },
+            {
+              "time": 2.1667,
+              "value": 2.35,
+              "curve": [
+                2.445,
+                2.35,
+                2.723,
+                1.63
+              ]
+            },
+            {
+              "time": 3,
+              "value": 0.98
+            }
+          ],
+          "translate": [
+            {
+              "curve": [
+                0.5,
+                0,
+                1,
+                0,
+                0.5,
+                0,
+                1,
+                24.83
+              ]
+            },
+            {
+              "time": 1.5,
+              "y": 24.83,
+              "curve": [
+                2,
+                0,
+                2.5,
+                0,
+                2,
+                24.83,
+                2.5,
+                0
+              ]
+            },
+            {
+              "time": 3
+            }
+          ]
+        }
+      }
+    }
+  }
+}

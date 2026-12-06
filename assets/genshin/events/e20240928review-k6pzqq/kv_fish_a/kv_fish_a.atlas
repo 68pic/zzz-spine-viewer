@@ -1,0 +1,16 @@
+kv_fish_a.webp
+size:401,300
+filter:Linear,Linear
+scale:0.3
+kv_fs_fish_c - 1
+bounds:1,73,223,166
+offsets:0,0,225,166
+kv_fs_fish_c - 2
+bounds:1,266,61,33
+kv_fs_fish_c - 3
+bounds:42,40,172,89
+水 - 1
+bounds:1,1,399,298
+rotate:180
+水 - 3
+bounds:1,215,369,84

@@ -92,9 +92,6 @@
     async setup() {
       const app = currentApp;
       app.update = function () {}; // freeze: we drive the pose ourselves
-      // The live viewer already ran frames with Physics.update; drop that simulation state so
-      // the viewer rig starts from the same state as the freshly built reference rigs.
-      for (const c of app.skeleton.physicsConstraints || []) c.reset();
       const track = app.animationState.tracks[0];
       const animName = track.animation.name;
       const duration = track.animation.duration;
@@ -104,7 +101,11 @@
       const parsed = JSON.parse(raw);
       const legacyBones = (parsed.bones || []).filter((b) => b.transform).length;
       this.raw = raw; this.atlasText = atlasText;
-      this.viewer = { rt: spine, skeleton: app.skeleton, state: app.animationState, entry: track };
+      // A fresh rig on the SkeletonData the viewer parsed (normalizeSkeletonJson + its reader).
+      // The live skeleton has already run frames with Physics.update, and physics constraints
+      // keep simulation state that Physics.pose still applies; the reference rigs start fresh.
+      this.live = app.skeleton;
+      this.viewer = makeRig(spine, app.skeleton.data, animName);
       this.officialData = loadData(O, raw, atlasText);
       this.official = makeRig(O, this.officialData, animName);
       this.unpatched = makeRig(spine, loadData(spine, raw, atlasText), animName);
@@ -150,10 +151,9 @@
     },
     // which: 'viewer' | 'official' | 'unpatched'
     pose(which, t) {
-      if (which === 'viewer') { seek(this.viewer, t); return; }
       const rig = this[which];
       seek(rig, t);
-      applySnapshot(this.viewer.skeleton, snapshot(rig.skeleton));
+      applySnapshot(this.live, snapshot(rig.skeleton));
     },
   };
 })();

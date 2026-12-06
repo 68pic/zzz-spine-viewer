@@ -1,0 +1,14 @@
+liyue_icon_shenhe.webp
+size:612,335
+filter:Linear,Linear
+scale:0.215
+头
+bounds:268,13,253,322
+头_bai
+bounds:0,0,266,335
+手
+bounds:523,110,105,76
+rotate:90
+手_bai
+bounds:523,217,118,89
+rotate:90

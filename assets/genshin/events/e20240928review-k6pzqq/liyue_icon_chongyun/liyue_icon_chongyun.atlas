@@ -1,0 +1,14 @@
+liyue_icon_chongyun.webp
+size:303,748
+filter:Linear,Linear
+scale:0.215
+头
+bounds:0,150,290,293
+rotate:90
+头_bai
+bounds:0,442,303,306
+身体
+bounds:95,13,186,135
+rotate:180
+身体_bai
+bounds:0,0,199,148

@@ -1,0 +1,44 @@
+daoqi_icon_wangye.webp
+size:813,229
+filter:Linear,Linear
+scale:0.215
+a
+bounds:758,7,54,34
+a_白
+bounds:486,0,65,46
+b
+bounds:759,42,76,54
+rotate:270
+b——白
+bounds:669,14,88,66
+shou_a
+bounds:553,1,41,33
+shou_a_白
+bounds:731,180,52,45
+shou_b
+bounds:0,2,40,38
+shou_b_白
+bounds:731,126,52,49
+rotate:90
+图层 1
+bounds:0,220,9,9
+头
+bounds:596,82,133,147
+offsets:0,0,134,147
+头发
+bounds:231,22,207,186
+offsets:1,0,208,186
+rotate:90
+头发1 副本
+bounds:419,48,175,181
+offsets:1,0,177,181
+头发1 副本 拷贝
+bounds:0,10,229,219
+身体
+bounds:419,7,65,39
+offsets:0,1,66,40
+马尾
+bounds:731,62,49,62
+马尾 _白
+bounds:595,20,60,74
+rotate:90

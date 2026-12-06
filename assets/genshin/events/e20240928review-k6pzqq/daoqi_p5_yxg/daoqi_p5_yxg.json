@@ -1,0 +1,468 @@
+{
+  "skeleton": {
+    "hash": "Qse6r+cCS9c",
+    "spine": "4.2.33",
+    "x": -368.5,
+    "y": -420.5,
+    "width": 738.06,
+    "height": 841,
+    "images": "./daoqi_p5_yxg/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root"
+    }
+  ],
+  "slots": [
+    {
+      "name": "daoqi_p5_yxg_a_h",
+      "bone": "root",
+      "attachment": "tex/daoqi_p5_yxg_a_h"
+    },
+    {
+      "name": "daoqi_p5_yxg_a",
+      "bone": "root",
+      "color": "ffffff00",
+      "attachment": "tex/daoqi_p5_yxg_a"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "daoqi_p5_yxg_a": {
+          "tex/daoqi_p5_yxg_a": {
+            "x": 0.56,
+            "width": 738,
+            "height": 841
+          },
+          "tex/daoqi_p5_yxg_b": {
+            "width": 177,
+            "height": 140
+          },
+          "tex/daoqi_p5_yxg_c": {
+            "width": 351,
+            "height": 216
+          },
+          "tex/daoqi_p5_yxg_d": {
+            "width": 295,
+            "height": 151
+          },
+          "tex/daoqi_p5_yxg_e": {
+            "width": 179,
+            "height": 125
+          },
+          "tex/daoqi_p5_yxg_f": {
+            "width": 558,
+            "height": 260
+          },
+          "tex/daoqi_p5_yxg_g": {
+            "width": 616,
+            "height": 385
+          }
+        },
+        "daoqi_p5_yxg_a_h": {
+          "tex/daoqi_p5_yxg_a_h": {
+            "width": 737,
+            "height": 841
+          },
+          "tex/daoqi_p5_yxg_b_h": {
+            "width": 174,
+            "height": 138
+          },
+          "tex/daoqi_p5_yxg_c_h": {
+            "width": 351,
+            "height": 212
+          },
+          "tex/daoqi_p5_yxg_d_h": {
+            "width": 294,
+            "height": 149
+          },
+          "tex/daoqi_p5_yxg_e_h": {
+            "width": 179,
+            "height": 125
+          },
+          "tex/daoqi_p5_yxg_f_h": {
+            "width": 558,
+            "height": 260
+          },
+          "tex/daoqi_p5_yxg_g_h": {
+            "width": 615,
+            "height": 385
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "a": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "rgba": [
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.6667,
+              "color": "ffffff00"
+            }
+          ]
+        }
+      }
+    },
+    "ah": {
+      "slots": {
+        "daoqi_p5_yxg_a_h": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_a_h"
+            }
+          ]
+        }
+      }
+    },
+    "b": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_b"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "rgba": [
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.6667,
+              "color": "ffffff00"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_b_h"
+            }
+          ]
+        }
+      }
+    },
+    "bh": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_b"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_b_h"
+            }
+          ]
+        }
+      }
+    },
+    "c": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_c"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "rgba": [
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.6667,
+              "color": "ffffff00"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_c_h"
+            }
+          ]
+        }
+      }
+    },
+    "ch": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_c"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_c_h"
+            }
+          ]
+        }
+      }
+    },
+    "d": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_d"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "rgba": [
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.6667,
+              "color": "ffffff00"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_d_h"
+            }
+          ]
+        }
+      }
+    },
+    "dh": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_d"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_d_h"
+            }
+          ]
+        }
+      }
+    },
+    "e": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_e"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "rgba": [
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.6667,
+              "color": "ffffff00"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_e_h"
+            }
+          ]
+        }
+      }
+    },
+    "eh": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_e"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_e_h"
+            }
+          ]
+        }
+      }
+    },
+    "f": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_f"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "rgba": [
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.6667,
+              "color": "ffffff00"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_f_h"
+            }
+          ]
+        }
+      }
+    },
+    "fh": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_f"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_f_h"
+            }
+          ]
+        }
+      }
+    },
+    "g": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "rgba": [
+            {
+              "color": "ffffff00"
+            },
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_g"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "rgba": [
+            {
+              "time": 0.3333,
+              "color": "ffffffff"
+            },
+            {
+              "time": 0.6667,
+              "color": "ffffff00"
+            }
+          ],
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_g_h"
+            }
+          ]
+        }
+      }
+    },
+    "gh": {
+      "slots": {
+        "daoqi_p5_yxg_a": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_g"
+            }
+          ]
+        },
+        "daoqi_p5_yxg_a_h": {
+          "attachment": [
+            {
+              "name": "tex/daoqi_p5_yxg_g_h"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+fengdan_icon_qingzi.webp
+size:573,263
+filter:Linear,Linear
+scale:0.25
+手
+bounds:521,147,36,48
+offsets:1,0,38,49
+手_b
+bounds:521,199,52,64
+offsets:1,1,54,66
+身体
+bounds:270,0,250,247
+offsets:1,1,252,249
+rotate:90
+身体_b
+bounds:0,0,266,263
+offsets:1,1,268,265

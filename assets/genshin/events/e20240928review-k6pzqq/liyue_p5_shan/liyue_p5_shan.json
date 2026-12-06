@@ -1,0 +1,253 @@
+{
+  "skeleton": {
+    "hash": "MYdADAe/3SI",
+    "spine": "4.2.33",
+    "x": -451.5,
+    "y": -309,
+    "width": 903,
+    "height": 618
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "liyue_p5_yun_j",
+      "parent": "root",
+      "x": -192.2,
+      "y": -124.38
+    },
+    {
+      "name": "liyue_p5_yun_h",
+      "parent": "root",
+      "x": 94.95,
+      "y": -186.66
+    },
+    {
+      "name": "liyue_p5_yun_i",
+      "parent": "root",
+      "x": 298.78,
+      "y": -98.5
+    }
+  ],
+  "slots": [
+    {
+      "name": "liyue_p5_shan_c",
+      "bone": "root",
+      "attachment": "liyue_p5_shan_c"
+    },
+    {
+      "name": "liyue_p5_yun_h",
+      "bone": "liyue_p5_yun_h",
+      "attachment": "liyue_p5_yun_h"
+    },
+    {
+      "name": "liyue_p5_shan_d",
+      "bone": "root",
+      "attachment": "liyue_p5_shan_d"
+    },
+    {
+      "name": "liyue_p5_yun_i",
+      "bone": "liyue_p5_yun_i",
+      "attachment": "liyue_p5_yun_i"
+    },
+    {
+      "name": "liyue_p5_yun_j",
+      "bone": "liyue_p5_yun_j",
+      "attachment": "liyue_p5_yun_j"
+    },
+    {
+      "name": "liyue_p5_shan_a",
+      "bone": "root",
+      "attachment": "liyue_p5_shan_a"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "liyue_p5_shan_a": {
+          "liyue_p5_shan_a": {
+            "x": -253,
+            "y": -180,
+            "width": 397,
+            "height": 248
+          }
+        },
+        "liyue_p5_shan_c": {
+          "liyue_p5_shan_c": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.86965,
+              0.6313,
+              0,
+              0.935,
+              0,
+              1,
+              0.85608,
+              1,
+              1,
+              0,
+              1
+            ],
+            "triangles": [
+              0,
+              4,
+              5,
+              1,
+              2,
+              3,
+              3,
+              0,
+              1,
+              4,
+              0,
+              3
+            ],
+            "vertices": [
+              -209.5,
+              -209.31,
+              140.24,
+              309,
+              308.49,
+              309,
+              344.5,
+              -201.22,
+              344.5,
+              -287,
+              -209.5,
+              -287
+            ],
+            "hull": 6
+          }
+        },
+        "liyue_p5_shan_d": {
+          "liyue_p5_shan_d": {
+            "x": 291,
+            "y": -26,
+            "width": 321,
+            "height": 566
+          }
+        },
+        "liyue_p5_yun_h": {
+          "liyue_p5_yun_h": {
+            "x": -60.45,
+            "y": 14.66,
+            "width": 354,
+            "height": 166
+          }
+        },
+        "liyue_p5_yun_i": {
+          "liyue_p5_yun_i": {
+            "x": -35.78,
+            "y": 8.5,
+            "width": 277,
+            "height": 138
+          }
+        },
+        "liyue_p5_yun_j": {
+          "liyue_p5_yun_j": {
+            "x": 39.7,
+            "y": -0.62,
+            "width": 314,
+            "height": 144
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "animation": {}
+  },
+  "extra": {
+    "liyue_p5_yun_j": {
+      "rootBoneName": "liyue_p5_yun_j",
+      "animation": {
+        "default": {
+          "name": "",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 10,
+          "moveXOctaves": 0,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveYFreq": 5,
+          "moveYAmp": 7,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.03,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 1.5,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "liyue_p5_yun_h": {
+      "rootBoneName": "liyue_p5_yun_h",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 10,
+          "moveXOctaves": 0,
+          "moveXDelay": 1.11558624175209,
+          "moveXCenter": 0,
+          "moveYFreq": 5,
+          "moveYAmp": 7,
+          "moveYOctaves": 0,
+          "moveYDelay": 3.1552226560076706,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.03,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 6.279289700955657,
+          "scaleXCenter": 0
+        }
+      }
+    },
+    "liyue_p5_yun_i": {
+      "rootBoneName": "liyue_p5_yun_i",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 0
+        },
+        "animation": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 10,
+          "moveXOctaves": 0,
+          "moveXDelay": 1.0117586133034813,
+          "moveXCenter": 0,
+          "moveYFreq": 5,
+          "moveYAmp": 7,
+          "moveYOctaves": 0,
+          "moveYDelay": -0.5386689828368524,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.03,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 4.228490387575388,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}

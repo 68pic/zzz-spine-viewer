@@ -1,0 +1,347 @@
+{
+  "skeleton": {
+    "hash": "GEUpYpBzkIg",
+    "spine": "4.2.33",
+    "x": -554,
+    "y": -252.5,
+    "width": 978.5,
+    "height": 453,
+    "images": "./liyue_p4_sky/",
+    "audio": "./audio"
+  },
+  "bones": [
+    {
+      "name": "root"
+    },
+    {
+      "name": "bone",
+      "parent": "root",
+      "x": -315.5,
+      "y": -209.5
+    }
+  ],
+  "slots": [
+    {
+      "name": "liyue_p4_sky_a",
+      "bone": "bone",
+      "attachment": "liyue_p4_sky_c"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "liyue_p4_sky_a": {
+          "liyue_p4_sky_a": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.66497,
+              0.5179,
+              0,
+              1,
+              0,
+              1,
+              0.15228,
+              0.36993,
+              1,
+              0,
+              1
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              0,
+              1,
+              4,
+              0,
+              4,
+              1,
+              3
+            ],
+            "vertices": [
+              106,
+              177,
+              323,
+              308,
+              525,
+              308,
+              525,
+              278,
+              261,
+              111,
+              106,
+              111
+            ],
+            "hull": 6,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8,
+              10,
+              0,
+              10
+            ],
+            "width": 419,
+            "height": 197
+          },
+          "liyue_p4_sky_b": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              0.83077,
+              0.90031,
+              0,
+              1,
+              0,
+              1,
+              0.17949,
+              0.13957,
+              1,
+              0,
+              1
+            ],
+            "triangles": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              0,
+              1,
+              4,
+              0,
+              4,
+              1,
+              3
+            ],
+            "vertices": [
+              152.5,
+              145,
+              446,
+              307,
+              478.5,
+              307,
+              478.5,
+              272,
+              198,
+              112,
+              152.5,
+              112
+            ],
+            "hull": 6,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8,
+              10,
+              0,
+              10
+            ],
+            "width": 326,
+            "height": 195
+          },
+          "liyue_p4_sky_c": {
+            "type": "mesh",
+            "uvs": [
+              0,
+              1,
+              0,
+              0.87921,
+              0.51489,
+              0.16634,
+              0.88312,
+              0.10297,
+              0.87951,
+              0.24752,
+              0.50226,
+              1
+            ],
+            "triangles": [
+              4,
+              2,
+              3,
+              5,
+              0,
+              1,
+              2,
+              5,
+              1,
+              5,
+              2,
+              4
+            ],
+            "vertices": [
+              -238.5,
+              -43,
+              -238.5,
+              18,
+              332,
+              378,
+              740,
+              410,
+              736,
+              337,
+              318,
+              -43
+            ],
+            "hull": 6,
+            "edges": [
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8,
+              10,
+              0,
+              10
+            ],
+            "width": 1108,
+            "height": 505
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "a": {
+      "slots": {
+        "liyue_p4_sky_a": {
+          "attachment": [
+            {
+              "name": "liyue_p4_sky_a"
+            }
+          ]
+        }
+      }
+    },
+    "b": {
+      "slots": {
+        "liyue_p4_sky_a": {
+          "attachment": [
+            {
+              "name": "liyue_p4_sky_b"
+            }
+          ]
+        }
+      }
+    },
+    "c": {
+      "slots": {
+        "liyue_p4_sky_a": {
+          "attachment": [
+            {
+              "name": "liyue_p4_sky_c"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extra": {
+    "bone": {
+      "rootBoneName": "bone",
+      "animation": {
+        "default": {
+          "name": "default",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 5,
+          "moveXOctaves": 0,
+          "moveXDelay": 0,
+          "moveXCenter": 0,
+          "moveYFreq": 8,
+          "moveYAmp": 4,
+          "moveYOctaves": 0,
+          "moveYDelay": 0,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 0,
+          "scaleXCenter": 0
+        },
+        "a": {
+          "name": "a",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 5,
+          "moveXOctaves": 0,
+          "moveXDelay": 5,
+          "moveXCenter": 0,
+          "moveYFreq": 8,
+          "moveYAmp": 4,
+          "moveYOctaves": 0,
+          "moveYDelay": 30,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": -2.3000000000000003,
+          "scaleXCenter": 0
+        },
+        "b": {
+          "name": "b",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 5,
+          "moveXOctaves": 0,
+          "moveXDelay": -11.200000000000001,
+          "moveXCenter": 0,
+          "moveYFreq": 8,
+          "moveYAmp": 4,
+          "moveYOctaves": 0,
+          "moveYDelay": -74,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 8.200000000000001,
+          "scaleXCenter": 0
+        },
+        "c": {
+          "name": "c",
+          "mode": 3,
+          "moveXFreq": 10,
+          "moveXAmp": 5,
+          "moveXOctaves": 0,
+          "moveXDelay": 4.4,
+          "moveXCenter": 0,
+          "moveYFreq": 8,
+          "moveYAmp": 4,
+          "moveYOctaves": 0,
+          "moveYDelay": 45,
+          "moveYCenter": 0,
+          "scaleXFreq": 7,
+          "scaleXAmp": 0.02,
+          "scaleXOctaves": 0,
+          "scaleXDelay": 11.3,
+          "scaleXCenter": 0
+        }
+      }
+    }
+  },
+  "extraSlot": {},
+  "extraConfig": {
+    "timeScale": 1
+  }
+}
