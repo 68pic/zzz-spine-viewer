@@ -28,6 +28,10 @@
  *
  * Re-running with the same arguments replaces those set files in place and
  * rewrites the same catalog entries. It does not duplicate characters or sets.
+ *
+ * A skeleton file name that already belongs to a variant in this IP updates
+ * that variant in place (same character, variant id, label, and icon). New
+ * characters get an integer `added` order; a higher value is newer.
  */
 
 import crypto from "node:crypto";
@@ -78,7 +82,7 @@ export function parseArgs(argv) {
   return out;
 }
 
-export function atlasPageNames(text) {
+export function atlasPages(text) {
   const lines = String(text).split(/\r?\n/);
   const pages = [];
   for (let i = 0; i < lines.length; i++) {
@@ -91,9 +95,78 @@ export function atlasPageNames(text) {
         break;
       }
     }
-    if (next.startsWith("size:")) pages.push(line.trim());
+    const match = next.match(/^size:\s*(\d+)\s*,\s*(\d+)/);
+    if (!match) continue;
+    pages.push({ name: line.trim(), width: Number(match[1]), height: Number(match[2]) });
   }
   return pages;
+}
+
+export function atlasPageNames(text) {
+  return atlasPages(text).map((page) => page.name);
+}
+
+export function imageSize(buf) {
+  if (!buf || buf.length < 10) return null;
+  if (buf[0] === 137 && buf[1] === 80 && buf[2] === 78 && buf[3] === 71 && buf.length >= 24) {
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  }
+  if (buf.slice(0, 3).toString("ascii") === "GIF" && buf.length >= 10) {
+    return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
+  }
+  if (buf[0] === 0xff && buf[1] === 0xd8) return jpegSize(buf);
+  if (buf.slice(0, 4).toString("ascii") === "RIFF" && buf.slice(8, 12).toString("ascii") === "WEBP") {
+    return webpSize(buf);
+  }
+  return null;
+}
+
+function jpegSize(buf) {
+  let off = 2;
+  while (off + 9 < buf.length) {
+    if (buf[off] !== 0xff) return null;
+    const marker = buf[off + 1];
+    if (marker === 0xd8) {
+      off += 2;
+      continue;
+    }
+    if (marker === 0xd9 || marker === 0xda) return null;
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+      off += 2;
+      continue;
+    }
+    const len = buf.readUInt16BE(off + 2);
+    if (len < 2 || off + 2 + len > buf.length) return null;
+    if (marker >= 0xc0 && marker <= 0xc3) {
+      return { width: buf.readUInt16BE(off + 7), height: buf.readUInt16BE(off + 5) };
+    }
+    off += 2 + len;
+  }
+  return null;
+}
+
+function webpSize(buf) {
+  if (buf.length < 30) return null;
+  const chunk = buf.slice(12, 16).toString("ascii");
+  if (chunk === "VP8X" && buf.length >= 30) {
+    return {
+      width: 1 + buf.readUIntLE(24, 3),
+      height: 1 + buf.readUIntLE(27, 3),
+    };
+  }
+  if (chunk === "VP8 " && buf.length >= 30) {
+    const start = buf.indexOf(Buffer.from([0x9d, 0x01, 0x2a]), 20);
+    if (start < 0 || start + 7 > buf.length) return null;
+    return {
+      width: buf.readUInt16LE(start + 3) & 0x3fff,
+      height: buf.readUInt16LE(start + 5) & 0x3fff,
+    };
+  }
+  if (chunk === "VP8L" && buf.length >= 25 && buf[20] === 0x2f) {
+    const bits = buf.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  return null;
 }
 
 function animationNames(data) {
@@ -246,7 +319,16 @@ function buildSets(inputDir, summary, animationOverride) {
         animation: summary.animation || animationOverride || null,
       }));
 
-  return folders.map((folder) => ({
+  const withSkeleton = folders.filter((folder) => {
+    if (skeletonFiles(folder.dir).length > 0) return true;
+    process.stderr.write(`Skipping ${folder.folderName}: no skeleton file\n`);
+    return false;
+  });
+  if (withSkeleton.length === 0) {
+    throw new Error(`No spine sets found under ${organized}`);
+  }
+
+  return withSkeleton.map((folder) => ({
     ...folder,
     id: safeId(folder.declaredId, "set"),
     folderName: folder.folderName,
@@ -549,14 +631,95 @@ function ensureVariants(character) {
   return character.variants;
 }
 
+function variantList(character) {
+  if (!character) return [];
+  if (Array.isArray(character.variants) && character.variants.length) return character.variants;
+  if (Array.isArray(character.sets)) return character.sets;
+  return [];
+}
+
+function nextAdded(ip) {
+  let max = 0;
+  for (const character of ip.characters) {
+    if (typeof character.added === "number" && Number.isFinite(character.added) && character.added > max) {
+      max = character.added;
+    }
+  }
+  return max + 1;
+}
+
+function ensureAdded(ip, character) {
+  if (typeof character.added === "number" && Number.isFinite(character.added)) return;
+  character.added = nextAdded(ip);
+}
+
+function retargetExistingVariants(ip, groups) {
+  const byBase = new Map();
+  for (const character of ip.characters || []) {
+    for (const variant of variantList(character)) {
+      if (!variant || !variant.skeleton) continue;
+      const base = path.basename(variant.skeleton);
+      if (byBase.has(base)) {
+        throw new Error(`More than one variant uses skeleton file ${base}`);
+      }
+      byBase.set(base, { characterId: character.id, variantId: variant.id });
+    }
+  }
+  if (byBase.size === 0) return groups;
+
+  const merged = new Map();
+  const order = [];
+  const take = (id, seed) => {
+    if (!merged.has(id)) {
+      merged.set(id, { ...seed, id, sets: [] });
+      order.push(id);
+    }
+    return merged.get(id);
+  };
+
+  for (const group of groups) {
+    const unmatched = [];
+    for (const set of group.sets) {
+      const skeleton = pickSkeleton(set.dir);
+      const hit = byBase.get(path.basename(skeleton));
+      if (!hit) {
+        unmatched.push(set);
+        continue;
+      }
+      const target = take(hit.characterId, {
+        name: null,
+        names: null,
+        rarity: null,
+        icon: null,
+      });
+      target.sets.push({ ...set, id: hit.variantId, label: null });
+    }
+    if (!unmatched.length) continue;
+    const target = take(group.id, {
+      name: group.name,
+      names: group.names,
+      rarity: group.rarity,
+      icon: group.icon,
+    });
+    if (target.name == null && group.name) target.name = group.name;
+    if (target.names == null && group.names) target.names = group.names;
+    if (target.rarity == null && group.rarity) target.rarity = group.rarity;
+    if (target.icon == null && group.icon) target.icon = group.icon;
+    target.sets.push(...unmatched);
+  }
+  return order.map((id) => merged.get(id));
+}
+
 function mergeCharacter(ip, planned, iconRel) {
   let character = ip.characters.find((item) => item.id === planned.id);
   if (!character) {
     character = { id: planned.id, name: planned.name || planned.id, variants: [] };
+    ensureAdded(ip, character);
     ip.characters.push(character);
   } else if (planned.name) {
     character.name = planned.name;
   }
+  ensureAdded(ip, character);
   if (planned.names && typeof planned.names === "object") {
     character.names = { ...(character.names || {}) };
     for (const key of ["ja", "en", "cn"]) {
@@ -686,7 +849,7 @@ export function importSpine(options) {
 
   const summary = loadSummary(inputDir);
   const sets = buildSets(inputDir, summary, options.animation || null);
-  const groups = groupCharacters(sets, {
+  let groups = groupCharacters(sets, {
     character: options.character || null,
     name: options.name || null,
     summary,
@@ -697,9 +860,16 @@ export function importSpine(options) {
 
   const catalog = loadCatalog(catalogPath);
   const { ip, created } = upsertIp(catalog, options.ip, options.ipName || options["ip-name"] || null);
+  if (!options.character) groups = retargetExistingVariants(ip, groups);
   const copied = installSets(root, ip.id, groups, { dryRun: Boolean(options.dryRun) });
 
   const characters = [];
+  if (!options.dryRun) {
+    const touched = new Set(groups.map((item) => item.id));
+    for (const existing of ip.characters) {
+      if (touched.has(existing.id)) ensureAdded(ip, existing);
+    }
+  }
   for (const group of groups) {
     const iconSrc = resolveIconSource(options.icon || group.icon, inputDir, !options.icon);
     const iconRel = iconSrc
@@ -748,6 +918,7 @@ export function validateCatalog(catalog, root) {
     errors.push(`defaultIp ${catalog.defaultIp} does not match any IP`);
   }
   const ipIds = new Set();
+  const textureHashes = new Map();
   for (const ip of catalog.ips) {
     if (!ip || !ip.id) {
       errors.push("IP is missing id");
@@ -810,20 +981,54 @@ export function validateCatalog(catalog, root) {
           errors.push(`${ip.id}/${character.id}/${set.id} atlas missing: ${set.atlas}`);
           continue;
         }
+        const setKey = `${ip.id}/${character.id}/${set.id}`;
         let pages = [];
         try {
-          pages = atlasPageNames(fs.readFileSync(atlasPath, "utf8"));
+          pages = atlasPages(fs.readFileSync(atlasPath, "utf8"));
         } catch (error) {
-          errors.push(`${ip.id}/${character.id}/${set.id} atlas unreadable: ${error.message}`);
+          errors.push(`${setKey} atlas unreadable: ${error.message}`);
         }
-        if (pages.length === 0) errors.push(`${ip.id}/${character.id}/${set.id} atlas has no texture pages: ${set.atlas}`);
+        if (pages.length === 0) errors.push(`${setKey} atlas has no texture pages: ${set.atlas}`);
         for (const page of pages) {
-          const pagePath = path.resolve(path.dirname(atlasPath), page);
+          const pagePath = path.resolve(path.dirname(atlasPath), page.name);
           if (!fs.existsSync(pagePath)) {
-            errors.push(`${ip.id}/${character.id}/${set.id} texture missing: ${page} (from ${set.atlas})`);
+            errors.push(`${setKey} texture missing: ${page.name} (from ${set.atlas})`);
+            continue;
           }
+          let buf;
+          try {
+            buf = fs.readFileSync(pagePath);
+          } catch (error) {
+            errors.push(`${setKey} texture unreadable: ${page.name} (${error.message})`);
+            continue;
+          }
+          const size = imageSize(buf);
+          if (!size) {
+            errors.push(`${setKey} texture size unreadable: ${page.name}`);
+          } else if (size.width !== page.width || size.height !== page.height) {
+            errors.push(
+              `${setKey} texture ${page.name} is ${size.width}x${size.height}, atlas size is ${page.width}x${page.height}`
+            );
+          }
+          const hash = crypto.createHash("sha256").update(buf).digest("hex");
+          const hit = { key: setKey, page: page.name };
+          if (!textureHashes.has(hash)) textureHashes.set(hash, []);
+          textureHashes.get(hash).push(hit);
         }
       }
+    }
+  }
+  for (const hits of textureHashes.values()) {
+    const bySet = new Map();
+    for (const hit of hits) {
+      if (!bySet.has(hit.key)) bySet.set(hit.key, hit);
+    }
+    if (bySet.size < 2) continue;
+    const [first, ...rest] = [...bySet.values()];
+    for (const other of rest) {
+      errors.push(
+        `${other.key} texture ${other.page} is byte-identical to ${first.key} texture ${first.page}`
+      );
     }
   }
   return { ok: errors.length === 0, errors };
@@ -861,11 +1066,13 @@ Options:
   --catalog <path>     Default data/catalog.json
   --root <dir>         Default cwd (run from the repo root)
   --dry-run            Print the plan and write nothing
-  --check              Validate catalog paths, atlas pages, and animation names
+  --check              Validate paths, atlas page sizes, animation names, and cross-set texture copies
   --json               Machine-readable stdout
   --help               Show this help
 
 The import is idempotent: the same input updates the same character and set ids.
+A skeleton filename that already belongs to a variant updates that variant in place.
+New and updated characters without \`added\` record a monotonic order (higher is newer).
 Existing ZZZ files under assets/spine and assets/ui are left in place.
 `;
 }

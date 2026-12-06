@@ -399,7 +399,8 @@
             "ja": "サンブリンガー",
             "en": "Sunbringer"
           },
-          "icon": "assets/zzz/characters/sunbringer/icon.png"
+          "icon": "assets/zzz/characters/sunbringer/icon.png",
+          "added": 1
         },
         {
           "id": "robin",
@@ -419,7 +420,8 @@
             "en": "Robin",
             "cn": "知更鸟"
           },
-          "icon": "assets/zzz/characters/robin/icon.png"
+          "icon": "assets/zzz/characters/robin/icon.png",
+          "added": 2
         },
         {
           "id": "kafka",
@@ -439,7 +441,8 @@
             "en": "Kafka",
             "cn": "卡芙卡"
           },
-          "icon": "assets/zzz/characters/kafka/icon.jpg"
+          "icon": "assets/zzz/characters/kafka/icon.jpg",
+          "added": 3
         }
       ]
     }

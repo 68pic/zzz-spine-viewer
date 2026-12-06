@@ -32,6 +32,21 @@ function variantsOf(character) {
     return [];
 }
 
+function addedRank(character) {
+    return typeof character.added === 'number' && Number.isFinite(character.added)
+        ? character.added
+        : Number.NEGATIVE_INFINITY;
+}
+
+// Higher `added` is newer and listed first. Characters without it keep catalog order.
+function charactersInListOrder(ip) {
+    if (!ip || !Array.isArray(ip.characters)) return [];
+    return ip.characters
+        .map((character, index) => ({ character, index }))
+        .sort((a, b) => addedRank(b.character) - addedRank(a.character) || a.index - b.index)
+        .map((item) => item.character);
+}
+
 function getVariant(character, variantId) {
     const variants = variantsOf(character);
     if (!variants.length) return null;
@@ -74,7 +89,7 @@ function renderIcons(ip) {
     const container = document.getElementById('character-icons');
     if (!container) return;
     container.replaceChildren();
-    for (const character of ip.characters) {
+    for (const character of charactersInListOrder(ip)) {
         let node;
         if (character.icon) {
             node = document.createElement('img');
@@ -478,7 +493,8 @@ function selectIp(ipId, { characterId = null, setId = null, updateUrl = false } 
     renderIcons(ip);
     loadNamesForIp(ip);
 
-    const character = getCharacter(ip, characterId) || ip.characters[0];
+    const ordered = charactersInListOrder(ip);
+    const character = (characterId && getCharacter(ip, characterId)) || ordered[0];
     if (!character) {
         state.characterId = null;
         state.setId = null;

@@ -7,7 +7,7 @@ This is a static site. GitHub Pages serves the repo root. Do not add a build ste
 1. `index.html` loads Spine 4.2 from unpkg, then `js/app.js`.
 2. `js/app.js` fetches `data/catalog.json`.
 3. The IP `<select>` lists `ips[].name`. The default is `defaultIp` (`zzz`).
-4. Icons are built from the selected IP's `characters` array, in order. The first character loads unless the URL has `?ip=&character=&set=`.
+4. Icons are built from the selected IP's `characters` array, sorted by `added` descending (a higher number is newer). Characters without `added` keep their catalog order after those. The first character in that order loads unless the URL has `?ip=&character=&set=`.
 5. Each character has `variants[]`. The icon list shows one icon per character. The first variant plays unless the URL has `?variant=`. Two or more variants show a dropdown at the top of the screen; one variant hides it.
 6. Each variant has `skeleton` (`.json` or `.skel`), `atlas`, `animation`, `format` (`json` or `skel`), and `label`. Atlas texture paths are relative to the atlas file. ZZZ atlases point at `assets/spine/images/`.
 7. If `character.names` has `ja` / `en` / `cn`, those are shown. Otherwise, when the IP has `namesFile`, the viewer loads that CSV. ZZZ still uses `zenless_zone_zero_characters.csv` and the original name matcher. The fallback label is `character.name`.
@@ -75,7 +75,9 @@ The set id is the folder name when it is a safe slug, or `result.json`'s set `id
 
 Animation choice: `--animation` or the set's `animation` when the skeleton contains it, otherwise the first of `idle`, `Idle`, `loop`, `Loop`, `loop3`, then any name containing `idle` or `loop`, then the first animation. `.skel` files are not parsed; pass `--animation` or the catalog stores `idle`. If both `.json` and `.skel` exist, the `.json` that shares the atlas basename wins.
 
-A repeated character id is updated in place. A repeated variant id replaces that variant's skeleton, atlas, animation, and format and keeps any extra fields (`alt`, legacy `icon`, other variants). A new variant id is appended. Pass `--character` (or group folders in `result.json` `characters`) to attach another outfit, pose, or `*_body` / `*_01` set to someone already in the catalog. The viewer then shows one icon and a variant dropdown.
+A repeated character id is updated in place. A repeated variant id replaces that variant's skeleton, atlas, animation, and format and keeps any extra fields (`alt`, legacy `icon`, other variants). A new variant id is appended. Importing without `--character` also updates an existing variant when the skeleton file name already belongs to one, so a re-extract keeps that character's grouping, labels, and icon. Pass `--character` (or group folders in `result.json` `characters`) to attach another outfit, pose, or `*_body` / `*_01` set to someone already in the catalog. The viewer then shows one icon and a variant dropdown.
+
+A character records `added`, a monotonic order set on import (higher is newer). Re-importing a character that already has `added` leaves the number alone. The icon list sorts by it descending.
 
 Atlas pages whose image file is not in the set are filled with a transparent PNG of the page size, so the skeleton still loads and those regions draw empty. The filled page names are printed to stderr.
 
@@ -102,6 +104,6 @@ node --test scripts/import-spine.test.mjs
 python3 -m http.server 8000
 ```
 
-`--check` fails if a skeleton, atlas, atlas page, icon, names file, or JSON animation name is missing. Preview the site at `http://127.0.0.1:8000/` and confirm the IP switcher, the ZZZ icon column, and a playing skeleton. `file://` will not load the catalog.
+`--check` fails if a skeleton, atlas, atlas page, icon, names file, or JSON animation name is missing, if an atlas page's pixel size does not match its `size:` line, or if a texture is byte-identical across different sets. Preview the site at `http://127.0.0.1:8000/` and confirm the IP switcher, the ZZZ icon column, and a playing skeleton. `file://` will not load the catalog.
 
 Commit imported binaries with the catalog update. Do not commit extractor scratch directories.
