@@ -557,3 +557,29 @@ test("CLI --check succeeds for this repo and --help exits 0", () => {
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /--input/);
 });
+
+test("viewer maps spine 4.1 bone `transform` to 4.2 `inherit` for every legacy skeleton", () => {
+  const src = fs.readFileSync(path.join(repoRoot, "js/app.js"), "utf8");
+  const start = src.indexOf("function normalizeSkeletonJson");
+  assert.ok(start >= 0, "normalizeSkeletonJson is defined in js/app.js");
+  const end = src.indexOf("\n}\n", start) + 2;
+  const normalizeSkeletonJson = new Function(`${src.slice(start, end)}\nreturn normalizeSkeletonJson;`)();
+
+  const sample = normalizeSkeletonJson(JSON.stringify({
+    skeleton: { spine: "4.1.24" },
+    bones: [{ name: "root" }, { name: "a", parent: "root", transform: "noRotationOrReflection" }, { name: "b", inherit: "noScale" }],
+  }));
+  assert.deepEqual(sample.bones.map((b) => [b.inherit, b.transform]), [[undefined, undefined], ["noRotationOrReflection", undefined], ["noScale", undefined]]);
+
+  const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, "data/catalog.json"), "utf8"));
+  let legacy = 0;
+  for (const ip of catalog.ips) for (const ch of ip.characters) for (const v of ch.variants || []) {
+    if (v.format !== "json") continue;
+    const raw = fs.readFileSync(path.join(repoRoot, v.skeleton), "utf8");
+    const before = JSON.parse(raw).bones.filter((b) => b.transform).length;
+    const after = normalizeSkeletonJson(raw).bones;
+    assert.equal(after.filter((b) => b.transform).length, 0, `${ch.id}/${v.id}`);
+    if (before) legacy++;
+  }
+  assert.ok(legacy > 0, "the catalog contains spine 4.1 json skeletons");
+});
