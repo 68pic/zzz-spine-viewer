@@ -73,6 +73,46 @@ const LEGACY = [
   ["xingjianya", "雅 (Xingjianya)", "雅", "assets/ui/icon_Xingjianya.png", "assets/spine/雅.json", "assets/spine/雅.atlas", "loop"],
 ];
 
+const RELEASE_DATES = {
+  xingjianya: "2024-12-18",
+  youzhen: "2024-12-18",
+  yao: "2025-01-22",
+  evelyn: "2025-02-12",
+  spanbi: "2025-03-12",
+  trigger: "2025-04-02",
+  vivian: "2025-04-23",
+  hugo: "2025-05-14",
+  yixuan: "2025-06-06",
+  jufufu: "2025-06-25",
+  youye: "2025-07-16",
+  alice: "2025-08-06",
+  seed: "2025-09-04",
+  aofeisi: "2025-09-24",
+  lucia: "2025-10-15",
+  yidhari: "2025-11-05",
+  dialyn: "2025-11-26",
+  banyue: "2025-12-17",
+  yoshunkou: "2025-12-30",
+  zhao: "2025-12-30",
+  chinatsu: "2026-02-06",
+  aria: "2026-03-04",
+  "nangong-yu": "2026-03-24",
+  cissia: "2026-04-15",
+  promeia: "2026-05-06",
+  "starlight-billy": "2026-05-27",
+  velina: "2026-06-17",
+  norma: "2026-07-08",
+  remielle: "2026-07-29",
+  sigrid: "2026-08-19",
+  claretta: "2026-09-09",
+  roxy: "2026-09-30",
+  fionie: "2026-10-21",
+  severian: "2026-11-11",
+  sunbringer: "2026-12-02",
+  robin: "2026-12-02",
+  kafka: "2027-01-01",
+};
+
 function writeSet(dir, { name = "hero", animation = "idle", extraAnimation = null, atlasPage = null, skeletonExt = ".json" }) {
   fs.mkdirSync(dir, { recursive: true });
   if (skeletonExt === ".json") {
@@ -120,7 +160,7 @@ test("legacy ZZZ catalog matches the original viewer and every file resolves", (
   assert.equal(catalog.ips.length, 1);
   const zzz = catalog.ips[0];
   assert.equal(zzz.namesFile, "zenless_zone_zero_characters.csv");
-  assert.equal(zzz.characters.length, LEGACY.length + 3);
+  assert.equal(zzz.characters.length, LEGACY.length + 15);
   zzz.characters.slice(0, LEGACY.length).forEach((character, index) => {
     const [id, name, alt, icon, skeleton, atlas, animation] = LEGACY[index];
     assert.equal(character.id, id);
@@ -145,6 +185,15 @@ test("legacy ZZZ catalog matches the original viewer and every file resolves", (
   for (const character of zzz.characters.slice(0, LEGACY.length)) {
     assert.equal(character.added, undefined);
   }
+  const byId = Object.fromEntries(zzz.characters.map((character) => [character.id, character]));
+  assert.deepEqual(Object.keys(RELEASE_DATES).sort(), Object.keys(byId).sort());
+  for (const [id, date] of Object.entries(RELEASE_DATES)) {
+    assert.equal(byId[id].release_date, date, id);
+  }
+  assert.equal(byId["nangong-yu"].names.ja, "南宮羽");
+  assert.equal(byId["starlight-billy"].names.en, "Starlight Billy");
+  assert.equal(byId.severian.variants[0].id, "default");
+  assert.equal(byId.roxy.icon, "assets/zzz/characters/roxy/icon.png");
   const result = checkCatalog({ root: repoRoot });
   assert.deepEqual(result.errors, []);
   assert.equal(fs.existsSync(path.join(repoRoot, "assets/spine/Chinatsu.json")), true);
@@ -336,6 +385,45 @@ test("replacing an imported icon removes the previous icon file in the character
   assert.equal(fs.existsSync(path.join(root, "assets", "demo", "characters", "only", "icon.webp")), true);
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "data", "catalog.json"), "utf8"));
   assert.equal(catalog.ips[0].characters[0].icon, "assets/demo/characters/only/icon.webp");
+});
+
+test("manifest.json imports release date, english id, and the bundled icon", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "spine-manifest-"));
+  const input = path.join(root, "in");
+  const dir = path.join(input, "organized", "UISpineHero");
+  writeSet(dir, { name: "hero", animation: "Loop6" });
+  fs.writeFileSync(path.join(dir, "icon.png"), PNG);
+  fs.writeFileSync(
+    path.join(input, "manifest.json"),
+    JSON.stringify([{
+      set: "UISpineHero",
+      character_ja: "ヒーロー",
+      character_en: "Starlight Hero",
+      release_date: "2026-05-27",
+    }])
+  );
+  const imported = importSpine({ root, ip: "zzz", input });
+  assert.equal(imported.characters[0].id, "starlight-hero");
+  assert.equal(imported.characters[0].variants[0].id, "default");
+  assert.equal(imported.characters[0].variants[0].animation, "Loop6");
+  const catalogPath = path.join(root, "data", "catalog.json");
+  let catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  const character = catalog.ips[0].characters[0];
+  assert.equal(character.release_date, "2026-05-27");
+  assert.equal(character.names.ja, "ヒーロー");
+  assert.equal(character.names.en, "Starlight Hero");
+  assert.equal(character.icon, "assets/zzz/characters/starlight-hero/icon.png");
+  assert.equal(character.variants[0].label, "ヒーロー");
+  const again = importSpine({ root, ip: "zzz", input });
+  assert.equal(again.wroteCatalog, false);
+  catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  assert.equal(catalog.ips[0].characters[0].release_date, "2026-05-27");
+
+  fs.writeFileSync(
+    path.join(input, "manifest.json"),
+    JSON.stringify([{ set: "UISpineHero", character_en: "Starlight Hero", release_date: "2026-13-40" }])
+  );
+  assert.throws(() => importSpine({ root, ip: "zzz", input }), /release_date/);
 });
 
 test("imageSize reads png and the YoShunkou webp pages", () => {

@@ -38,12 +38,23 @@ function addedRank(character) {
         : Number.NEGATIVE_INFINITY;
 }
 
-// Higher `added` is newer and listed first. Characters without it keep catalog order.
+function releaseRank(character) {
+    const value = character && (character.release_date || character.releaseDate);
+    return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+}
+
+// Newest release_date first. Undated characters follow, newer `added` first, then catalog order.
 function charactersInListOrder(ip) {
     if (!ip || !Array.isArray(ip.characters)) return [];
     return ip.characters
         .map((character, index) => ({ character, index }))
-        .sort((a, b) => addedRank(b.character) - addedRank(a.character) || a.index - b.index)
+        .sort((a, b) => {
+            const byDate = releaseRank(b.character).localeCompare(releaseRank(a.character));
+            if (byDate) return byDate;
+            const byAdded = addedRank(b.character) - addedRank(a.character);
+            if (byAdded) return byAdded;
+            return a.index - b.index;
+        })
         .map((item) => item.character);
 }
 

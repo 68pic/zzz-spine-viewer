@@ -32,6 +32,10 @@
  * A skeleton file name that already belongs to a variant in this IP updates
  * that variant in place (same character, variant id, label, and icon). New
  * characters get an integer `added` order; a higher value is newer.
+ *
+ * manifest.json or manifest_all.json (an array of extractor sets) is used when
+ * result.json is absent. Each entry becomes one character. release_date is
+ * stored on the character and the viewer lists newer dates first.
  */
 
 import crypto from "node:crypto";
@@ -271,14 +275,81 @@ function resolveDeclaredDir(inputDir, organized, declared) {
   throw new Error(`result.json references missing set directory: ${hint}`);
 }
 
-function loadSummary(inputDir) {
-  const file = path.join(inputDir, "result.json");
-  if (!fs.existsSync(file)) return {};
-  const data = readJson(file);
-  if (!data || typeof data !== "object" || Array.isArray(data)) {
-    throw new Error("result.json must be a JSON object");
+export function normalizeReleaseDate(value) {
+  if (value == null || value === "") return null;
+  const text = String(value).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    throw new Error(`release_date must be YYYY-MM-DD, got ${JSON.stringify(value)}`);
   }
-  return data;
+  const parsed = new Date(`${text}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== text) {
+    throw new Error(`release_date is not a real date: ${text}`);
+  }
+  return text;
+}
+
+function readReleaseDate(source) {
+  if (!source || typeof source !== "object") return null;
+  if (!Object.prototype.hasOwnProperty.call(source, "release_date") && !Object.prototype.hasOwnProperty.call(source, "releaseDate")) {
+    return null;
+  }
+  return normalizeReleaseDate(source.release_date || source.releaseDate);
+}
+
+function englishCharacterId(en, fallback) {
+  const slug = String(en || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64);
+  if (SAFE_ID.test(slug)) return slug;
+  return safeId(fallback || en || "character", "character");
+}
+
+function summaryFromManifest(inputDir, data) {
+  if (!Array.isArray(data)) throw new Error("manifest.json must be an array of spine sets");
+  return {
+    characters: data.map((entry) => {
+      if (!entry || typeof entry !== "object" || !entry.set) {
+        throw new Error("manifest entry is missing set");
+      }
+      const ja = entry.character_ja || entry.ja || "";
+      const en = entry.character_en || entry.en || "";
+      const setDir = path.join("organized", entry.set);
+      const iconPath = path.join(setDir, "icon.png");
+      return {
+        id: englishCharacterId(en, entry.set),
+        name: ja && en ? `${ja} (${en})` : ja || en || entry.set,
+        names: { ja, en },
+        release_date: entry.release_date || null,
+        icon: fs.existsSync(path.join(inputDir, iconPath)) ? iconPath.split(path.sep).join("/") : null,
+        sets: [{
+          id: "default",
+          dir: setDir.split(path.sep).join("/"),
+          label: ja || en || null,
+        }],
+      };
+    }),
+  };
+}
+
+function loadSummary(inputDir) {
+  const resultFile = path.join(inputDir, "result.json");
+  if (fs.existsSync(resultFile)) {
+    const data = readJson(resultFile);
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw new Error("result.json must be a JSON object");
+    }
+    return data;
+  }
+  const manifestFile = ["manifest_all.json", "manifest.json"]
+    .map((name) => path.join(inputDir, name))
+    .find((file) => fs.existsSync(file));
+  if (!manifestFile) return {};
+  return summaryFromManifest(inputDir, readJson(manifestFile));
 }
 
 function buildSets(inputDir, summary, animationOverride) {
@@ -345,6 +416,7 @@ function groupCharacters(sets, { character, name, summary }) {
         names: summary.names || null,
         rarity: summary.rarity || null,
         icon: summary.icon || null,
+        releaseDate: readReleaseDate(summary),
         sets,
       },
     ];
@@ -388,6 +460,7 @@ function groupCharacters(sets, { character, name, summary }) {
         names: ch.names || null,
         rarity: ch.rarity || null,
         icon: ch.icon || null,
+        releaseDate: readReleaseDate(ch),
         sets: chosen,
       };
     });
@@ -403,6 +476,7 @@ function groupCharacters(sets, { character, name, summary }) {
         names: summary.names || null,
         rarity: summary.rarity || null,
         icon: summary.icon || null,
+        releaseDate: readReleaseDate(summary),
         sets,
       },
     ];
@@ -417,6 +491,7 @@ function groupCharacters(sets, { character, name, summary }) {
     names: null,
     rarity: summary.rarity || null,
     icon: null,
+    releaseDate: null,
     sets: [set],
   }));
 }
@@ -691,6 +766,7 @@ function retargetExistingVariants(ip, groups) {
         names: null,
         rarity: null,
         icon: null,
+        releaseDate: null,
       });
       target.sets.push({ ...set, id: hit.variantId, label: null });
     }
@@ -700,11 +776,13 @@ function retargetExistingVariants(ip, groups) {
       names: group.names,
       rarity: group.rarity,
       icon: group.icon,
+      releaseDate: group.releaseDate || null,
     });
     if (target.name == null && group.name) target.name = group.name;
     if (target.names == null && group.names) target.names = group.names;
     if (target.rarity == null && group.rarity) target.rarity = group.rarity;
     if (target.icon == null && group.icon) target.icon = group.icon;
+    if (target.releaseDate == null && group.releaseDate) target.releaseDate = group.releaseDate;
     target.sets.push(...unmatched);
   }
   return order.map((id) => merged.get(id));
@@ -727,6 +805,7 @@ function mergeCharacter(ip, planned, iconRel) {
     }
   }
   if (planned.rarity) character.rarity = String(planned.rarity);
+  if (planned.releaseDate) character.release_date = planned.releaseDate;
   if (iconRel) {
     const previous = character.icon;
     character.icon = iconRel;
@@ -784,6 +863,11 @@ function installSets(root, ipId, groups, { dryRun }) {
         const dropped = repairAtlas(atlasDest);
         if (dropped.length) {
           process.stderr.write(`Filled missing atlas pages in ${atlasName} with transparent placeholders: ${dropped.join(", ")}\n`);
+        }
+        const bundledIcon = path.join(destDir, "icon.png");
+        if (fs.existsSync(bundledIcon)) {
+          const referenced = atlasPageNames(fs.readFileSync(atlasDest, "utf8")).some((page) => path.basename(page) === "icon.png");
+          if (!referenced) fs.unlinkSync(bundledIcon);
         }
         if (!fs.existsSync(path.join(destDir, skeletonName))) {
           throw new Error(`Skeleton was not copied into ${destDir}`);
@@ -1073,6 +1157,8 @@ Options:
 The import is idempotent: the same input updates the same character and set ids.
 A skeleton filename that already belongs to a variant updates that variant in place.
 New and updated characters without \`added\` record a monotonic order (higher is newer).
+manifest.json / manifest_all.json (no result.json) imports one character per set and stores release_date.
+The viewer lists characters by release_date, newest first.
 Existing ZZZ files under assets/spine and assets/ui are left in place.
 `;
 }

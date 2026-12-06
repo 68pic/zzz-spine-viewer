@@ -28,7 +28,8 @@
               "animation": "idle",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2026-02-06"
         },
         {
           "id": "aria",
@@ -44,7 +45,8 @@
               "animation": "loop3",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2026-03-04"
         },
         {
           "id": "yoshunkou",
@@ -60,7 +62,8 @@
               "animation": "Loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-12-30"
         },
         {
           "id": "zhao",
@@ -76,7 +79,8 @@
               "animation": "Loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-12-30"
         },
         {
           "id": "dialyn",
@@ -92,7 +96,8 @@
               "animation": "loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-11-26"
         },
         {
           "id": "banyue",
@@ -108,7 +113,8 @@
               "animation": "Loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-12-17"
         },
         {
           "id": "lucia",
@@ -124,7 +130,8 @@
               "animation": "loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-10-15"
         },
         {
           "id": "yidhari",
@@ -140,7 +147,8 @@
               "animation": "idle",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-11-05"
         },
         {
           "id": "seed",
@@ -156,7 +164,8 @@
               "animation": "loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-09-04"
         },
         {
           "id": "aofeisi",
@@ -172,7 +181,8 @@
               "animation": "Loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-09-24"
         },
         {
           "id": "youye",
@@ -188,7 +198,8 @@
               "animation": "loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-07-16"
         },
         {
           "id": "alice",
@@ -204,7 +215,8 @@
               "animation": "Loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-08-06"
         },
         {
           "id": "jufufu",
@@ -220,7 +232,8 @@
               "animation": "loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-06-25"
         },
         {
           "id": "yixuan",
@@ -236,7 +249,8 @@
               "animation": "idle",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-06-06"
         },
         {
           "id": "spanbi",
@@ -252,7 +266,8 @@
               "animation": "loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-03-12"
         },
         {
           "id": "trigger",
@@ -268,7 +283,8 @@
               "animation": "Loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-04-02"
         },
         {
           "id": "evelyn",
@@ -284,7 +300,8 @@
               "animation": "Loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-02-12"
         },
         {
           "id": "yao",
@@ -300,7 +317,8 @@
               "animation": "Loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-01-22"
         },
         {
           "id": "vivian",
@@ -316,7 +334,8 @@
               "animation": "Loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-04-23"
         },
         {
           "id": "hugo",
@@ -332,7 +351,8 @@
               "animation": "loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2025-05-14"
         },
         {
           "id": "youzhen",
@@ -348,7 +368,8 @@
               "animation": "Loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2024-12-18"
         },
         {
           "id": "xingjianya",
@@ -364,7 +385,8 @@
               "animation": "loop",
               "format": "json"
             }
-          ]
+          ],
+          "release_date": "2024-12-18"
         },
         {
           "id": "sunbringer",
@@ -400,7 +422,8 @@
             "en": "Sunbringer"
           },
           "icon": "assets/zzz/characters/sunbringer/icon.png",
-          "added": 1
+          "added": 1,
+          "release_date": "2026-12-02"
         },
         {
           "id": "robin",
@@ -421,7 +444,8 @@
             "cn": "知更鸟"
           },
           "icon": "assets/zzz/characters/robin/icon.png",
-          "added": 2
+          "added": 2,
+          "release_date": "2026-12-02"
         },
         {
           "id": "kafka",
@@ -442,7 +466,260 @@
             "cn": "卡芙卡"
           },
           "icon": "assets/zzz/characters/kafka/icon.jpg",
-          "added": 3
+          "added": 3,
+          "release_date": "2027-01-01"
+        },
+        {
+          "id": "nangong-yu",
+          "name": "南宮羽 (Nangong Yu)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "南宮羽",
+              "skeleton": "assets/zzz/characters/nangong-yu/default/UISpine_NangongYu.json",
+              "atlas": "assets/zzz/characters/nangong-yu/default/UISpine_NangongYu.atlas",
+              "animation": "idle",
+              "format": "json"
+            }
+          ],
+          "added": 4,
+          "names": {
+            "ja": "南宮羽",
+            "en": "Nangong Yu"
+          },
+          "release_date": "2026-03-24",
+          "icon": "assets/zzz/characters/nangong-yu/icon.png"
+        },
+        {
+          "id": "cissia",
+          "name": "シーシィア (Cissia)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "シーシィア",
+              "skeleton": "assets/zzz/characters/cissia/default/Xixifu.json",
+              "atlas": "assets/zzz/characters/cissia/default/Xixifu.atlas",
+              "animation": "idle",
+              "format": "json"
+            }
+          ],
+          "added": 5,
+          "names": {
+            "ja": "シーシィア",
+            "en": "Cissia"
+          },
+          "release_date": "2026-04-15",
+          "icon": "assets/zzz/characters/cissia/icon.png"
+        },
+        {
+          "id": "promeia",
+          "name": "プロメイア (Promeia)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "プロメイア",
+              "skeleton": "assets/zzz/characters/promeia/default/UISpinePromeia.json",
+              "atlas": "assets/zzz/characters/promeia/default/UISpinePromeia.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ],
+          "added": 6,
+          "names": {
+            "ja": "プロメイア",
+            "en": "Promeia"
+          },
+          "release_date": "2026-05-06",
+          "icon": "assets/zzz/characters/promeia/icon.png"
+        },
+        {
+          "id": "starlight-billy",
+          "name": "スターライト・ビリー (Starlight Billy)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "スターライト・ビリー",
+              "skeleton": "assets/zzz/characters/starlight-billy/default/UIspineSPBilly.json",
+              "atlas": "assets/zzz/characters/starlight-billy/default/UIspineSPBilly.atlas",
+              "animation": "Loop6",
+              "format": "json"
+            }
+          ],
+          "added": 7,
+          "names": {
+            "ja": "スターライト・ビリー",
+            "en": "Starlight Billy"
+          },
+          "release_date": "2026-05-27",
+          "icon": "assets/zzz/characters/starlight-billy/icon.png"
+        },
+        {
+          "id": "velina",
+          "name": "ヴェリナ (Velina)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "ヴェリナ",
+              "skeleton": "assets/zzz/characters/velina/default/UISpineVelina.json",
+              "atlas": "assets/zzz/characters/velina/default/UISpineVelina.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ],
+          "added": 8,
+          "names": {
+            "ja": "ヴェリナ",
+            "en": "Velina"
+          },
+          "release_date": "2026-06-17",
+          "icon": "assets/zzz/characters/velina/icon.png"
+        },
+        {
+          "id": "norma",
+          "name": "ノルムー (Norma)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "ノルムー",
+              "skeleton": "assets/zzz/characters/norma/default/UISpine_nuomu.json",
+              "atlas": "assets/zzz/characters/norma/default/UISpine_nuomu.atlas",
+              "animation": "idle",
+              "format": "json"
+            }
+          ],
+          "added": 9,
+          "names": {
+            "ja": "ノルムー",
+            "en": "Norma"
+          },
+          "release_date": "2026-07-08",
+          "icon": "assets/zzz/characters/norma/icon.png"
+        },
+        {
+          "id": "remielle",
+          "name": "レミエール (Remielle)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "レミエール",
+              "skeleton": "assets/zzz/characters/remielle/default/UISpine_Remielle.json",
+              "atlas": "assets/zzz/characters/remielle/default/UISpine_Remielle.atlas",
+              "animation": "loop",
+              "format": "json"
+            }
+          ],
+          "added": 10,
+          "names": {
+            "ja": "レミエール",
+            "en": "Remielle"
+          },
+          "release_date": "2026-07-29",
+          "icon": "assets/zzz/characters/remielle/icon.png"
+        },
+        {
+          "id": "sigrid",
+          "name": "シグリッド (Sigrid)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "シグリッド",
+              "skeleton": "assets/zzz/characters/sigrid/default/UISpinexigelide.json",
+              "atlas": "assets/zzz/characters/sigrid/default/UISpinexigelide.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ],
+          "added": 11,
+          "names": {
+            "ja": "シグリッド",
+            "en": "Sigrid"
+          },
+          "release_date": "2026-08-19",
+          "icon": "assets/zzz/characters/sigrid/icon.png"
+        },
+        {
+          "id": "claretta",
+          "name": "クラレッタ (Claretta)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "クラレッタ",
+              "skeleton": "assets/zzz/characters/claretta/default/UISpine_Claretta.json",
+              "atlas": "assets/zzz/characters/claretta/default/UISpine_Claretta.atlas",
+              "animation": "idle",
+              "format": "json"
+            }
+          ],
+          "added": 12,
+          "names": {
+            "ja": "クラレッタ",
+            "en": "Claretta"
+          },
+          "release_date": "2026-09-09",
+          "icon": "assets/zzz/characters/claretta/icon.png"
+        },
+        {
+          "id": "roxy",
+          "name": "ロクシー (Roxy)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "ロクシー",
+              "skeleton": "assets/zzz/characters/roxy/default/UISpine_Pryce.json",
+              "atlas": "assets/zzz/characters/roxy/default/UISpine_Pryce.atlas",
+              "animation": "Loop",
+              "format": "json"
+            }
+          ],
+          "added": 13,
+          "names": {
+            "ja": "ロクシー",
+            "en": "Roxy"
+          },
+          "release_date": "2026-09-30",
+          "icon": "assets/zzz/characters/roxy/icon.png"
+        },
+        {
+          "id": "fionie",
+          "name": "フィオニー (Fionie)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "フィオニー",
+              "skeleton": "assets/zzz/characters/fionie/default/UISpine_Fionie.json",
+              "atlas": "assets/zzz/characters/fionie/default/UISpine_Fionie.atlas",
+              "animation": "idle",
+              "format": "json"
+            }
+          ],
+          "added": 14,
+          "names": {
+            "ja": "フィオニー",
+            "en": "Fionie"
+          },
+          "release_date": "2026-10-21",
+          "icon": "assets/zzz/characters/fionie/icon.png"
+        },
+        {
+          "id": "severian",
+          "name": "セヴェリアン (Severian)",
+          "variants": [
+            {
+              "id": "default",
+              "label": "セヴェリアン",
+              "skeleton": "assets/zzz/characters/severian/default/UISpine_Severian.json",
+              "atlas": "assets/zzz/characters/severian/default/UISpine_Severian.atlas",
+              "animation": "idle2",
+              "format": "json"
+            }
+          ],
+          "added": 15,
+          "names": {
+            "ja": "セヴェリアン",
+            "en": "Severian"
+          },
+          "release_date": "2026-11-11",
+          "icon": "assets/zzz/characters/severian/icon.png"
         }
       ]
     }
