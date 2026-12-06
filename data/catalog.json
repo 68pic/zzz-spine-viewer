@@ -1072,6 +1072,7 @@
             "en": "Albedo",
             "cn": "阿贝多"
           },
+          "icon": "assets/genshin/characters/albedo/icon.webp",
           "variants": [
             {
               "id": "20240928-mengde_icon_abeiduo",
@@ -1103,6 +1104,7 @@
             "en": "Hu Tao",
             "cn": "胡桃"
           },
+          "icon": "assets/genshin/characters/hutao/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_p4_hutao",
@@ -1134,6 +1136,7 @@
             "en": "Sangonomiya Kokomi",
             "cn": "珊瑚宫心海"
           },
+          "icon": "assets/genshin/characters/kokomi/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_xinhai",
@@ -1165,6 +1168,7 @@
             "en": "Traveler (Aether)",
             "cn": "旅行者（空）"
           },
+          "icon": "assets/genshin/characters/aether/icon.webp",
           "variants": [
             {
               "id": "20250928-103_kong",
@@ -1501,6 +1505,7 @@
             "en": "Traveler (Lumine)",
             "cn": "旅行者（荧）"
           },
+          "icon": "assets/genshin/characters/lumine/icon.webp",
           "variants": [
             {
               "id": "20250928-103_ying",
@@ -1837,6 +1842,7 @@
             "en": "Kirara",
             "cn": "绮良良"
           },
+          "icon": "assets/genshin/characters/kirara/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_qilianlian",
@@ -1868,6 +1874,7 @@
             "en": "Sigewinne",
             "cn": "希格雯"
           },
+          "icon": "assets/genshin/characters/sigewinne/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_xigeweng",
@@ -1899,6 +1906,7 @@
             "en": "Freminet",
             "cn": "菲米尼"
           },
+          "icon": "assets/genshin/characters/freminet/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_feimini",
@@ -1930,6 +1938,7 @@
             "en": "Lynette",
             "cn": "琳妮特"
           },
+          "icon": "assets/genshin/characters/lynette/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_linnite",
@@ -1961,6 +1970,7 @@
             "en": "Lyney",
             "cn": "林尼"
           },
+          "icon": "assets/genshin/characters/lyney/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_linni",
@@ -1992,6 +2002,7 @@
             "en": "Xianyun",
             "cn": "闲云"
           },
+          "icon": "assets/genshin/characters/xianyun/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_p4_xianyun",
@@ -2023,6 +2034,7 @@
             "en": "Gaming",
             "cn": "嘉明"
           },
+          "icon": "assets/genshin/characters/gaming/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_jiaming",
@@ -2054,6 +2066,7 @@
             "en": "Chiori",
             "cn": "千织"
           },
+          "icon": "assets/genshin/characters/chiori/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_qingzi",
@@ -2085,6 +2098,7 @@
             "en": "Arlecchino",
             "cn": "阿蕾奇诺"
           },
+          "icon": "assets/genshin/characters/arlecchino/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_puren",
@@ -2152,6 +2166,7 @@
             "en": "Furina",
             "cn": "芙宁娜"
           },
+          "icon": "assets/genshin/characters/furina/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_funina",
@@ -2183,6 +2198,7 @@
             "en": "Navia",
             "cn": "娜维娅"
           },
+          "icon": "assets/genshin/characters/navia/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_naweiya",
@@ -2214,6 +2230,7 @@
             "en": "Emilie",
             "cn": "艾梅莉埃"
           },
+          "icon": "assets/genshin/characters/emilie/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_tiaoxianshi",
@@ -2245,6 +2262,7 @@
             "en": "Yae Miko",
             "cn": "八重神子"
           },
+          "icon": "assets/genshin/characters/yae-miko/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_bashen",
@@ -2276,6 +2294,7 @@
             "en": "Beidou",
             "cn": "北斗"
           },
+          "icon": "assets/genshin/characters/beidou/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_beidou",
@@ -2307,6 +2326,7 @@
             "en": "Kujou Sara",
             "cn": "九条裟罗"
           },
+          "icon": "assets/genshin/characters/kujou-sara/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_jiutiao",
@@ -2338,6 +2358,7 @@
             "en": "Kuki Shinobu",
             "cn": "久岐忍"
           },
+          "icon": "assets/genshin/characters/kuki-shinobu/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_jiuzhiren",
@@ -2369,6 +2390,7 @@
             "en": "Raiden Shogun",
             "cn": "雷电将军"
           },
+          "icon": "assets/genshin/characters/raiden-shogun/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_leishen",
@@ -2400,6 +2422,7 @@
             "en": "Kamisato Ayato",
             "cn": "神里绫人"
           },
+          "icon": "assets/genshin/characters/kamisato-ayato/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_linren",
@@ -2431,6 +2454,7 @@
             "en": "Thoma",
             "cn": "托马"
           },
+          "icon": "assets/genshin/characters/thoma/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_tuoma",
@@ -2462,6 +2486,7 @@
             "en": "Kaedehara Kazuha",
             "cn": "枫原万叶"
           },
+          "icon": "assets/genshin/characters/kaedehara-kazuha/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_wangye",
@@ -2493,6 +2518,7 @@
             "en": "Yoimiya",
             "cn": "宵宫"
           },
+          "icon": "assets/genshin/characters/yoimiya/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_xiaogong",
@@ -2524,6 +2550,7 @@
             "en": "Shikanoin Heizou",
             "cn": "鹿野院平藏"
           },
+          "icon": "assets/genshin/characters/shikanoin-heizou/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_xiaolu",
@@ -2555,6 +2582,7 @@
             "en": "Arataki Itto",
             "cn": "荒泷一斗"
           },
+          "icon": "assets/genshin/characters/arataki-itto/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_yidou",
@@ -2586,6 +2614,7 @@
             "en": "Sayu",
             "cn": "早柚"
           },
+          "icon": "assets/genshin/characters/sayu/icon.webp",
           "variants": [
             {
               "id": "20240928-daoqi_icon_zaoyou",
@@ -2617,6 +2646,7 @@
             "en": "Tartaglia",
             "cn": "达达利亚"
           },
+          "icon": "assets/genshin/characters/tartaglia/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_ddliya",
@@ -2684,6 +2714,7 @@
             "en": "Wriothesley",
             "cn": "莱欧斯利"
           },
+          "icon": "assets/genshin/characters/wriothesley/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_laiosili",
@@ -2715,6 +2746,7 @@
             "en": "Charlotte",
             "cn": "夏洛蒂"
           },
+          "icon": "assets/genshin/characters/charlotte/icon.webp",
           "variants": [
             {
               "id": "20240928-fengdan_icon_xialuodi",
@@ -2746,6 +2778,7 @@
             "en": "Qiqi",
             "cn": "七七"
           },
+          "icon": "assets/genshin/characters/qiqi/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_77",
@@ -2777,6 +2810,7 @@
             "en": "Baizhu",
             "cn": "白术"
           },
+          "icon": "assets/genshin/characters/baizhu/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_baizu",
@@ -2808,6 +2842,7 @@
             "en": "Chongyun",
             "cn": "重云"
           },
+          "icon": "assets/genshin/characters/chongyun/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_chongyun",
@@ -2839,6 +2874,7 @@
             "en": "Ganyu",
             "cn": "甘雨"
           },
+          "icon": "assets/genshin/characters/ganyu/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_ganyu",
@@ -2870,6 +2906,7 @@
             "en": "Keqing",
             "cn": "刻晴"
           },
+          "icon": "assets/genshin/characters/keqing/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_keqing",
@@ -2901,6 +2938,7 @@
             "en": "Ningguang",
             "cn": "凝光"
           },
+          "icon": "assets/genshin/characters/ningguang/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_ningguan",
@@ -2932,6 +2970,7 @@
             "en": "Shenhe",
             "cn": "申鹤"
           },
+          "icon": "assets/genshin/characters/shenhe/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_shenhe",
@@ -2963,6 +3002,7 @@
             "en": "Xiangling",
             "cn": "香菱"
           },
+          "icon": "assets/genshin/characters/xiangling/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_xianlin",
@@ -2994,6 +3034,7 @@
             "en": "Xiao",
             "cn": "魈"
           },
+          "icon": "assets/genshin/characters/xiao/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_xiao",
@@ -3025,6 +3066,7 @@
             "en": "Xingqiu",
             "cn": "行秋"
           },
+          "icon": "assets/genshin/characters/xingqiu/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_xingqiu",
@@ -3056,6 +3098,7 @@
             "en": "Xinyan",
             "cn": "辛焱"
           },
+          "icon": "assets/genshin/characters/xinyan/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_xinyan",
@@ -3087,6 +3130,7 @@
             "en": "Yaoyao",
             "cn": "瑶瑶"
           },
+          "icon": "assets/genshin/characters/yaoyao/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_yaoyao",
@@ -3118,6 +3162,7 @@
             "en": "Yun Jin",
             "cn": "云堇"
           },
+          "icon": "assets/genshin/characters/yun-jin/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_yunjin",
@@ -3149,6 +3194,7 @@
             "en": "Zhongli",
             "cn": "钟离"
           },
+          "icon": "assets/genshin/characters/zhongli/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_icon_zhongli",
@@ -3180,6 +3226,7 @@
             "en": "Yanfei",
             "cn": "烟绯"
           },
+          "icon": "assets/genshin/characters/yanfei/icon.webp",
           "variants": [
             {
               "id": "20240928-liyue_p4_yinfei",
@@ -3211,6 +3258,7 @@
             "en": "Noelle",
             "cn": "诺艾尔"
           },
+          "icon": "assets/genshin/characters/noelle/icon.webp",
           "variants": [
             {
               "id": "20240928-mengde_icon_aiernuo",
@@ -3242,6 +3290,7 @@
             "en": "Mavuika",
             "cn": "玛薇卡"
           },
+          "icon": "assets/genshin/characters/mavuika/icon.webp",
           "variants": [
             {
               "id": "20241220-main_k_a_character",
@@ -3366,6 +3415,7 @@
             "en": "Xilonen",
             "cn": "希诺宁"
           },
+          "icon": "assets/genshin/characters/xilonen/icon.webp",
           "variants": [
             {
               "id": "20241004-xnnpa",
@@ -3396,6 +3446,7 @@
             "en": "Chasca",
             "cn": "恰斯卡"
           },
+          "icon": "assets/genshin/characters/chasca/icon.webp",
           "variants": [
             {
               "id": "20241115-qiasika",
@@ -3462,6 +3513,7 @@
             "en": "Varesa",
             "cn": "瓦蕾莎"
           },
+          "icon": "assets/genshin/characters/varesa/icon.webp",
           "variants": [
             {
               "id": "20250326-kv_wls",
@@ -3510,6 +3562,7 @@
             "en": "Iansan",
             "cn": "伊安珊"
           },
+          "icon": "assets/genshin/characters/iansan/icon.webp",
           "variants": [
             {
               "id": "20250326-kv_yas",
@@ -3558,6 +3611,7 @@
             "en": "Lauma",
             "cn": "菈乌玛"
           },
+          "icon": "assets/genshin/characters/lauma/icon.webp",
           "variants": [
             {
               "id": "20250829-1LA_REN",
@@ -3588,6 +3642,7 @@
             "en": "Aino",
             "cn": "爱诺"
           },
+          "icon": "assets/genshin/characters/aino/icon.webp",
           "variants": [
             {
               "id": "20250829-2AI_REN",
@@ -3618,6 +3673,7 @@
             "en": "Flins",
             "cn": "菲林斯"
           },
+          "icon": "assets/genshin/characters/flins/icon.webp",
           "variants": [
             {
               "id": "20250829-4FEI_REN",
@@ -3648,6 +3704,7 @@
             "en": "Columbina",
             "cn": "哥伦比娅"
           },
+          "icon": "assets/genshin/characters/columbina/icon.webp",
           "variants": [
             {
               "id": "20251231-p1_girl",
@@ -3696,6 +3753,7 @@
             "en": "Sandrone",
             "cn": "桑多涅"
           },
+          "icon": "assets/genshin/characters/sandrone/icon.webp",
           "variants": [
             {
               "id": "20260731-yrz_muer",
