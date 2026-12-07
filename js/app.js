@@ -70,7 +70,8 @@ function charactersInListOrder(ip) {
 function ipModes(ip) {
     if (!ip || !Array.isArray(ip.events) || !ip.events.length) return ['character'];
     const modes = Array.isArray(ip.modes) && ip.modes.length ? ip.modes : ['character', 'event'];
-    return modes.filter((mode) => mode !== 'character' || (ip.characters && ip.characters.length));
+    return modes.filter((mode) => (mode !== 'character' || (ip.characters && ip.characters.length))
+        && (mode !== 'scene' || ip.events.some((event) => event.scene && event.scene.layouts)));
 }
 
 // Events newest first (date, then catalog order).
@@ -218,6 +219,13 @@ function writeUrl() {
         params.delete('set');
         const eventQuery = params.toString();
         history.replaceState(null, '', `${location.pathname}${eventQuery ? `?${eventQuery}` : ''}`);
+        return;
+    }
+    if (state.mode === 'scene') {
+        params.set('mode', 'scene');
+        params.set('event', state.eventId);
+        for (const key of ['model', 'character', 'variant', 'set', 'anim', 'skin']) params.delete(key);
+        history.replaceState(null, '', `${location.pathname}?${params.toString()}`);
         return;
     }
     params.delete('mode');
@@ -766,7 +774,7 @@ function switchTo(character, set, { updateUrl = false, force = false, keepAnimat
         state.skin = null;
     }
     state.mode = 'character';
-    document.body.classList.remove('mode-event');
+    document.body.classList.remove('mode-event', 'mode-scene');
     state.characterId = character.id;
     state.setId = set.id;
     markActiveIcon(character.id);
@@ -880,20 +888,23 @@ function renderModeSwitch(ip) {
 function renderEventBrowser(ip) {
     const browser = document.getElementById('event-browser');
     if (!browser) return;
-    const show = state.mode === 'event';
+    const show = state.mode === 'event' || state.mode === 'scene';
     browser.hidden = !show;
     if (!show) return;
     const eventSelect = document.getElementById('event-select');
     const modelSelect = document.getElementById('model-select');
     const counter = document.getElementById('model-counter');
     eventSelect.replaceChildren();
-    for (const event of eventsInListOrder(ip)) {
+    const sceneMode = state.mode === 'scene';
+    for (const event of sceneMode ? sceneEvents(ip) : eventsInListOrder(ip)) {
         const option = document.createElement('option');
         option.value = event.id;
-        option.textContent = `${event.date || ''} ${eventTitle(event)} (${event.models.length})`.trim();
+        const count = sceneMode ? event.scene.layouts.desktop ? event.scene.layouts.desktop.items.length : event.scene.layouts.mobile.items.length : event.models.length;
+        option.textContent = `${event.date || ''} ${eventTitle(event)} (${count})`.trim();
         eventSelect.appendChild(option);
     }
     eventSelect.value = state.eventId;
+    if (sceneMode) return;
     const event = getEvent(ip, state.eventId);
     modelSelect.replaceChildren();
     const models = (event && event.models) || [];
@@ -946,6 +957,7 @@ function showEventModel(eventId, modelId, { updateUrl = false, force = false, ke
     state.eventId = event.id;
     state.modelId = model.id;
     document.body.classList.add('mode-event');
+    document.body.classList.remove('mode-scene');
     document.body.classList.remove('has-variants');
     const variantWrap = document.getElementById('variant-switcher');
     if (variantWrap) variantWrap.hidden = true;
@@ -969,7 +981,7 @@ function stepModel(delta) {
 
 function enterCharacterMode({ updateUrl = false } = {}) {
     const ip = getIp(state.ipId);
-    document.body.classList.remove('mode-event');
+    document.body.classList.remove('mode-event', 'mode-scene');
     state.mode = 'character';
     renderModeSwitch(ip);
     renderEventBrowser(ip);
@@ -1000,6 +1012,10 @@ function selectIp(ipId, { characterId = null, setId = null, mode = null, eventId
         showEventModel(eventId, modelId, { updateUrl, force: true, keepAnimation });
         return;
     }
+    if (state.mode === 'scene') {
+        showScene(eventId, { updateUrl, force: true });
+        return;
+    }
     renderEventBrowser(ip);
 
     const ordered = charactersInListOrder(ip);
@@ -1017,6 +1033,254 @@ function selectIp(ipId, { characterId = null, setId = null, mode = null, eventId
         return;
     }
     switchTo(character, set, { updateUrl, force: true, keepAnimation });
+}
+
+// ---- Scene mode (Genshin): every Spine of an event's first screen, laid out like the page ----
+// event.scene (scripts/genshin-scene-extract.py) stores, per layout (desktop / mobile), the
+// page's design viewport and for each Spine the affine map from skeleton world coordinates to
+// CSS pixels of that viewport, read from the page's own three.js scene (camera + composite
+// passes). The design viewport is letterboxed into the stage; portrait screens use the mobile
+// layout when the page has one.
+function sceneLayoutFor(scene, cssW, cssH) {
+    const layouts = (scene && scene.layouts) || {};
+    if (cssH > cssW && layouts.mobile) return layouts.mobile;
+    return layouts.desktop || layouts.mobile || null;
+}
+
+function sceneEvents(ip) {
+    return eventsInListOrder(ip).filter((event) => event.scene && event.scene.layouts);
+}
+
+class SceneApp {
+    constructor(event, runtime) {
+        this.rt = runtime || spine;
+        this.runtimeVersion = this.rt.__version || '4.2';
+        this.event = event;
+        this.scene = event.scene;
+        this.models = new Map(event.models.map((model) => [model.id, model]));
+        this.items = [];
+        this.paused = false;
+        this.showBones = false;
+        // `character` mirrors CharacterApp for tools that wait on jsonUrl.
+        this.character = { jsonUrl: null, animation: null };
+    }
+
+    layoutItems() {
+        const all = [];
+        for (const [name, layout] of Object.entries(this.scene.layouts)) for (const item of layout.items) all.push({ name, item });
+        return all;
+    }
+
+    loadAssets(canvas) {
+        const seen = new Set();
+        for (const { item } of this.layoutItems()) {
+            const model = this.models.get(item.model);
+            if (!model || seen.has(model.id)) continue;
+            seen.add(model.id);
+            canvas.assetManager.loadText(model.skeleton);
+            canvas.assetManager.loadTextureAtlas(model.atlas);
+        }
+    }
+
+    initialize(canvas) {
+        const assetManager = canvas.assetManager;
+        const dataCache = new Map();
+        const skeletonData = (model) => {
+            if (!dataCache.has(model.id)) {
+                const loader = new this.rt.AtlasAttachmentLoader(assetManager.require(model.atlas));
+                const raw = assetManager.require(model.skeleton);
+                const json = new this.rt.SkeletonJson(loader);
+                dataCache.set(model.id, json.readSkeletonData(this.rt === spine
+                    ? normalizeSkeletonJson(raw)
+                    : (typeof raw === 'string' ? JSON.parse(raw) : raw)));
+            }
+            return dataCache.get(model.id);
+        };
+        this.byLayout = {};
+        for (const [name, layout] of Object.entries(this.scene.layouts)) {
+            this.byLayout[name] = layout.items.slice().sort((a, b) => a.z - b.z).map((item) => {
+                const model = this.models.get(item.model);
+                const data = skeletonData(model);
+                const skeleton = new this.rt.Skeleton(data);
+                const sk = item.skeleton || {};
+                skeleton.x = sk.x || 0;
+                skeleton.y = sk.y || 0;
+                skeleton.scaleX = sk.scaleX === undefined ? 1 : sk.scaleX;
+                skeleton.scaleY = sk.scaleY === undefined ? 1 : sk.scaleY;
+                if (item.skin && item.skin !== 'default' && data.findSkin(item.skin)) {
+                    skeleton.setSkinByName(item.skin);
+                    skeleton.setSlotsToSetupPose();
+                }
+                skeleton.color.a = (item.alpha === undefined ? 1 : item.alpha) * (item.opacity === undefined ? 1 : item.opacity);
+                const animationState = new this.rt.AnimationState(new this.rt.AnimationStateData(data));
+                animationState.timeScale = item.timeScale === undefined ? 1 : item.timeScale;
+                for (const track of item.tracks || []) {
+                    if (!data.findAnimation(track.animation)) continue;
+                    const entry = animationState.setAnimation(track.track || 0, track.animation, !!track.loop);
+                    entry.trackTime = track.time || 0;
+                    if (track.timeScale !== undefined) entry.timeScale = track.timeScale;
+                }
+                skeleton.setToSetupPose();
+                if (item.skin && item.skin !== 'default' && data.findSkin(item.skin)) skeleton.setSkinByName(item.skin);
+                animationState.apply(skeleton);
+                skeleton.updateWorldTransform(this.rt.Physics ? this.rt.Physics.pose : undefined);
+                return { item, model, skeleton, animationState, hidden: false };
+            });
+        }
+        this.matrix = new this.rt.Matrix4();
+        hideLoading();
+    }
+
+    // Seek every item to its captured track times plus `seconds` (tools / comparison).
+    seek(seconds) {
+        for (const list of Object.values(this.byLayout || {})) {
+            for (const entry of list) {
+                entry.skeleton.setToSetupPose();
+                (entry.item.tracks || []).forEach((track) => {
+                    const current = entry.animationState.tracks[track.track || 0];
+                    if (current) current.trackTime = (track.time || 0) + seconds * (entry.animationState.timeScale || 0) * (track.timeScale === undefined ? 1 : track.timeScale);
+                });
+                entry.animationState.apply(entry.skeleton);
+                entry.skeleton.updateWorldTransform(this.rt.Physics ? this.rt.Physics.pose : undefined);
+            }
+        }
+    }
+
+    update(canvas, delta) {
+        if (this.paused) return;
+        for (const list of Object.values(this.byLayout || {})) {
+            for (const entry of list) {
+                entry.animationState.update(delta);
+                entry.animationState.apply(entry.skeleton);
+                entry.skeleton.updateWorldTransform(this.rt.Physics ? this.rt.Physics.update : undefined);
+            }
+        }
+    }
+
+    render(canvas) {
+        const renderer = canvas.renderer;
+        renderer.resize(this.rt.ResizeMode.Expand);
+        const gl = canvas.context.gl;
+        const cssW = canvas.htmlCanvas.clientWidth || window.innerWidth;
+        const cssH = canvas.htmlCanvas.clientHeight || window.innerHeight;
+        const bufW = gl.drawingBufferWidth;
+        const bufH = gl.drawingBufferHeight;
+        const layout = sceneLayoutFor(this.scene, cssW, cssH);
+        canvas.clear(0, 0, 0, 0);
+        if (!layout) return;
+        this.layoutName = layout === this.scene.layouts.mobile ? 'mobile' : 'desktop';
+        // letterbox the design viewport into the canvas
+        const s = Math.min(cssW / layout.width, cssH / layout.height);
+        const ox = (cssW - layout.width * s) / 2;
+        const oy = (cssH - layout.height * s) / 2;
+        this.view = { scale: s, x: ox, y: oy };
+        const m = this.matrix.values;
+        renderer.end();
+        this.drawBackdrop(canvas, layout, s, ox, oy, cssW, cssH);
+        gl.enable(gl.SCISSOR_TEST);
+        for (const entry of this.byLayout[this.layoutName] || []) {
+            if (entry.hidden) continue;
+            const [a, b, c, d, e, f] = entry.item.affine;
+            // css = (a x + c y + e, b x + d y + f); canvas css = o + s * css; clip = 2 * css / size - 1 (y flipped)
+            const kx = 2 * s / cssW, ky = -2 * s / cssH;
+            m.fill(0);
+            m[0] = a * kx; m[4] = c * kx; m[12] = (ox + e * s) * 2 / cssW - 1;
+            m[1] = b * ky; m[5] = d * ky; m[13] = 1 - (oy + f * s) * 2 / cssH;
+            m[10] = 1; m[15] = 1;
+            // clip to the page's composite area and to the letterboxed design viewport
+            let clip = [0, 0, layout.width, layout.height];
+            if (entry.item.clip) clip = [Math.max(clip[0], entry.item.clip[0]), Math.max(clip[1], entry.item.clip[1]), Math.min(clip[2], entry.item.clip[2]), Math.min(clip[3], entry.item.clip[3])];
+            const px = (v) => v * bufW / cssW;
+            const x0 = px(ox + clip[0] * s), x1 = px(ox + clip[2] * s);
+            const y0 = (oy + clip[1] * s) * bufH / cssH, y1 = (oy + clip[3] * s) * bufH / cssH;
+            if (x1 <= x0 || y1 <= y0) continue;
+            gl.scissor(Math.floor(x0), Math.floor(bufH - y1), Math.ceil(x1 - x0), Math.ceil(y1 - y0));
+            renderer.camera.projectionView.set(m);
+            renderer.enableRenderer(renderer.batcher);
+            renderer.drawSkeleton(entry.skeleton, false);
+            renderer.end();
+        }
+        gl.disable(gl.SCISSOR_TEST);
+    }
+
+    // Check tools only (scripts/genshin-scene-check.py): an image drawn first, filling the
+    // design viewport, e.g. the official page's frame with its Spines hidden.
+    setBackdrop(url) {
+        return new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => { this.backdropImage = image; this.backdropTexture = null; resolve(); };
+            image.onerror = reject;
+            image.src = url;
+        });
+    }
+
+    drawBackdrop(canvas, layout, s, ox, oy, cssW, cssH) {
+        if (!this.backdropImage) return;
+        const renderer = canvas.renderer;
+        if (!this.backdropTexture) this.backdropTexture = new this.rt.GLTexture(canvas.context, this.backdropImage);
+        const m = this.matrix.values;
+        m.fill(0);
+        // world (x, y up) -> design css (x, H - y)
+        m[0] = 2 * s / cssW; m[12] = ox * 2 / cssW - 1;
+        m[5] = 2 * s / cssH; m[13] = 1 - (oy + layout.height * s) * 2 / cssH;
+        m[10] = 1; m[15] = 1;
+        renderer.camera.projectionView.set(m);
+        renderer.enableRenderer(renderer.batcher);
+        renderer.drawTexture(this.backdropTexture, 0, 0, layout.width, layout.height);
+        renderer.end();
+    }
+
+    dispose() {}
+}
+
+function loadScene(event, token) {
+    const reader = event.models.find((model) => model.reader) ? event.models.find((model) => model.reader).reader : null;
+    loadSpineRuntime(reader).then((runtime) => {
+        if (token !== loadToken) return;
+        currentApp = new SceneApp(event, runtime);
+        spineCanvas = new runtime.SpineCanvas(document.getElementById('spine-canvas'), { app: currentApp });
+    }).catch((error) => {
+        console.error(error);
+        showLoading('Spine runtime failed to load');
+    });
+}
+
+function showScene(eventId, { updateUrl = false, force = false } = {}) {
+    const ip = getIp(state.ipId);
+    const events = sceneEvents(ip);
+    const event = events.find((item) => item.id === eventId) || events[0];
+    state.mode = 'scene';
+    document.body.classList.add('mode-event', 'mode-scene');
+    document.body.classList.remove('has-variants');
+    const variantWrap = document.getElementById('variant-switcher');
+    if (variantWrap) variantWrap.hidden = true;
+    renderModeSwitch(ip);
+    if (!event) {
+        renderEventBrowser(ip);
+        showLoading('No scenes');
+        return;
+    }
+    if (!force && state.eventId === event.id && currentApp instanceof SceneApp) return;
+    state.eventId = event.id;
+    state.animation = null;
+    state.skin = null;
+    renderEventBrowser(ip);
+    const container = document.getElementById('character-name-container');
+    if (container) {
+        container.querySelector('.name-line.ja').textContent = eventTitle(event);
+        container.querySelector('.name-line.en').textContent = (event.title && event.title.en) || '';
+        container.querySelector('.name-line.cn').textContent = event.date || '';
+    }
+    if (updateUrl) writeUrl();
+    showLoading();
+    renderAnimationPicker(null);
+    const delay = spineCanvas ? 100 : 0;
+    if (spineCanvas) replaceCanvasElement();
+    const token = ++loadToken;
+    setTimeout(() => {
+        if (token !== loadToken) return;
+        loadScene(event, token);
+    }, delay);
 }
 
 function bindStaticControls() {
@@ -1069,12 +1333,16 @@ function bindStaticControls() {
             const button = event.target.closest('[data-mode]');
             if (!button || button.dataset.mode === state.mode) return;
             if (button.dataset.mode === 'event') showEventModel(state.eventId, state.modelId, { updateUrl: true, force: true });
+            else if (button.dataset.mode === 'scene') showScene(state.eventId, { updateUrl: true, force: true });
             else enterCharacterMode({ updateUrl: true });
         });
     }
     const eventSelect = document.getElementById('event-select');
     if (eventSelect) {
-        eventSelect.addEventListener('change', () => showEventModel(eventSelect.value, null, { updateUrl: true }));
+        eventSelect.addEventListener('change', () => {
+            if (state.mode === 'scene') showScene(eventSelect.value, { updateUrl: true });
+            else showEventModel(eventSelect.value, null, { updateUrl: true });
+        });
     }
     const modelSelect = document.getElementById('model-select');
     if (modelSelect) {

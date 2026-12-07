@@ -202,11 +202,33 @@ python3 scripts/genshin-publish.py anim-check-out/anim-report.json [later report
 
 ### Viewer modes
 
+- シーン: see "Scene mode" below.
 - キャラ: like ZZZ (icon column, variant dropdown, names from the catalog, face framing). `?ip=genshin&character=<id>&variant=<v>`.
 - イベント: event `<select>` (newest first, `date title (count)`), model `<select>` with ◀ ▶ and ←/→ keys, all models of the event in catalog order. `?ip=genshin&mode=event&event=<slug>&model=<id>`. Non-character models use `framing.source: "bounds"` (centre + size of the skeleton bounds over its animation; the whole box is shown centred in the free area below the top controls, ×1.12 margin, recomputed on resize). Character models reuse the character's face framing.
 - Animation picker (bottom left) lists every animation of the loaded skeleton; a non-default choice is kept in `&anim=`.
 - Skins: many event models keep their art in named skins and draw little or nothing with the default skin. For IPs with `animationPicker` the viewer uses the named skin with the most attachments when it has more than the default skin, shows a スキン picker when there are two or more non-empty skins, and keeps a non-automatic choice in `&skin=`. anim-check applies the viewer's skin to the reference rigs.
 - Framing: `ips[genshin].framingProfile: "fit"` makes compute-framing accept faces anywhere in the upper 80 % of the silhouette (chibis, busts, stickers; detector rank >= 0.8) and size the view so the whole silhouette fits with the face at 28 % (face sizes differ between models). Character variants that draw nothing at t = 0 get `source: "bounds"`.
+
+### Scene mode (`event.scene`)
+
+シーン shows every Spine of an event's **first screen** (after loading, before any click or scroll) where the official page puts it: position, scale, rotation, draw order, skin, animation and track time. `?ip=genshin&mode=scene&event=<slug>`; the event `<select>` lists only events with a scene. Only Spines are drawn: page art (backgrounds, titles, DOM) is not.
+
+All Genshin pages use the same in-house three.js engine. `scripts/genshin-scene-page.js` is injected before the page's code: it records every `createSpine` mesh (`playerType = 3`, `userData.spineId`), the cameras and the WebGLRenderer, logs each render pass, and can freeze time. Nothing is read from screenshots or tuned by hand:
+
+- `scripts/genshin-scene-extract.py` opens the live page at 1920×1080 and as a phone (390×844, mobile UA), waits until the set of drawn Spines and their opacity is stable, freezes time and resolves each visible Spine through the page's camera and composite passes (render targets shown on planes or sampled by `gl_FragCoord`; a node-graph shader that offsets `uv` is evaluated with its live uniforms and accepted only when the offset is exactly 0). It also measures the canvas's CSS transform (some pages rotate the landscape canvas 90° on phones).
+- Stored per layout (`desktop`, `mobile`): `width`/`height` of the page viewport and `items[]` with `model`, `spine`, `node`, `uuid` (provenance in the page scene graph), `affine` `[a,b,c,d,e,f]` (skeleton world → CSS px), `clip`, `z`, `skeleton` x/y/scale, `skin`, `alpha`, `opacity` (the engine's SPINE shader uniform), `timeScale`, `tracks[]` (animation, loop, time, timeScale). `scene.source` names the page and the method, `scene.notes` the limits (first screen only, page art drawn over the Spines, procedural `extra`/`extraSlot` motion).
+- The viewer letterboxes the design viewport into the window; portrait windows use the `mobile` layout when there is one. It plays each item from its captured track time.
+- Unsupported (listed in `data/genshin-scene-skipped.json` with the reason): a visible Spine whose set is not in the catalog (the importer's skip reason is quoted, e.g. a missing texture page), a page skeleton hash different from the catalog's, an engine shader effect on a Spine (`BLEND_MODE`, `USE_GRADIENT`, `ALPHA_TEST`), a composite path that cannot be resolved, a projection that is not 2D affine (> 1 px), no Spine visible, or a failed verification.
+
+`scripts/genshin-scene-check.py` verifies every scene against the page capture: the viewer is drawn over the page's own frame with its Spines hidden, and per item the page mask (pixels that change when the Spine is hidden on the page) and the viewer mask must align (best overlap within 1 css px of zero shift, median edge distance ≤ 2 css px), and colour inside the masks must agree (≤ 3 % of pixels off by > 40). The page reference is taken with the page's non-Spine foreground hidden and its procedural motion switched off: page layers drawn over the Spines tint them (album: `main_light_a` overlay blend of the scene, `main_top_yy` shadow), which scene mode does not reproduce. It writes `<compare>/<event>/{desktop,mobile}-side-by-side.png` (official page as seen | viewer) and with `--prune` removes failing scenes.
+
+```bash
+python3 scripts/genshin-scene-extract.py [--event slug,...] --out scene-out      # live pages; writes catalog scenes
+python3 scripts/genshin-scene-check.py --captures scene-out --prune               # needs opencv + numpy
+node scripts/import-spine.mjs --check                                             # validates event.scene
+```
+
+Re-imports keep a scene while every model it places is still in the event.
 
 ### Reference runtimes and `reader: "4.0"`
 
