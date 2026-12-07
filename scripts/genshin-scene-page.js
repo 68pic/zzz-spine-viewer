@@ -600,3 +600,29 @@ window.__sceneNeutralizeProcedural = function () {
   }
   return out;
 };
+
+// Advance every captured Spine's animation by `dt` seconds on the frozen page (its own
+// AnimationState and timeScales, procedural layer already off) and re-pose it, so a later
+// frame of the official animation can be compared with the viewer's seek(dt).
+window.__sceneAdvance = function (dt) {
+  for (const s of window.__sceneCap.spines) {
+    if (!s.state || !s.skeleton) continue;
+    const ts = s.__ts !== undefined ? s.__ts : s.state.timeScale;
+    // detach the page's listeners: Spine events / completions would run page logic (show
+    // buttons, switch screens) instead of only moving the Spine
+    const listeners = s.state.listeners;
+    s.state.listeners = [];
+    const entryListeners = s.state.tracks.map((t) => (t ? t.listener : null));
+    s.state.tracks.forEach((t) => { if (t) t.listener = null; });
+    s.state.timeScale = ts;
+    s.state.update(dt);
+    s.state.apply(s.skeleton); // drains the event queue while nobody listens
+    s.state.timeScale = 0;
+    s.state.listeners = listeners;
+    s.state.tracks.forEach((t, i) => { if (t && entryListeners[i]) t.listener = entryListeners[i]; });
+    s.skeleton.setToSetupPose();
+    s.state.apply(s.skeleton);
+    s.skeleton.updateWorldTransform(3);
+    if (typeof s.updateGeometry === 'function') s.updateGeometry();
+  }
+};
