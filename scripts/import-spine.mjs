@@ -1155,6 +1155,52 @@ function scaledPageOk(size, page, textureScale) {
   return Math.abs(rx - ry) <= 1.5 / Math.min(size.width, size.height);
 }
 
+/**
+ * Problems with an event's `scene` (scripts/genshin-scene-extract.py): every layout has a
+ * positive design size and items that place a model of this event with a finite affine map,
+ * a unique z (0..n-1), an optional clip box, and tracks whose animations the skeleton has.
+ */
+export function sceneErrors(ev, root) {
+  const errors = [];
+  const scene = ev.scene;
+  if (!scene || typeof scene !== "object" || !scene.layouts || typeof scene.layouts !== "object") return ["must have layouts"];
+  const names = Object.keys(scene.layouts);
+  if (!names.length) errors.push("has no layouts");
+  for (const name of names) if (!["desktop", "mobile"].includes(name)) errors.push(`unknown layout ${name}`);
+  const models = new Map((ev.models || []).map((m) => [m.id, m]));
+  const anims = new Map();
+  for (const name of names) {
+    const layout = scene.layouts[name];
+    if (!(layout.width > 0) || !(layout.height > 0)) errors.push(`${name} width/height must be > 0`);
+    if (!Array.isArray(layout.items) || !layout.items.length) {
+      errors.push(`${name} has no items`);
+      continue;
+    }
+    const zs = layout.items.map((it) => it.z).sort((a, b) => a - b);
+    if (zs.some((z, i) => z !== i)) errors.push(`${name} z must be 0..${layout.items.length - 1}`);
+    for (const it of layout.items) {
+      const key = `${name}/${it.spine || it.model}`;
+      const model = models.get(it.model);
+      if (!model) {
+        errors.push(`${key} model ${it.model} is not in the event`);
+        continue;
+      }
+      if (!Array.isArray(it.affine) || it.affine.length !== 6 || !it.affine.every(Number.isFinite)) errors.push(`${key} affine must be 6 finite numbers`);
+      if (it.clip != null && (!Array.isArray(it.clip) || it.clip.length !== 4 || !it.clip.every(Number.isFinite))) errors.push(`${key} clip must be null or 4 numbers`);
+      if (!anims.has(model.skeleton)) {
+        try {
+          anims.set(model.skeleton, animationNames(readJson(path.join(root, model.skeleton))));
+        } catch {
+          anims.set(model.skeleton, null);
+        }
+      }
+      const names2 = anims.get(model.skeleton);
+      for (const t of it.tracks || []) if (names2 && !names2.includes(t.animation)) errors.push(`${key} animation ${t.animation} not in ${model.skeleton}`);
+    }
+  }
+  return errors;
+}
+
 export function validateCatalog(catalog, root) {
   const errors = [];
   if (!catalog || !Array.isArray(catalog.ips)) {
@@ -1329,6 +1375,7 @@ export function validateCatalog(catalog, root) {
         }
         checkSet(model, `${ip.id}/events/${ev.id}/${model.id}`);
       }
+      if (ev.scene !== undefined) for (const error of sceneErrors(ev, root)) errors.push(`${ip.id}/events/${ev.id} scene ${error}`);
     }
   }
   for (const hits of textureHashes.values()) {

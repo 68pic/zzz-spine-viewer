@@ -393,3 +393,64 @@ test("Genshin catalog: no skeleton carries the extractor's 1/atlas-scale rewrite
   }
   assert.deepEqual(bad, []);
 });
+
+test("scene: --check validates layouts, the importer keeps a scene while its models exist", async () => {
+  const { sceneErrors } = await import("./import-spine.mjs");
+  const { src, root } = fixture();
+  importGenshinEvents({ src, root });
+  const catPath = path.join(root, "data", "catalog.json");
+  const catalog = JSON.parse(fs.readFileSync(catPath, "utf8"));
+  const ip = catalog.ips.find((x) => x.id === "genshin");
+  const alpha = ip.events.find((e) => e.id === "e20240101alpha-x");
+  const item = (z, model = "hero") => ({ model, spine: model, affine: [1, 0, 0, -1, 10, 20], clip: null, z, skeleton: { x: 0, y: 0, scaleX: 1, scaleY: 1 }, tracks: [{ track: 0, animation: model === "hero" ? "loop" : "idle", loop: true, time: 0.5, timeScale: 1 }] });
+  alpha.scene = { source: { url: "x" }, notes: [], layouts: { desktop: { width: 1920, height: 1080, items: [item(0), item(1, "small")] } } };
+  assert.deepEqual(sceneErrors(alpha, root), []);
+  const bad = JSON.parse(JSON.stringify(alpha));
+  bad.scene.layouts.desktop.items[1].z = 5;
+  bad.scene.layouts.desktop.items[0].affine = [1, 0, 0];
+  bad.scene.layouts.desktop.items[0].tracks[0].animation = "nope";
+  bad.scene.layouts.desktop.items.push(item(2, "ghost"));
+  const errs = sceneErrors(bad, root).join("\n");
+  assert.match(errs, /z must be/);
+  assert.match(errs, /affine must be/);
+  assert.match(errs, /animation nope not in/);
+  assert.match(errs, /model ghost is not in the event/);
+  fs.writeFileSync(catPath, JSON.stringify(catalog, null, 2));
+  assert.deepEqual(checkCatalog({ root }).errors, []);
+  importGenshinEvents({ src, root });
+  const again = JSON.parse(fs.readFileSync(catPath, "utf8")).ips.find((x) => x.id === "genshin").events.find((e) => e.id === "e20240101alpha-x");
+  assert.deepEqual(again.scene, alpha.scene, "re-import keeps the scene");
+  // a model the scene places disappears -> the scene is dropped
+  fs.rmSync(path.join(src, "out", "e20240101alpha-x", "organized", "small", "small.png"));
+  importGenshinEvents({ src, root });
+  const dropped = JSON.parse(fs.readFileSync(catPath, "utf8")).ips.find((x) => x.id === "genshin").events.find((e) => e.id === "e20240101alpha-x");
+  assert.equal(dropped.scene, undefined);
+});
+
+test("scene page helper: the GLSL evaluator proves a finished ripple has no uv offset", () => {
+  const src = fs.readFileSync(path.join(repoRoot, "scripts", "genshin-scene-page.js"), "utf8");
+  const i = src.indexOf("const GLSL = ") + "const GLSL = ".length;
+  const GLSL = vm.runInNewContext(src.slice(i, src.indexOf("\n})();", i) + 5));
+  const code = `void main(){
+    float k = 1. - animate;
+    vec2 d = normalize(vuv - center) * fract(k * k * length(vuv - center) * 9.) * 0.09;
+    vec2 c = d + vuv;
+    vec4 col = texture2D(diffuse, c);
+    gl_FragColor = col;
+  }`;
+  const V2 = (x, y) => ({ isVector2: true, x, y });
+  const mat = (a) => ({ uniforms: { animate: { value: a }, center: { value: V2(0.5, 0.5) } } });
+  assert.equal(GLSL.coordOffset(code, mat(1), "diffuse", "vuv"), 0);
+  assert.ok(GLSL.coordOffset(code, mat(0.3), "diffuse", "vuv") > 0.001);
+  assert.throws(() => GLSL.coordOffset("void main(){ if (a) discard; vec4 c = texture2D(diffuse, vuv); }", mat(1), "diffuse", "vuv"));
+});
+
+test("viewer scene mode: portrait viewports use the mobile layout when the page has one", () => {
+  const src = fs.readFileSync(path.join(repoRoot, "js", "app.js"), "utf8");
+  const start = src.indexOf("function sceneLayoutFor(");
+  const fn = vm.runInNewContext(`(${src.slice(start, src.indexOf("\n}\n", start) + 2)})`);
+  const scene = { layouts: { desktop: { width: 1920 }, mobile: { width: 390 } } };
+  assert.equal(fn(scene, 390, 844).width, 390);
+  assert.equal(fn(scene, 1920, 1080).width, 1920);
+  assert.equal(fn({ layouts: { desktop: { width: 1920 } } }, 390, 844).width, 1920);
+});

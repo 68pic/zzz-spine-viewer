@@ -1060,7 +1060,8 @@
       "accent": "#5fd3e6",
       "modes": [
         "character",
-        "event"
+        "event",
+        "scene"
       ],
       "animationPicker": true,
       "characters": [
@@ -5587,7 +5588,327 @@
               },
               "event": "e20261204album"
             }
-          ]
+          ],
+          "scene": {
+            "source": {
+              "url": "https://act.hoyoverse.com/ys/event/e20261204album/index.html",
+              "method": "runtime read of the page's three.js scene (scripts/genshin-scene-extract.py, scripts/genshin-scene-page.js): createSpine meshes, their cameras and composite passes"
+            },
+            "notes": [
+              "First screen only: the page's initial view after loading, before any click or scroll.",
+              "desktop: the page also moves these Spines procedurally (engine `extra` / `extraSlot`: bone noise, slot blinking), which scene mode does not reproduce: main_tai_b, main_tai_e",
+              "desktop: page art drawn over the Spines is not shown (it also tints them on the page): main_light_a, main_light_b, main_slg, main_tai_c, main_tai_c_2, main_tai_d, main_tai_d_2, main_top_yy",
+              "mobile: the page rotates its canvas with CSS on this viewport (included in the layout)",
+              "mobile: the page also moves these Spines procedurally (engine `extra` / `extraSlot`: bone noise, slot blinking), which scene mode does not reproduce: main_tai_b, main_tai_e",
+              "mobile: page art drawn over the Spines is not shown (it also tints them on the page): main_light_a, main_light_b, main_slg, main_tai_c, main_tai_c_2, main_tai_d, main_tai_d_2, main_top_yy"
+            ],
+            "layouts": {
+              "desktop": {
+                "width": 1920,
+                "height": 1080,
+                "items": [
+                  {
+                    "model": "main_tai_b",
+                    "spine": "main_tai_b",
+                    "node": "taizhi_b",
+                    "uuid": "dfa70af0-6469-469f-9a3a-d74e21a5b8f2",
+                    "affine": [
+                      1.000003,
+                      0,
+                      0,
+                      -1.000003,
+                      914.499714,
+                      957.502614
+                    ],
+                    "clip": [
+                      -290,
+                      0,
+                      2210,
+                      1080
+                    ],
+                    "z": 0,
+                    "skeleton": {
+                      "x": 0,
+                      "y": 0,
+                      "scaleX": 1,
+                      "scaleY": 1
+                    },
+                    "skin": null,
+                    "alpha": 1,
+                    "opacity": 1,
+                    "timeScale": 1,
+                    "tracks": [
+                      {
+                        "track": 0,
+                        "animation": "animation",
+                        "loop": true,
+                        "time": 2.25,
+                        "timeScale": 1
+                      }
+                    ],
+                    "footprint": [
+                      751.0,
+                      596.0,
+                      1078.0,
+                      1080.0
+                    ]
+                  },
+                  {
+                    "model": "main_tai_a",
+                    "spine": "main_tai_a",
+                    "node": "taizhi_b",
+                    "uuid": "0459adca-eb68-454f-abc7-a01304b02aee",
+                    "affine": [
+                      1.000009,
+                      0,
+                      0,
+                      -1.000009,
+                      2043.006629,
+                      967.502616
+                    ],
+                    "clip": [
+                      -290,
+                      0,
+                      2210,
+                      1080
+                    ],
+                    "z": 1,
+                    "skeleton": {
+                      "x": 0,
+                      "y": 0,
+                      "scaleX": 1,
+                      "scaleY": 1
+                    },
+                    "skin": null,
+                    "alpha": 1,
+                    "opacity": 1,
+                    "timeScale": 1,
+                    "tracks": [
+                      {
+                        "track": 0,
+                        "animation": "animation",
+                        "loop": true,
+                        "time": 2.25,
+                        "timeScale": 1
+                      }
+                    ],
+                    "footprint": [
+                      1818.0,
+                      699.0,
+                      1920.0,
+                      1080.0
+                    ]
+                  },
+                  {
+                    "model": "main_tai_e",
+                    "spine": "main_tai_e",
+                    "node": "taizhi_b",
+                    "uuid": "24161a86-5385-40ea-835f-11cafdb8fed2",
+                    "affine": [
+                      1.000009,
+                      0,
+                      0,
+                      -1.000009,
+                      137.995094,
+                      1255.50427
+                    ],
+                    "clip": [
+                      -290,
+                      0,
+                      2210,
+                      1080
+                    ],
+                    "z": 2,
+                    "skeleton": {
+                      "x": 0,
+                      "y": 0,
+                      "scaleX": 1,
+                      "scaleY": 1
+                    },
+                    "skin": null,
+                    "alpha": 1,
+                    "opacity": 1,
+                    "timeScale": 1,
+                    "tracks": [
+                      {
+                        "track": 0,
+                        "animation": "animation",
+                        "loop": true,
+                        "time": 2.25,
+                        "timeScale": 1
+                      }
+                    ],
+                    "footprint": [
+                      71.0,
+                      795.0,
+                      204.0,
+                      1080.0
+                    ]
+                  }
+                ],
+                "capture": {
+                  "url": "https://act.hoyoverse.com/ys/event/e20261204album/index.html",
+                  "capturedAt": "2026-12-07T19:52:58+00:00",
+                  "passes": 4,
+                  "stableAfter": 17.0,
+                  "notes": []
+                }
+              },
+              "mobile": {
+                "width": 390,
+                "height": 844,
+                "items": [
+                  {
+                    "model": "main_tai_b",
+                    "spine": "main_tai_b",
+                    "node": "taizhi_b",
+                    "uuid": "dfa70af0-6469-469f-9a3a-d74e21a5b8f2",
+                    "affine": [
+                      0,
+                      0.362038,
+                      0.362038,
+                      0,
+                      43.848591,
+                      405.495961
+                    ],
+                    "clip": [
+                      -0.5,
+                      -30.58,
+                      390.5,
+                      874.52
+                    ],
+                    "z": 0,
+                    "skeleton": {
+                      "x": 0,
+                      "y": 0,
+                      "scaleX": 1,
+                      "scaleY": 1
+                    },
+                    "skin": null,
+                    "alpha": 1,
+                    "opacity": 1,
+                    "timeScale": 1,
+                    "tracks": [
+                      {
+                        "track": 0,
+                        "animation": "animation",
+                        "loop": true,
+                        "time": 3.7354999999999903,
+                        "timeScale": 1
+                      }
+                    ],
+                    "footprint": [
+                      0.0,
+                      347.0,
+                      174.5,
+                      844.0
+                    ]
+                  },
+                  {
+                    "model": "main_tai_a",
+                    "spine": "main_tai_a",
+                    "node": "taizhi_b",
+                    "uuid": "0459adca-eb68-454f-abc7-a01304b02aee",
+                    "affine": [
+                      0,
+                      0.36204,
+                      0.36204,
+                      0,
+                      40.228219,
+                      814.057261
+                    ],
+                    "clip": [
+                      -0.5,
+                      -30.58,
+                      390.5,
+                      874.52
+                    ],
+                    "z": 1,
+                    "skeleton": {
+                      "x": 0,
+                      "y": 0,
+                      "scaleX": 1,
+                      "scaleY": 1
+                    },
+                    "skin": null,
+                    "alpha": 1,
+                    "opacity": 1,
+                    "timeScale": 1,
+                    "tracks": [
+                      {
+                        "track": 0,
+                        "animation": "animation",
+                        "loop": true,
+                        "time": 3.7354999999999903,
+                        "timeScale": 1
+                      }
+                    ],
+                    "footprint": [
+                      0.0,
+                      733.5,
+                      161.5,
+                      844.0
+                    ]
+                  },
+                  {
+                    "model": "main_tai_e",
+                    "spine": "main_tai_e",
+                    "node": "taizhi_b",
+                    "uuid": "24161a86-5385-40ea-835f-11cafdb8fed2",
+                    "affine": [
+                      0,
+                      0.36204,
+                      0.36204,
+                      0,
+                      -64.039046,
+                      124.372529
+                    ],
+                    "clip": [
+                      -0.5,
+                      -30.58,
+                      390.5,
+                      874.52
+                    ],
+                    "z": 2,
+                    "skeleton": {
+                      "x": 0,
+                      "y": 0,
+                      "scaleX": 1,
+                      "scaleY": 1
+                    },
+                    "skin": null,
+                    "alpha": 1,
+                    "opacity": 1,
+                    "timeScale": 1,
+                    "tracks": [
+                      {
+                        "track": 0,
+                        "animation": "animation",
+                        "loop": true,
+                        "time": 3.7354999999999903,
+                        "timeScale": 1
+                      }
+                    ],
+                    "footprint": [
+                      0.0,
+                      100.0,
+                      102.5,
+                      844.0
+                    ]
+                  }
+                ],
+                "capture": {
+                  "url": "https://act.hoyoverse.com/ys/event/e20261204album/index.html",
+                  "capturedAt": "2026-12-07T19:53:29+00:00",
+                  "passes": 4,
+                  "stableAfter": 16.0,
+                  "notes": [
+                    "the page rotates its canvas with CSS on this viewport (included in the layout)"
+                  ]
+                }
+              }
+            }
+          }
         },
         {
           "id": "e20261001ugc-ali0ea",
@@ -6103,7 +6424,157 @@
               },
               "event": "e20260812winter-1npovj"
             }
-          ]
+          ],
+          "scene": {
+            "source": {
+              "url": "https://act.hoyoverse.com/ys/event/e20260812winter-1npovj/index.html",
+              "method": "runtime read of the page's three.js scene (scripts/genshin-scene-extract.py, scripts/genshin-scene-page.js): createSpine meshes, their cameras and composite passes"
+            },
+            "notes": [
+              "First screen only: the page's initial view after loading, before any click or scroll.",
+              "desktop: the page also moves these Spines procedurally (engine `extra` / `extraSlot`: bone noise, slot blinking), which scene mode does not reproduce: main_btn",
+              "desktop: page art drawn over the Spines is not shown (it also tints them on the page): cut, main_btn_text",
+              "mobile: the page rotates its canvas with CSS on this viewport (included in the layout)",
+              "mobile: the page also moves these Spines procedurally (engine `extra` / `extraSlot`: bone noise, slot blinking), which scene mode does not reproduce: main_btn",
+              "mobile: page art drawn over the Spines is not shown (it also tints them on the page): cut, main_btn_text"
+            ],
+            "layouts": {
+              "desktop": {
+                "width": 1920,
+                "height": 1080,
+                "items": [
+                  {
+                    "model": "main_btn",
+                    "spine": "main_btn",
+                    "node": "btn",
+                    "uuid": "gltf_c5539819_main_btn",
+                    "affine": [
+                      1.000009,
+                      0,
+                      0,
+                      -1.000009,
+                      1741.507213,
+                      879.503134
+                    ],
+                    "clip": [
+                      -290,
+                      0,
+                      2210,
+                      1080
+                    ],
+                    "z": 0,
+                    "skeleton": {
+                      "x": 0,
+                      "y": 0,
+                      "scaleX": 1,
+                      "scaleY": 1
+                    },
+                    "skin": null,
+                    "alpha": 1,
+                    "opacity": 1,
+                    "timeScale": 1.3,
+                    "tracks": [
+                      {
+                        "track": 0,
+                        "animation": "animation",
+                        "loop": true,
+                        "time": 2.1059999999999985,
+                        "timeScale": 1
+                      },
+                      {
+                        "track": 1,
+                        "animation": "light",
+                        "loop": true,
+                        "time": 1.8329999999999986,
+                        "timeScale": 1
+                      }
+                    ],
+                    "footprint": [
+                      1585.0,
+                      724.0,
+                      1891.0,
+                      1019.0
+                    ]
+                  }
+                ],
+                "capture": {
+                  "url": "https://act.hoyoverse.com/ys/event/e20260812winter-1npovj/index.html",
+                  "capturedAt": "2026-12-07T19:53:58+00:00",
+                  "passes": 4,
+                  "stableAfter": 16.0,
+                  "notes": []
+                }
+              },
+              "mobile": {
+                "width": 390,
+                "height": 844,
+                "items": [
+                  {
+                    "model": "main_btn",
+                    "spine": "main_btn",
+                    "node": "btn",
+                    "uuid": "gltf_c5539819_main_btn",
+                    "affine": [
+                      0,
+                      0.36204,
+                      0.36204,
+                      0,
+                      72.087291,
+                      704.934556
+                    ],
+                    "clip": [
+                      -0.5,
+                      -30.55,
+                      390.5,
+                      874.55
+                    ],
+                    "z": 0,
+                    "skeleton": {
+                      "x": 0,
+                      "y": 0,
+                      "scaleX": 1,
+                      "scaleY": 1
+                    },
+                    "skin": null,
+                    "alpha": 1,
+                    "opacity": 1,
+                    "timeScale": 1.3,
+                    "tracks": [
+                      {
+                        "track": 0,
+                        "animation": "animation",
+                        "loop": true,
+                        "time": 2.943850000000002,
+                        "timeScale": 1
+                      },
+                      {
+                        "track": 1,
+                        "animation": "light",
+                        "loop": true,
+                        "time": 2.6520000000000006,
+                        "timeScale": 1
+                      }
+                    ],
+                    "footprint": [
+                      21.5,
+                      648.5,
+                      128.5,
+                      760.0
+                    ]
+                  }
+                ],
+                "capture": {
+                  "url": "https://act.hoyoverse.com/ys/event/e20260812winter-1npovj/index.html",
+                  "capturedAt": "2026-12-07T19:54:24+00:00",
+                  "passes": 4,
+                  "stableAfter": 14.0,
+                  "notes": [
+                    "the page rotates its canvas with CSS on this viewport (included in the layout)"
+                  ]
+                }
+              }
+            }
+          }
         },
         {
           "id": "e20260731reserve-y2xckt",
@@ -23281,7 +23752,143 @@
               },
               "event": "e20240308chiori-cuesme"
             }
-          ]
+          ],
+          "scene": {
+            "source": {
+              "url": "https://act.hoyoverse.com/ys/event/e20240308chiori-cuesme/index.html",
+              "method": "runtime read of the page's three.js scene (scripts/genshin-scene-extract.py, scripts/genshin-scene-page.js): createSpine meshes, their cameras and composite passes"
+            },
+            "notes": [
+              "First screen only: the page's initial view after loading, before any click or scroll.",
+              "desktop: the page also moves these Spines procedurally (engine `extra` / `extraSlot`: bone noise, slot blinking), which scene mode does not reproduce: loading_flower",
+              "desktop: page art drawn over the Spines is not shown (it also tints them on the page): q",
+              "mobile: the page rotates its canvas with CSS on this viewport (included in the layout)",
+              "mobile: the page also moves these Spines procedurally (engine `extra` / `extraSlot`: bone noise, slot blinking), which scene mode does not reproduce: loading_flower",
+              "mobile: page art drawn over the Spines is not shown (it also tints them on the page): q"
+            ],
+            "layouts": {
+              "desktop": {
+                "width": 1920,
+                "height": 1080,
+                "items": [
+                  {
+                    "model": "loading_flower",
+                    "spine": "loading_flower",
+                    "node": "scene_loading",
+                    "uuid": "316b5214-f9f3-43cf-8cdb-923ec876364a",
+                    "affine": [
+                      1.000009,
+                      0,
+                      0,
+                      -1.000009,
+                      963.000028,
+                      455.49922
+                    ],
+                    "clip": [
+                      -290,
+                      0,
+                      2210,
+                      1080
+                    ],
+                    "z": 0,
+                    "skeleton": {
+                      "x": 0,
+                      "y": 0,
+                      "scaleX": 1,
+                      "scaleY": 1
+                    },
+                    "skin": null,
+                    "alpha": 1,
+                    "opacity": 1,
+                    "timeScale": 1,
+                    "tracks": [
+                      {
+                        "track": 0,
+                        "animation": "1_zhuan",
+                        "loop": false,
+                        "time": 9.295799999922508,
+                        "timeScale": 1
+                      }
+                    ],
+                    "footprint": [
+                      816.0,
+                      295.0,
+                      1108.0,
+                      562.0
+                    ]
+                  }
+                ],
+                "capture": {
+                  "url": "https://act.hoyoverse.com/ys/event/e20240308chiori-cuesme/index.html",
+                  "capturedAt": "2026-12-07T19:57:32+00:00",
+                  "passes": 2,
+                  "stableAfter": 14.0,
+                  "notes": []
+                }
+              },
+              "mobile": {
+                "width": 390,
+                "height": 844,
+                "items": [
+                  {
+                    "model": "loading_flower",
+                    "spine": "loading_flower",
+                    "node": "scene_loading",
+                    "uuid": "316b5214-f9f3-43cf-8cdb-923ec876364a",
+                    "affine": [
+                      0,
+                      0.36204,
+                      0.36204,
+                      0,
+                      225.592412,
+                      423.086121
+                    ],
+                    "clip": [
+                      -0.5,
+                      -30.55,
+                      390.5,
+                      874.55
+                    ],
+                    "z": 0,
+                    "skeleton": {
+                      "x": 0,
+                      "y": 0,
+                      "scaleX": 1,
+                      "scaleY": 1
+                    },
+                    "skin": null,
+                    "alpha": 1,
+                    "opacity": 1,
+                    "timeScale": 1,
+                    "tracks": [
+                      {
+                        "track": 0,
+                        "animation": "1_zhuan",
+                        "loop": false,
+                        "time": 13.051700000047704,
+                        "timeScale": 1
+                      }
+                    ],
+                    "footprint": [
+                      187.0,
+                      370.0,
+                      283.5,
+                      476.0
+                    ]
+                  }
+                ],
+                "capture": {
+                  "url": "https://act.hoyoverse.com/ys/event/e20240308chiori-cuesme/index.html",
+                  "capturedAt": "2026-12-07T19:57:55+00:00",
+                  "passes": 2,
+                  "stableAfter": 14.0,
+                  "notes": [
+                    "the page rotates its canvas with CSS on this viewport (included in the layout)"
+                  ]
+                }
+              }
+            }
+          }
         },
         {
           "id": "e20240208lantern-vc7vnh",

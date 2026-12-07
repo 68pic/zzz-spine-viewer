@@ -482,7 +482,8 @@ button.character-icon {
 }
 
 .mode-switch button:first-child { border-radius: 8px 0 0 8px; }
-.mode-switch button:last-child { border-radius: 0 8px 8px 0; }
+.mode-switch button:last-child,
+.mode-switch button:has(+ button[hidden]) { border-radius: 0 8px 8px 0; }
 
 .mode-switch button.active {
     background: var(--accent);
@@ -603,3 +604,7 @@ body.mode-event .character-selector { display: none; }
         padding: 6px 10px;
     }
 }
+
+/* Scene mode: the event select only; no model row, pickers or bone toggle */
+body.mode-scene .model-row,
+body.mode-scene .toggle-switch { display: none; }
