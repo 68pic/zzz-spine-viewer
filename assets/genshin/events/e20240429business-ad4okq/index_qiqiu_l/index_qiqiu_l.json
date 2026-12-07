@@ -557,9 +557,7 @@
               26
             ],
             "width": 491,
-            "height": 763,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 763
           }
         },
         "b": {
@@ -913,9 +911,7 @@
               24
             ],
             "width": 263,
-            "height": 1023,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 1023
           }
         },
         "c": {
@@ -1318,9 +1314,7 @@
               22
             ],
             "width": 394,
-            "height": 964,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 964
           }
         }
       }

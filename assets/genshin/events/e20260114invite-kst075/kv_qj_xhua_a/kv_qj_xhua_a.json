@@ -221,9 +221,7 @@
             "y": 3.07,
             "rotation": -101.95,
             "width": 152,
-            "height": 92,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 92
           }
         },
         "前景小花_2": {
@@ -232,9 +230,7 @@
             "y": 2.04,
             "rotation": -94.69,
             "width": 108,
-            "height": 82,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 82
           }
         },
         "前景小花_3": {
@@ -243,9 +239,7 @@
             "y": 13.06,
             "rotation": -90.89,
             "width": 231,
-            "height": 176,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 176
           }
         },
         "前景小花_4": {
@@ -254,9 +248,7 @@
             "y": -15.68,
             "rotation": -81.2,
             "width": 218,
-            "height": 151,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 151
           }
         },
         "前景小花_5": {
@@ -265,9 +257,7 @@
             "y": 7.07,
             "rotation": -82.37,
             "width": 189,
-            "height": 135,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 135
           }
         },
         "前景小花_6": {
@@ -276,9 +266,7 @@
             "y": 7.21,
             "rotation": -98.76,
             "width": 264,
-            "height": 166,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 166
           }
         },
         "前景小花_7": {
@@ -287,9 +275,7 @@
             "y": 14.29,
             "rotation": -87.12,
             "width": 119,
-            "height": 80,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 80
           }
         },
         "前景小花_8": {
@@ -298,9 +284,7 @@
             "y": 8.72,
             "rotation": -68.3,
             "width": 159,
-            "height": 80,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 80
           }
         },
         "前景小花_9": {
@@ -309,9 +293,7 @@
             "y": -0.78,
             "rotation": -95.84,
             "width": 161,
-            "height": 90,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 90
           }
         },
         "前景小花_10": {
@@ -320,9 +302,7 @@
             "y": 11.17,
             "rotation": -92.85,
             "width": 121,
-            "height": 79,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 79
           }
         },
         "前景小花_11": {
@@ -331,9 +311,7 @@
             "y": -1.1,
             "rotation": -88.48,
             "width": 113,
-            "height": 82,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 82
           }
         },
         "前景小花_12": {
@@ -342,9 +320,7 @@
             "y": 12.27,
             "rotation": -72.28,
             "width": 165,
-            "height": 120,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 120
           }
         },
         "前景小花_13": {
@@ -353,9 +329,7 @@
             "y": 5.4,
             "rotation": -74.2,
             "width": 171,
-            "height": 133,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 133
           }
         },
         "前景小花_14": {
@@ -364,9 +338,7 @@
             "y": 1.9,
             "rotation": -72.29,
             "width": 40,
-            "height": 40,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 40
           }
         },
         "前景小花_15": {
@@ -375,9 +347,7 @@
             "y": -0.22,
             "rotation": -72.99,
             "width": 41,
-            "height": 42,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 42
           }
         }
       }

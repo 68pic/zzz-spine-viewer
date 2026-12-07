@@ -24,6 +24,11 @@
  * file); scripts/genshin-textures.py may later swap a stored PNG for a
  * pixel-identical lossless WebP, and re-imports keep using it.
  *
+ * The extractor's "pair" step rewrites JSON when the atlas has `scale:` (every attachment's
+ * scaleX/scaleY multiplied by 1/scale). Such a set is replaced by the unmodified copy of the
+ * same skeleton that the extractor also wrote (fallback `*_02` folder or `_mismatch`); the
+ * rewritten copy is never imported (data/genshin-skipped.json `restoredExtractorScale`).
+ *
  * Skeleton JSON is copied byte-identical. Atlases are copied except for page
  * lines, which name the stored texture file (relative to the atlas).
  *
@@ -41,6 +46,9 @@ import { loadPins } from "./genshin-runtime.mjs";
 import {
   animationNames,
   atlasPages,
+  atlasScaleOf,
+  canonicalJson,
+  undoAtlasScaleInjection,
   chooseAnimation,
   imageSize,
   loadCatalog,
@@ -51,6 +59,8 @@ import {
   safeId,
   writeCatalog,
 } from "./import-spine.mjs";
+
+export { atlasScaleOf, canonicalJson, undoAtlasScaleInjection };
 
 export const GENSHIN_IP = {
   id: "genshin",
@@ -204,6 +214,63 @@ export function requiredRegions(data) {
   return out;
 }
 
+/**
+ * Every skeleton JSON under organized/ of one event, by canonical data
+ * (the extractor's fallback step and `_mismatch` keep unmodified copies).
+ */
+export function eventJsonIndex(organizedDir) {
+  const index = new Map();
+  if (!fs.existsSync(organizedDir)) return index;
+  for (const entry of fs.readdirSync(organizedDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const dir = path.join(organizedDir, entry.name);
+    for (const file of fs.readdirSync(dir).sort()) {
+      if (!file.toLowerCase().endsWith(".json")) continue;
+      const full = path.join(dir, file);
+      try {
+        const key = canonicalJson(JSON.parse(fs.readFileSync(full, "utf8").replace(/^\uFEFF/, "")));
+        if (!index.has(key)) index.set(key, full);
+      } catch {
+        // not JSON; inspectSet reports it for its own set
+      }
+    }
+  }
+  return index;
+}
+
+/**
+ * When `info` (inspectSet result) is the extractor's atlas-scale-rewritten copy, switch it to
+ * the unmodified bytes from `index` (eventJsonIndex). Returns
+ *   null                       not rewritten (nothing to do)
+ *   { restoredFrom }           info.skeletonBuf / contentKey now hold the unmodified JSON
+ *   { error }                  rewritten, but no unmodified copy exists in the event
+ */
+export function restoreExtractorScale(info, index) {
+  if (info.format !== "json") return null;
+  const scale = atlasScaleOf(info.atlasText);
+  let data;
+  try {
+    data = JSON.parse(info.skeletonBuf.toString("utf8").replace(/^\uFEFF/, ""));
+  } catch {
+    return null;
+  }
+  const undone = undoAtlasScaleInjection(data, scale);
+  if (!undone) return null;
+  const clean = index.get(canonicalJson(undone));
+  if (!clean) {
+    return { error: `extractor rewrote every attachment's scaleX/scaleY by 1/atlas scale (${scale}); no unmodified copy of this skeleton in the event` };
+  }
+  info.skeletonBuf = fs.readFileSync(clean);
+  info.contentKey = contentKeyOf(info.skeletonBuf, info.atlasText, info.pages);
+  return { restoredFrom: clean };
+}
+
+function contentKeyOf(skeletonBuf, atlasText, pages) {
+  return sha256(
+    [sha256(skeletonBuf), sha256(Buffer.from(atlasShape(atlasText))), ...pages.map((p) => sha256(p.buf))].join(":")
+  );
+}
+
 /** Inspect one extractor set: files, Spine version, completeness. Never throws. */
 export function inspectSet(dir, { pageRuntime = null } = {}) {
   const res = { ok: false, reason: null, spine: null };
@@ -293,9 +360,7 @@ export function inspectSet(dir, { pageRuntime = null } = {}) {
   res.animations = names;
   res.durations = durations;
   res.format = spine.kind === "skel" ? "skel" : "json";
-  res.contentKey = sha256(
-    [sha256(skeletonBuf), sha256(Buffer.from(atlasShape(atlasText))), ...pages.map((p) => sha256(p.buf))].join(":")
-  );
+  res.contentKey = contentKeyOf(skeletonBuf, atlasText, pages);
   return res;
 }
 
@@ -369,6 +434,8 @@ export function importGenshinEvents(options = {}) {
 
   const written = [];
   const skipped = [];
+  const restored = []; // sets whose extractor-rewritten JSON was replaced by the unmodified copy
+  const reframe = new Set(); // skeleton paths whose stored JSON changed by that restore (old framing invalid)
   const byContent = new Map(); // contentKey -> stored model (first occurrence, any event)
   // Seed with models of events not being re-imported, so cross-event sharing stays stable.
   const keepEvents = ip.events.filter((ev) => !slugs.includes(ev.id));
@@ -393,6 +460,7 @@ export function importGenshinEvents(options = {}) {
       models: [],
     };
     const seenInEvent = new Map(); // contentKey -> model id
+    let jsonIndex = null; // canonical skeleton JSON -> file, built on first need
     const usedIds = new Set();
     const sets = Array.isArray(result.sets) ? result.sets : [];
     for (const set of sets) {
@@ -409,6 +477,18 @@ export function importGenshinEvents(options = {}) {
       if (!info.ok) {
         skip(info.reason, info.spine ? { spineVersion: info.spine.spineVersion || declared.spine_version || null } : {});
         continue;
+      }
+      if (info.format === "json" && atlasScaleOf(info.atlasText) !== 1) {
+        if (!jsonIndex) jsonIndex = eventJsonIndex(path.join(outDir, slug, "organized"));
+        const fix = restoreExtractorScale(info, jsonIndex);
+        if (fix && fix.error) {
+          skip(fix.error, { spineVersion: info.spine.spineVersion });
+          continue;
+        }
+        if (fix) {
+          info.restoredFrom = path.relative(path.join(outDir, slug, "organized"), fix.restoredFrom).split(path.sep).join("/");
+          restored.push({ event: slug, set: name, from: info.restoredFrom });
+        }
       }
       if (seenInEvent.has(info.contentKey)) {
         skip(`duplicate: byte-identical to ${seenInEvent.get(info.contentKey)} in the same event`, { spineVersion: info.spine.spineVersion });
@@ -462,7 +542,9 @@ export function importGenshinEvents(options = {}) {
         model.skeleton = relPosix(root, skeletonDest);
         model.atlas = relPosix(root, atlasDest);
       }
-      if (prev && prev.skeleton === model.skeleton) {
+      // A restored skeleton draws differently: its old framing was measured on the wrong data.
+      if (info.restoredFrom && prev && prev.contentKey && prev.contentKey !== model.contentKey) reframe.add(model.skeleton);
+      if (prev && prev.skeleton === model.skeleton && !reframe.has(model.skeleton)) {
         if (prev.framing) model.framing = prev.framing;
         if (prev.label && prev.label !== prev.set) model.label = prev.label;
       }
@@ -524,7 +606,7 @@ export function importGenshinEvents(options = {}) {
         if (m.reader) v.reader = m.reader;
         if (m.pageRuntime) v.pageRuntime = m.pageRuntime;
         if (m.textureScale) v.textureScale = m.textureScale;
-        if (pv && pv.skeleton === v.skeleton && pv.framing) v.framing = pv.framing;
+        if (pv && pv.skeleton === v.skeleton && pv.framing && !reframe.has(v.skeleton)) v.framing = pv.framing;
         variants.push(v);
         m.character = id;
         m.label = ref.label && !/^\d{4}-\d{2}-\d{2} /.test(ref.label) ? `${m.set} (${ref.label})` : m.set;
@@ -566,6 +648,12 @@ export function importGenshinEvents(options = {}) {
       ...skipped,
     ].sort((a, b) => a.event.localeCompare(b.event) || String(a.set).localeCompare(String(b.set))),
     characterSets: characterIssues,
+    // Sets whose extractor copy had every attachment scaled by 1/atlas scale; the unmodified
+    // copy of the same skeleton from the same event was imported instead.
+    restoredExtractorScale: [
+      ...(options.events ? (previousSkipped.restoredExtractorScale || []).filter((s) => !slugs.includes(s.event)) : []),
+      ...restored,
+    ].sort((a, b) => a.event.localeCompare(b.event) || a.set.localeCompare(b.set)),
   };
   // Prune files under assets/genshin/events that no model uses any more (sets that became
   // skipped, renamed models) and texture-manifest entries pointing at them.
@@ -623,6 +711,7 @@ export function importGenshinEvents(options = {}) {
     skipped: skippedReport.skipped.length,
     skippedSets: skippedReport.skipped,
     characterIssues,
+    restored,
     filesWritten: written.length,
     filesPruned: pruned.length,
     wroteCatalog,
@@ -652,6 +741,7 @@ function main() {
     for (const ev of result.events) lines.push(`- ${ev.date} ${ev.id}: ${ev.models} model(s)${ev.shared ? ` (${ev.shared} shared with other events)` : ""}`);
     for (const c of result.characters) lines.push(`* ${c.id}: ${c.variants.join(", ")}`);
     for (const issue of result.characterIssues) lines.push(`! ${issue.character} ${issue.event || ""}/${issue.set || ""}: ${issue.reason}`);
+    if (result.restored.length) lines.push(`restored ${result.restored.length} set(s) the extractor had rescaled by 1/atlas scale (unmodified copy imported): ${result.restored.map((r) => `${r.event}/${r.set}`).join(", ")}`);
     if (!result.charactersFile) lines.push("(no characters.json: character list unchanged)");
     lines.push(`skipped sets: ${SKIPPED_PATH}`);
     process.stdout.write(`${lines.join("\n")}\n`);

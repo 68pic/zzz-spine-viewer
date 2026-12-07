@@ -1064,9 +1064,7 @@
             "x": 32.23,
             "y": 25,
             "width": 137,
-            "height": 212,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 212
           }
         },
         "光环后": {
@@ -1074,9 +1072,7 @@
             "x": -18.27,
             "y": 4,
             "width": 404,
-            "height": 122,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 122
           }
         },
         "发a": {
@@ -1085,9 +1081,7 @@
             "y": -7.42,
             "rotation": 51.04,
             "width": 115,
-            "height": 146,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 146
           }
         },
         "发b": {
@@ -2333,9 +2327,7 @@
               104
             ],
             "width": 513,
-            "height": 578,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 578
           }
         },
         "发c": {
@@ -2925,9 +2917,7 @@
               60
             ],
             "width": 678,
-            "height": 342,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 342
           }
         },
         "嘴": {
@@ -2935,9 +2925,7 @@
             "x": -2.16,
             "y": -2.1,
             "width": 37,
-            "height": 14,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 14
           },
           "嘴_开心": {
             "type": "mesh",
@@ -3213,17 +3201,13 @@
               34
             ],
             "width": 44,
-            "height": 24,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 24
           },
           "嘴_生气": {
             "x": -0.66,
             "y": -4.6,
             "width": 52,
-            "height": 15,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 15
           }
         },
         "围巾": {
@@ -3232,9 +3216,7 @@
             "y": 8.12,
             "rotation": -87.8,
             "width": 213,
-            "height": 109,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 109
           }
         },
         "头发后": {
@@ -4114,9 +4096,7 @@
               40
             ],
             "width": 600,
-            "height": 408,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 408
           }
         },
         "手l": {
@@ -4498,9 +4478,7 @@
               36
             ],
             "width": 150,
-            "height": 140,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 140
           }
         },
         "手l_开心": {
@@ -4509,9 +4487,7 @@
             "y": 4.5,
             "rotation": -34.8,
             "width": 139,
-            "height": 121,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 121
           }
         },
         "手r": {
@@ -5003,9 +4979,7 @@
               40
             ],
             "width": 125,
-            "height": 144,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 144
           }
         },
         "手r_开心": {
@@ -5014,9 +4988,7 @@
             "y": -4.12,
             "rotation": -122.5,
             "width": 111,
-            "height": 122,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 122
           }
         },
         "披风": {
@@ -5706,9 +5678,7 @@
               42
             ],
             "width": 259,
-            "height": 212,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 212
           }
         },
         "星星l": {
@@ -5716,9 +5686,7 @@
             "x": 0.21,
             "y": 0.63,
             "width": 51,
-            "height": 58,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 58
           }
         },
         "星星r": {
@@ -5726,9 +5694,7 @@
             "x": 0.15,
             "y": -0.37,
             "width": 50,
-            "height": 60,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 60
           }
         },
         "眉毛": {
@@ -5736,17 +5702,13 @@
             "x": -20.56,
             "y": 48.53,
             "width": 214,
-            "height": 17,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 17
           },
           "眉毛_生气": {
             "x": -21.06,
             "y": 31.03,
             "width": 225,
-            "height": 18,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 18
           }
         },
         "眼框l": {
@@ -5755,18 +5717,14 @@
             "y": -39.65,
             "rotation": -177.52,
             "width": 112,
-            "height": 54,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 54
           },
           "眼框l_生气": {
             "x": 47.98,
             "y": -35.35,
             "rotation": -177.52,
             "width": 119,
-            "height": 27,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 27
           }
         },
         "眼框l_正常2_mask": {
@@ -5792,9 +5750,7 @@
               1.07,
               -31.95
             ],
-            "color": "ce3a3a2c",
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "color": "ce3a3a2c"
           }
         },
         "眼框r": {
@@ -5803,18 +5759,14 @@
             "y": 37.03,
             "rotation": -4.76,
             "width": 98,
-            "height": 51,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 51
           },
           "眼框r_生气": {
             "x": 41.06,
             "y": 33.79,
             "rotation": -4.76,
             "width": 108,
-            "height": 26,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 26
           }
         },
         "眼框r_正常2_mask2": {
@@ -5842,9 +5794,7 @@
               -7.81,
               31.35
             ],
-            "color": "ce3a3a2a",
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "color": "ce3a3a2a"
           }
         },
         "眼珠__l": {
@@ -5852,9 +5802,7 @@
             "x": 7.6,
             "y": -6.1,
             "width": 74,
-            "height": 87,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 87
           }
         },
         "眼珠__r": {
@@ -5862,9 +5810,7 @@
             "x": -4.91,
             "y": -2.48,
             "width": 70,
-            "height": 87,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 87
           }
         },
         "眼白__l": {
@@ -5873,9 +5819,7 @@
             "y": -7.85,
             "rotation": -177.52,
             "width": 98,
-            "height": 86,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 86
           }
         },
         "眼白__r": {
@@ -5884,9 +5828,7 @@
             "y": 6.68,
             "rotation": -4.76,
             "width": 81,
-            "height": 89,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 89
           }
         },
         "眼闭": {
@@ -5894,9 +5836,7 @@
             "x": -19.27,
             "y": -6.72,
             "width": 279,
-            "height": 31,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 31
           }
         },
         "符号_心": {
@@ -5904,9 +5844,7 @@
             "x": 1.57,
             "y": 0.87,
             "width": 129,
-            "height": 104,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 104
           }
         },
         "符号_汗": {
@@ -5914,9 +5852,7 @@
             "x": -0.89,
             "y": 12.44,
             "width": 85,
-            "height": 166,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 166
           }
         },
         "脸": {
@@ -5924,17 +5860,13 @@
             "x": -1.13,
             "y": 166.5,
             "width": 367,
-            "height": 377,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 377
           },
           "脸_开心": {
             "x": -1.13,
             "y": 166.5,
             "width": 367,
-            "height": 377,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 377
           }
         },
         "腿l": {
@@ -6341,9 +6273,7 @@
               42
             ],
             "width": 154,
-            "height": 138,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 138
           }
         },
         "腿r": {
@@ -6742,9 +6672,7 @@
               42
             ],
             "width": 133,
-            "height": 200,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 200
           }
         },
         "身体": {
@@ -7379,9 +7307,7 @@
               40
             ],
             "width": 228,
-            "height": 175,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 175
           }
         },
         "鼻子": {
@@ -7389,9 +7315,7 @@
             "x": 3.99,
             "y": -35.35,
             "width": 6,
-            "height": 7,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 7
           }
         }
       }

@@ -234,9 +234,7 @@
               1276.12,
               264.38
             ],
-            "hull": 4,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "hull": 4
           }
         },
         "bg2": {
@@ -270,9 +268,7 @@
               1307.11,
               263.53
             ],
-            "hull": 4,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "hull": 4
           }
         },
         "bga": {
@@ -306,9 +302,7 @@
               77.5,
               77.5
             ],
-            "hull": 4,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "hull": 4
           }
         },
         "bga2": {
@@ -342,9 +336,7 @@
               77.5,
               77.5
             ],
-            "hull": 4,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "hull": 4
           }
         },
         "bgb": {
@@ -378,9 +370,7 @@
               77.5,
               77.5
             ],
-            "hull": 4,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "hull": 4
           }
         },
         "bgb2": {
@@ -414,9 +404,7 @@
               77.5,
               77.5
             ],
-            "hull": 4,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "hull": 4
           }
         },
         "bg_mask_a": {
@@ -445,9 +433,7 @@
               -1330.37,
               -2.79,
               1
-            ],
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            ]
           }
         },
         "bg_mask_a2": {
@@ -476,9 +462,7 @@
               -1157.83,
               -2.27,
               1
-            ],
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            ]
           }
         },
         "pop_bg_text": {
@@ -487,9 +471,7 @@
             "y": -6.51,
             "rotation": -1.57,
             "width": 1065,
-            "height": 317,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 317
           }
         },
         "wiggle": {
@@ -498,9 +480,7 @@
             "y": -6.51,
             "rotation": -1.57,
             "width": 1065,
-            "height": 317,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 317
           }
         },
         "xa": {
@@ -509,9 +489,7 @@
             "y": 1.09,
             "rotation": -1.57,
             "width": 908,
-            "height": 63,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 63
           }
         },
         "xb": {
@@ -520,20 +498,17 @@
             "y": 13.86,
             "rotation": -1.57,
             "width": 1894,
-            "height": 83,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 83
           }
         },
         "xc": {
           "xc": {
             "x": -1125.47,
             "y": 19.99,
-            "scaleX": 2.5,
+            "scaleX": 2,
             "rotation": -1.57,
             "width": 1325,
-            "height": 128,
-            "scaleY": 1.25
+            "height": 128
           }
         },
         "xd": {
@@ -542,9 +517,7 @@
             "y": 4.25,
             "rotation": -1.57,
             "width": 1017,
-            "height": 59,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 59
           }
         },
         "xe": {
@@ -553,9 +526,7 @@
             "y": 21.68,
             "rotation": -1.57,
             "width": 1745,
-            "height": 82,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 82
           }
         },
         "xf": {
@@ -564,9 +535,7 @@
             "y": -20.63,
             "rotation": -1.57,
             "width": 1905,
-            "height": 129,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 129
           }
         }
       }

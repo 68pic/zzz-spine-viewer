@@ -184,14 +184,18 @@ node scripts/import-genshin-events.mjs [--event slug,...]
 python3 scripts/genshin-textures.py              # PNG -> lossless WebP where pixel-identical and >=10 % smaller
 node scripts/import-genshin-events.mjs           # again, so the catalog/atlases use the WebP manifest (no-op otherwise)
 node scripts/import-spine.mjs --check
-# framing (below), then anim-check, then publish only what passed:
+node scripts/genshin-provenance.mjs              # every skeleton must be the data its event page embeds (exit 1 otherwise)
+# framing (below), then anim-check + render-sanity, then publish only what passed:
 python3 scripts/anim-check.py --ip genshin --all-animations --exact
+python3 scripts/render-sanity.py                 # no model may draw oversized parts (exit 1 lists them)
 python3 scripts/genshin-publish.py anim-check-out/anim-report.json [later reports override earlier ones]
 ```
 
 `genshin-publish.py` removes every Genshin model / variant whose own anim-check entry is missing or FAIL (and variants without framing), drops empty events / characters, records them in `data/genshin-skipped.json` → `excludedAfterCheck`, and deletes asset files no remaining model uses. Re-running the importer brings excluded models back, so always import → check → publish.
 
 - A set is imported when skeleton + atlas + every page exist, every page has the pixel size its atlas declares (or is that page uniformly downscaled, recorded as `textureScale`; UVs are relative to the atlas `size:` so it draws as on the official page), every region / mesh attachment the skeleton uses is in the atlas, and `spine-version.mjs` supports it for that page's runtime (4.1 / 4.2 JSON everywhere; 4.0 JSON from pages whose runtime read it: 4.0 pages play it on spine-webgl 4.0 with `reader: "4.0"`, 4.2 pages that played 4.0 data get `pageRuntime: "4.2"` and the viewer's 4.2 reader, which ignores pre-4.1 deform exactly as the page did). Everything else goes to `data/genshin-skipped.json` with the reason: `_mismatch`, incomplete (missing / downscaled pages), unsupported (3.x, no version, a format the page runtime could not read), and sets byte-identical to another set of the same event (`*_02`, `*_03` copies). `characterSets` there lists `characters.json` entries that could not be used.
+- **Extractor 1/atlas-scale rewrite.** When an atlas has `scale:` (e.g. `0.2`), the extractor's "pair" step (`spine_extractor_core.py` `apply_atlas_scale_to_attachments`) writes the skeleton JSON with `scaleX`/`scaleY` of *every* attachment multiplied by 1/scale. Spine does not scale attachments by the atlas scale, so region attachments of that copy draw 5× too large (Sandrone `yrz_muer`: her face region as a huge blob behind her). The official page embeds the unmodified JSON, which the extractor also writes (fallback `*_02` folder or `_mismatch`). The importer detects the rewrite (`undoAtlasScaleInjection` gives data equal to another JSON of the same event) and stores the unmodified bytes instead; the `*_02` copy then becomes a byte-identical duplicate. Such sets are listed in `data/genshin-skipped.json` → `restoredExtractorScale`; a rewrite without an unmodified copy is skipped. `--check` fails on any skeleton that still looks rewritten.
+- anim-check feeds the catalog JSON to both the viewer and the page runtime, so it cannot see wrong *data*. `scripts/genshin-provenance.mjs` closes that gap: it compares every Genshin skeleton (canonical JSON, key order ignored) with the Spine JSON embedded in its event page bundle (`<src>/<event>/bundle.js`: webpack 5 object literals and webpack 4 `JSON.parse('…')` modules) and reports `match`, `rescaled`, `differs` or `unverified`.
 - A set byte-identical to one in another event stays in that event's list and reuses the stored files. Texture pages are stored once per content hash (`data/genshin-textures.json`); atlases are copied byte-for-byte except their page lines, which name the stored file. Skeleton JSON is byte-identical.
 - The default animation is the usual idle/loop choice among animations with a non-zero length.
 - Files: `assets/genshin/events/<slug>/<model-id>/`. Never touch `assets/spine` / `assets/ui`.
@@ -221,6 +225,18 @@ python3 scripts/compute-framing.py --events --shots-only --event-sample 24 --she
 ```
 
 `anim-check.py --only` accepts `<event>` or `<event>/<model>` for event models. A zero-length default animation fails only if the skeleton has a moving one.
+
+### Render sanity (`scripts/render-sanity.py`)
+
+Finds models that draw parts far too large, over every Genshin event model and character variant (`--only`, `--event` to narrow; BASE URL like anim-check; `--out` default `render-sanity-out/`, gitignored). Per model: provenance (above; `data-rescaled` / `data-differs` flags), then the viewer at t = 0 with the skin it picked (390×844):
+
+- `oversized-bounds`: the drawn bounds are more than 4× the area (and one side more than 2×) of the editor's setup bounds stored in the JSON (`skeleton.width/height`).
+- `oversized-attachment`: one region / mesh is drawn at ≥ 3× the model's median texel density (world units per atlas pixel) and covers ≥ 15 % of the drawn box (attachments under 2 % alpha are ignored). The 1/atlas-scale rewrite shows up here as `x5.0 density, scale 5/5`.
+- Skins: the viewer's automatic skin vs the page engine's fallback (`skins[1]` when a scene names no skin) is reported as information only.
+
+Heuristic hits whose data matches the page (stretched backgrounds, particles that leave the setup bounds) are reviewed by eye and listed in `data/render-sanity-reviewed.json` (`key`, `class`, `note`); they are still reported but do not fail. Add an entry only after looking at the frame and confirming provenance `match`.
+
+Outputs `render-sanity.json` / `.md` and `contact-flagged.png` (viewer frame of every flagged model). Exit 0 = nothing flagged, 1 = flagged models listed, 2 = setup error. The official page draws the same data with its own runtime: provenance proves the data is the page's and anim-check `--exact` proves the pose and pixels match that runtime, which stands in for a full-page screenshot comparison.
 
 ## Verify
 

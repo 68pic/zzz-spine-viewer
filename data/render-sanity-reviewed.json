@@ -1,0 +1,70 @@
+{
+  "note": "render-sanity flags reviewed by eye: the data matches the official page bundle (genshin-provenance) and anim-check --exact matches the page runtime, so the page draws them the same way. Reviewed flags are reported but do not fail render-sanity.",
+  "reviewed": [
+    {
+      "key": "e20261204album/loading_bar",
+      "class": "oversized-attachment",
+      "note": "loading-bar star sprite stretched by design"
+    },
+    {
+      "key": "e20250928review-u3t1cg/101b_kong_ying",
+      "class": "oversized-attachment",
+      "note": "soft glow mesh behind the twins, low-res texture by design"
+    },
+    {
+      "key": "e20250326newland-8y7p93/gs_fmountain",
+      "class": "oversized-attachment",
+      "note": "1-pixel colour rectangle stretched as a backdrop"
+    },
+    {
+      "key": "e20250310nodkrai-skctj9/p2_menu",
+      "class": "oversized-attachment",
+      "note": "menu disc backdrop, low-res texture by design"
+    },
+    {
+      "key": "e20241227mavuika-gtblhu/a_p2_yun_a",
+      "class": "oversized-bounds",
+      "note": "cloud particles drift beyond the setup bounds"
+    },
+    {
+      "key": "e20241115chasca-yjiwkp/shop_card",
+      "class": "oversized-attachment",
+      "note": "card background mesh stretched from a small texture"
+    },
+    {
+      "key": "e20240928review-k6pzqq/fengdan_p2_yu",
+      "class": "oversized-bounds",
+      "note": "fish swim beyond the setup bounds"
+    },
+    {
+      "key": "e20240928review-k6pzqq/kv_fish_b",
+      "class": "oversized-bounds",
+      "note": "fish swim beyond the setup bounds"
+    },
+    {
+      "key": "e20240928review-k6pzqq/liyue_p6_lizi",
+      "class": "oversized-bounds",
+      "note": "particle leaves spread beyond the setup bounds"
+    },
+    {
+      "key": "e20240928review-k6pzqq/loading_star_c",
+      "class": "oversized-bounds",
+      "note": "shooting stars travel beyond the setup bounds"
+    },
+    {
+      "key": "e20240710perfume-f65h6y/kv_bg",
+      "class": "oversized-attachment",
+      "note": "blurred background mesh, low-res texture by design"
+    },
+    {
+      "key": "e20240620sigewinne-ktlz9u/loading_bg",
+      "class": "oversized-attachment",
+      "note": "tiled background strips stretched from a small texture"
+    },
+    {
+      "key": "e20230809-photo/p2_river",
+      "class": "oversized-attachment",
+      "note": "river mesh stretched from a small texture"
+    }
+  ]
+}

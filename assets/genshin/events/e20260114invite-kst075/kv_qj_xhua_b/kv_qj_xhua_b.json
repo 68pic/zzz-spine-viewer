@@ -156,9 +156,7 @@
             "y": -10.46,
             "rotation": -87.09,
             "width": 151,
-            "height": 107,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 107
           }
         },
         "前景小花_17": {
@@ -167,9 +165,7 @@
             "y": -1.14,
             "rotation": -80.76,
             "width": 146,
-            "height": 135,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 135
           }
         },
         "前景小花_18": {
@@ -178,9 +174,7 @@
             "y": -14.49,
             "rotation": -87.9,
             "width": 168,
-            "height": 135,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 135
           }
         },
         "前景小花_19": {
@@ -189,9 +183,7 @@
             "y": 38.61,
             "rotation": -98.28,
             "width": 241,
-            "height": 178,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 178
           }
         },
         "前景小花_20": {
@@ -200,9 +192,7 @@
             "y": 15.19,
             "rotation": -95.23,
             "width": 165,
-            "height": 123,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 123
           }
         },
         "前景小花_21": {
@@ -211,9 +201,7 @@
             "y": 8.06,
             "rotation": -93.67,
             "width": 130,
-            "height": 71,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 71
           }
         },
         "前景小花_22": {
@@ -222,9 +210,7 @@
             "y": -5.76,
             "rotation": -86.15,
             "width": 128,
-            "height": 103,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 103
           }
         },
         "前景小花_23": {
@@ -233,9 +219,7 @@
             "y": -0.44,
             "rotation": -94.67,
             "width": 135,
-            "height": 94,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 94
           }
         },
         "前景小花_24": {
@@ -244,9 +228,7 @@
             "y": 17.78,
             "rotation": -99.63,
             "width": 192,
-            "height": 150,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 150
           }
         },
         "前景小花_25": {
@@ -255,9 +237,7 @@
             "y": 7.5,
             "rotation": -93.78,
             "width": 270,
-            "height": 146,
-            "scaleX": 3.2,
-            "scaleY": 3.2
+            "height": 146
           }
         }
       }
