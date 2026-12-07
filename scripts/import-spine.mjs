@@ -96,6 +96,75 @@ export function parseArgs(argv) {
   return out;
 }
 
+/** `scale:` of the first atlas page (1 when absent). */
+export function atlasScaleOf(text) {
+  for (const line of String(text).split(/\r?\n/)) {
+    const m = /^\s*scale\s*:\s*([0-9.eE+-]+)\s*$/.exec(line);
+    if (m) return Number(m[1]) || 1;
+  }
+  return 1;
+}
+
+/**
+ * True when every attachment carries scaleX / scaleY and most of them are exactly
+ * 1 / atlas scale: the extractor's rewrite (see undoAtlasScaleInjection).
+ */
+export function looksAtlasScaleRewritten(data, atlasScale) {
+  if (!undoAtlasScaleInjection(data, atlasScale)) return false;
+  const factor = 1 / atlasScale;
+  let n = 0;
+  let exact = 0;
+  for (const skin of data.skins) {
+    for (const slot of Object.values(skin.attachments || {})) {
+      for (const att of Object.values(slot || {})) {
+        if (!att || typeof att !== "object") continue;
+        n++;
+        if (Math.abs(att.scaleX - factor) < 1e-9 * factor && Math.abs(att.scaleY - factor) < 1e-9 * factor) exact++;
+      }
+    }
+  }
+  return n > 0 && exact * 2 >= n;
+}
+
+/** JSON with object keys sorted, for comparing data regardless of key order / formatting. */
+export function canonicalJson(value) {
+  const canon = (v) =>
+    Array.isArray(v) ? v.map(canon)
+      : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])]))
+        : v;
+  return JSON.stringify(canon(value));
+}
+
+/**
+ * The extractor's "pair" step (spine_extractor_core.py apply_atlas_scale_to_attachments)
+ * multiplies scaleX / scaleY of EVERY attachment by 1 / atlas `scale:` (e.g. 5 for 0.2).
+ * The official pages read the unmodified JSON; region attachments of the rewritten copy
+ * draw 1/scale times too large (Sandrone yrz_muer: a face 5x the size of the body).
+ * Returns the data with that factor removed, or null when `data` does not look rewritten
+ * (atlas scale 1, or some attachment without both keys).
+ */
+export function undoAtlasScaleInjection(data, atlasScale) {
+  if (!(atlasScale > 0) || atlasScale === 1 || !data || !Array.isArray(data.skins)) return null;
+  const factor = 1 / atlasScale;
+  const out = JSON.parse(JSON.stringify(data));
+  let n = 0;
+  for (const skin of out.skins) {
+    for (const slot of Object.values(skin.attachments || {})) {
+      for (const att of Object.values(slot || {})) {
+        if (!att || typeof att !== "object") continue;
+        if (typeof att.scaleX !== "number" || typeof att.scaleY !== "number") return null;
+        for (const key of ["scaleX", "scaleY"]) {
+          const v = att[key] / factor;
+          if (Math.abs(v - 1) < 1e-9) delete att[key];
+          else att[key] = v;
+        }
+        n++;
+      }
+    }
+  }
+  return n ? out : null;
+}
+
 export function atlasPages(text) {
   const lines = String(text).split(/\r?\n/);
   const pages = [];
@@ -1125,6 +1194,18 @@ export function validateCatalog(catalog, root) {
                 : `${key} spineVersion ${JSON.stringify(set.spineVersion)} does not match skeleton ${JSON.stringify(info.spineVersion)}; run --record-spine-versions`
             );
           }
+        }
+        if (set.skeleton && fs.existsSync(skeletonPath) && (set.format || "json") !== "skel" && set.atlas && fs.existsSync(atlasPath)) {
+          // The extractor's 1/atlas-scale rewrite (every attachment scaled; regions draw that
+          // much too large). Genshin re-imports use the unmodified copy instead.
+          const rescaled = once("rescaled", skeletonPath, () => {
+            try {
+              return looksAtlasScaleRewritten(readJson(skeletonPath), atlasScaleOf(fs.readFileSync(atlasPath, "utf8")));
+            } catch {
+              return false;
+            }
+          });
+          if (rescaled) errors.push(`${setKey} ${set.skeleton}: every attachment carries scaleX/scaleY 1/atlas scale (extractor rewrite); import the unmodified skeleton`);
         }
         if (set.skeleton && fs.existsSync(skeletonPath) && (set.format || "json") !== "skel") {
           try {

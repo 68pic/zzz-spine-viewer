@@ -563,9 +563,7 @@
             "y": 2.18,
             "rotation": -99.82,
             "width": 141,
-            "height": 69,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 69
           }
         },
         "右手": {
@@ -863,9 +861,7 @@
               26
             ],
             "width": 84,
-            "height": 65,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 65
           }
         },
         "右脚": {
@@ -1236,9 +1232,7 @@
               38
             ],
             "width": 68,
-            "height": 55,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 55
           }
         },
         "后发": {
@@ -1492,9 +1486,7 @@
               26
             ],
             "width": 64,
-            "height": 103,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 103
           }
         },
         "嘴": {
@@ -1503,9 +1495,7 @@
             "y": 3.11,
             "rotation": -159.54,
             "width": 20,
-            "height": 21,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 21
           }
         },
         "围巾": {
@@ -1513,9 +1503,7 @@
             "x": -5.12,
             "y": 4.38,
             "width": 70,
-            "height": 51,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 51
           }
         },
         "头": {
@@ -1524,9 +1512,7 @@
             "y": -20.69,
             "rotation": -86.75,
             "width": 99,
-            "height": 114,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 114
           }
         },
         "头发": {
@@ -2611,9 +2597,7 @@
               64
             ],
             "width": 198,
-            "height": 193,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 193
           }
         },
         "头发b": {
@@ -2963,9 +2947,7 @@
               28
             ],
             "width": 60,
-            "height": 61,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 61
           }
         },
         "左手": {
@@ -3326,9 +3308,7 @@
               36
             ],
             "width": 88,
-            "height": 59,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 59
           }
         },
         "左脚": {
@@ -3718,9 +3698,7 @@
               36
             ],
             "width": 83,
-            "height": 70,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 70
           }
         },
         "斗篷": {
@@ -4256,9 +4234,7 @@
               40
             ],
             "width": 106,
-            "height": 74,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 74
           }
         },
         "星光a": {
@@ -4266,9 +4242,7 @@
             "x": 0.43,
             "y": 0.12,
             "width": 68,
-            "height": 76,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 76
           }
         },
         "星光a2": {
@@ -4276,9 +4250,7 @@
             "x": 0.43,
             "y": 0.12,
             "width": 68,
-            "height": 76,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 76
           }
         },
         "星光a3": {
@@ -4286,9 +4258,7 @@
             "x": 0.43,
             "y": 0.12,
             "width": 68,
-            "height": 76,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 76
           }
         },
         "星光b": {
@@ -4296,9 +4266,7 @@
             "x": 1.31,
             "y": 0.54,
             "width": 45,
-            "height": 50,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 50
           }
         },
         "星光b2": {
@@ -4306,9 +4274,7 @@
             "x": 1.31,
             "y": 0.54,
             "width": 45,
-            "height": 50,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 50
           }
         },
         "星光b3": {
@@ -4316,9 +4282,7 @@
             "x": 1.31,
             "y": 0.54,
             "width": 45,
-            "height": 50,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 50
           }
         },
         "星星": {
@@ -4326,9 +4290,7 @@
             "x": -0.48,
             "y": 0.13,
             "width": 41,
-            "height": 50,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 50
           }
         },
         "眉毛": {
@@ -4337,9 +4299,7 @@
             "y": -39.67,
             "rotation": -86.75,
             "width": 17,
-            "height": 11,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 11
           }
         },
         "身体": {
@@ -4719,9 +4679,7 @@
               30
             ],
             "width": 88,
-            "height": 83,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 83
           }
         },
         "闭眼": {
@@ -4730,9 +4688,7 @@
             "y": -38.48,
             "rotation": -86.75,
             "width": 26,
-            "height": 27,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 27
           }
         }
       }

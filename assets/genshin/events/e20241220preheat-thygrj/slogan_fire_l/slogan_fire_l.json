@@ -61,159 +61,111 @@
         "brr_00000": {
           "brr_00000": {
             "width": 810,
-            "height": 353,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 353
           },
           "brr_00001": {
             "width": 810,
-            "height": 353,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 353
           },
           "brr_00002": {
             "width": 810,
-            "height": 353,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 353
           },
           "brr_00003": {
             "width": 810,
-            "height": 353,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 353
           },
           "brr_00004": {
             "width": 810,
-            "height": 353,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 353
           },
           "brr_00005": {
             "width": 810,
-            "height": 353,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 353
           },
           "brr_00006": {
             "width": 810,
-            "height": 353,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 353
           },
           "brr_00007": {
             "width": 810,
-            "height": 353,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 353
           }
         },
         "r_00001": {
           "r_00000": {
             "rotation": 180,
             "width": 432,
-            "height": 294,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 294
           },
           "r_00001": {
             "rotation": 180,
             "width": 432,
-            "height": 294,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 294
           },
           "r_00002": {
             "rotation": 180,
             "width": 432,
-            "height": 294,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 294
           },
           "r_00003": {
             "rotation": 180,
             "width": 432,
-            "height": 294,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 294
           },
           "r_00004": {
             "rotation": 180,
             "width": 432,
-            "height": 294,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 294
           },
           "r_00005": {
             "rotation": 180,
             "width": 432,
-            "height": 294,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 294
           },
           "r_00006": {
             "rotation": 180,
             "width": 432,
-            "height": 294,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 294
           },
           "r_00007": {
             "rotation": 180,
             "width": 432,
-            "height": 294,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 294
           }
         },
         "z_00000": {
           "z_00000": {
             "width": 150,
-            "height": 120,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 120
           },
           "z_00001": {
             "width": 150,
-            "height": 120,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 120
           },
           "z_00002": {
             "width": 150,
-            "height": 120,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 120
           },
           "z_00003": {
             "width": 150,
-            "height": 120,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 120
           },
           "z_00004": {
             "width": 150,
-            "height": 120,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 120
           },
           "z_00005": {
             "width": 150,
-            "height": 120,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 120
           },
           "z_00006": {
             "width": 150,
-            "height": 120,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 120
           },
           "z_00007": {
             "width": 150,
-            "height": 120,
-            "scaleX": 1.25,
-            "scaleY": 1.25
+            "height": 120
           }
         }
       }

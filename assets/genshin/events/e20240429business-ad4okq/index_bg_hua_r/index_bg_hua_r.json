@@ -495,9 +495,7 @@
               46
             ],
             "width": 183,
-            "height": 188,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 188
           }
         },
         "b": {
@@ -859,9 +857,7 @@
               52
             ],
             "width": 261,
-            "height": 282,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 282
           }
         },
         "c": {
@@ -870,9 +866,7 @@
             "y": -4.01,
             "rotation": -86.75,
             "width": 241,
-            "height": 225,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 225
           }
         },
         "d": {
@@ -881,9 +875,7 @@
             "y": 4.62,
             "rotation": -72.61,
             "width": 195,
-            "height": 185,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 185
           }
         },
         "石井右": {
@@ -891,9 +883,7 @@
             "x": -24,
             "y": -130.5,
             "width": 575,
-            "height": 271,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 271
           }
         },
         "薰衣草a": {
@@ -1122,9 +1112,7 @@
               20
             ],
             "width": 101,
-            "height": 149,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 149
           }
         },
         "薰衣草b": {
@@ -1385,9 +1373,7 @@
               22
             ],
             "width": 128,
-            "height": 92,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 92
           }
         },
         "薰衣草前": {
@@ -1595,9 +1581,7 @@
               0
             ],
             "width": 85,
-            "height": 128,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 128
           }
         }
       }

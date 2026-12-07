@@ -51,9 +51,7 @@
             "y": 8.64,
             "rotation": -108.16,
             "width": 710,
-            "height": 1176,
-            "scaleX": 4.0,
-            "scaleY": 4.0
+            "height": 1176
           }
         },
         "a_B": {
@@ -62,9 +60,7 @@
             "y": -47.74,
             "rotation": -108.16,
             "width": 1323,
-            "height": 1887,
-            "scaleX": 4.0,
-            "scaleY": 4.0
+            "height": 1887
           }
         },
         "a_B2": {
@@ -73,9 +69,7 @@
             "y": -47.74,
             "rotation": -108.16,
             "width": 1323,
-            "height": 1887,
-            "scaleX": 4.0,
-            "scaleY": 4.0
+            "height": 1887
           }
         }
       }

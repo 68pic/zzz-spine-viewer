@@ -510,9 +510,7 @@
             "x": 5.86,
             "y": 0.91,
             "width": 119,
-            "height": 43,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 43
           }
         },
         "呆毛a": {
@@ -887,9 +885,7 @@
               30
             ],
             "width": 34,
-            "height": 55,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 55
           }
         },
         "呆毛b": {
@@ -1211,9 +1207,7 @@
               34
             ],
             "width": 46,
-            "height": 43,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 43
           }
         },
         "嘴": {
@@ -1221,9 +1215,7 @@
             "x": 0.26,
             "y": -3.03,
             "width": 45,
-            "height": 42,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 42
           }
         },
         "毛a": {
@@ -1630,9 +1622,7 @@
               30
             ],
             "width": 57,
-            "height": 67,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 67
           }
         },
         "毛b": {
@@ -2703,9 +2693,7 @@
               46
             ],
             "width": 172,
-            "height": 81,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 81
           }
         },
         "翅膀a": {
@@ -3063,9 +3051,7 @@
               26
             ],
             "width": 47,
-            "height": 75,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 75
           }
         },
         "翅膀b": {
@@ -3386,9 +3372,7 @@
               24
             ],
             "width": 48,
-            "height": 72,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 72
           }
         },
         "胸毛": {
@@ -4159,9 +4143,7 @@
               38
             ],
             "width": 124,
-            "height": 110,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 110
           }
         },
         "身体": {
@@ -4593,9 +4575,7 @@
               30
             ],
             "width": 141,
-            "height": 155,
-            "scaleX": 2.0,
-            "scaleY": 2.0
+            "height": 155
           }
         }
       }

@@ -318,3 +318,78 @@ test("reference runtime extraction reads webpack 4 (window.webpackJsonp) chunks"
   const built = buildGenshinCore(chunkSrc);
   assert.equal(built.runtime, "4.0");
 });
+
+function writeScaledSet(dir, name, skeleton, { seed = 7 } = {}) {
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${name}.json`), typeof skeleton === "string" ? skeleton : JSON.stringify(skeleton));
+  fs.writeFileSync(path.join(dir, `${name}.atlas`), `${name}.png\nsize: 4, 4\nfilter: Linear, Linear\nscale: 0.2\nface\nbounds: 0, 0, 2, 2\n`);
+  fs.writeFileSync(path.join(dir, `${name}.png`), png(4, 4, seed));
+}
+
+const dollSkeleton = (factor) => ({
+  skeleton: { hash: "doll", spine: "4.2.43" },
+  bones: [{ name: "root", scaleX: 0.2, scaleY: 0.2 }],
+  slots: [{ name: "face", bone: "root", attachment: "face" }],
+  skins: [{ name: "default", attachments: { face: { face: { width: 60, height: 40, ...(factor ? { scaleX: factor, scaleY: factor } : {}) } } } }],
+  animations: { animation: { bones: { root: { rotate: [{ time: 0 }, { time: 1, value: 5 }] } } } },
+});
+
+test("extractor 1/atlas-scale rewrite: the unmodified copy is imported, --check and provenance catch the rewrite", async () => {
+  const { src, root } = fixture();
+  const ev = path.join(src, "out", "e20240501gamma-z");
+  writeScaledSet(path.join(ev, "organized", "doll"), "doll", dollSkeleton(5)); // extractor "pair" copy
+  writeScaledSet(path.join(ev, "organized", "doll_02"), "doll_02", `${JSON.stringify(dollSkeleton(0), null, 1)}\n`); // fallback copy
+  writeScaledSet(path.join(ev, "organized", "lonely"), "lonely", { ...dollSkeleton(5), skeleton: { hash: "lonely", spine: "4.2.43" } });
+  fs.writeFileSync(path.join(ev, "result.json"), JSON.stringify({ sets: ["doll", "doll_02", "lonely"].map((name) => ({ name })) }));
+  fs.writeFileSync(path.join(src, "events.json"), JSON.stringify([{ slug: "e20240501gamma-z", en: "Gamma", date: "2024-05-01" }]));
+  fs.writeFileSync(path.join(src, "characters.json"), "[]");
+  const result = importGenshinEvents({ src, root, events: ["e20240501gamma-z"] });
+  assert.deepEqual(result.restored.map((r) => [r.set, r.from]), [["doll", "doll_02/doll_02.json"]]);
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, "data", "catalog.json"), "utf8"));
+  const gamma = catalog.ips.find((x) => x.id === "genshin").events.find((e) => e.id === "e20240501gamma-z");
+  assert.deepEqual(gamma.models.map((m) => m.id), ["doll"]);
+  const stored = fs.readFileSync(path.join(root, gamma.models[0].skeleton));
+  assert.ok(stored.equals(fs.readFileSync(path.join(ev, "organized", "doll_02", "doll_02.json"))), "the unmodified bytes are stored");
+  const skipped = JSON.parse(fs.readFileSync(path.join(root, "data", "genshin-skipped.json"), "utf8"));
+  const reason = (set) => skipped.skipped.find((s) => s.set === set).reason;
+  assert.match(reason("doll_02"), /duplicate: byte-identical to doll/);
+  assert.match(reason("lonely"), /1\/atlas scale \(0.2\); no unmodified copy/);
+  assert.deepEqual(skipped.restoredExtractorScale.map((r) => r.set), ["doll"]);
+  assert.deepEqual(checkCatalog({ root }).errors, []);
+
+  // --check rejects a rewritten skeleton that slipped in.
+  fs.writeFileSync(path.join(root, gamma.models[0].skeleton), JSON.stringify(dollSkeleton(5)));
+  assert.ok(checkCatalog({ root }).errors.some((e) => /extractor rewrite/.test(e)));
+
+  // Provenance against the page bundle (webpack 5 literal and webpack 4 JSON.parse module).
+  const { bundleSkeletons, loadBundle, provenanceStatus } = await import("./genshin-provenance.mjs");
+  const clean = dollSkeleton(0);
+  const literal = `a={"x/doll.json":{skeleton:{hash:"doll",spine:"4.2.43"},bones:[{name:"root",scaleX:.2,scaleY:.2}],slots:[{name:"face",bone:"root",attachment:"face"}],skins:[{name:"default",attachments:{face:{face:{width:60,height:40}}}}],animations:{animation:{bones:{root:{rotate:[{time:0},{time:1,value:5}]}}}}}}`;
+  const wp4 = `function(e){e.exports=JSON.parse('${JSON.stringify({ skeleton: { hash: "w4" }, bones: [{ name: "root" }] })}')}`;
+  const found = bundleSkeletons(`${literal};${wp4}`);
+  assert.deepEqual(found.map((d) => d.skeleton.hash).sort(), ["doll", "w4"]);
+  const file = path.join(src, "bundle.js");
+  fs.writeFileSync(file, `${literal};${wp4}`);
+  const bundle = loadBundle(file);
+  const atlas = "doll.png\nsize: 4, 4\nscale: 0.2\nface\nbounds: 0, 0, 2, 2\n";
+  assert.equal(provenanceStatus(clean, atlas, bundle).status, "match");
+  assert.equal(provenanceStatus(dollSkeleton(5), atlas, bundle).status, "rescaled");
+  assert.equal(provenanceStatus({ ...clean, bones: [{ name: "root" }] }, atlas, bundle).status, "differs");
+  assert.equal(provenanceStatus({ ...clean, skeleton: { hash: "other" } }, atlas, bundle).status, "unverified");
+  assert.equal(provenanceStatus(clean, atlas, null).status, "unverified");
+});
+
+test("Genshin catalog: no skeleton carries the extractor's 1/atlas-scale rewrite", async () => {
+  const { atlasScaleOf, looksAtlasScaleRewritten } = await import("./import-spine.mjs");
+  const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, "data", "catalog.json"), "utf8"));
+  const ip = catalog.ips.find((x) => x.id === "genshin");
+  const bad = [];
+  for (const ev of ip.events) {
+    for (const m of ev.models) {
+      if (m.format !== "json" || m.sharedWith) continue;
+      const data = JSON.parse(fs.readFileSync(path.join(repoRoot, m.skeleton), "utf8"));
+      if (looksAtlasScaleRewritten(data, atlasScaleOf(fs.readFileSync(path.join(repoRoot, m.atlas), "utf8")))) bad.push(`${ev.id}/${m.id}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
