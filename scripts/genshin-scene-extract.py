@@ -44,6 +44,7 @@ LAYOUTS = {
                    user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
                               "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"),
 }
+ANIM_FRAMES = (0.5, 1.0)  # seconds after the captured moment, also compared by genshin-scene-check.py
 MAX_AFFINE_ERROR = 1.0  # css px over the skeleton bounds: a Spine plane tilted against the camera is not a 2D affine map
 
 
@@ -146,6 +147,14 @@ def capture(browser, url, layout, out_dir, args):
         shot().save(os.path.join(out_dir, f"{layout}-backdrop.png"))
         for it in data["items"]:
             page.evaluate("([i, v]) => window.__sceneSetVisible(i, v)", [it["index"], True])
+        # later frames of the official animation (foreground hidden, procedural layer off)
+        data["animFrames"] = []
+        done = 0.0
+        for t in ANIM_FRAMES:
+            page.evaluate("dt => window.__sceneAdvance(dt)", t - done)
+            done = t
+            shot().save(os.path.join(out_dir, f"{layout}-anim-{t:g}.png"))
+            data["animFrames"].append(t)
     ctx.close()
     return data
 

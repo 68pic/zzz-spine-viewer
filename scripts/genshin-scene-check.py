@@ -13,6 +13,9 @@ the official page (draw without that item, diff, 5x5 opening, bounding box).
     the viewer mask's edges to the page mask's edges at most MAX_EDGE_MEDIAN css px. Both are
     robust to page foreground over a Spine (titles, buttons) and to light effects that
     re-sample the scene, which add or remove whole regions but do not move edges.
+  * later animation frames (+0.5 s, +1.0 s after the capture, advanced on the page by its own
+    AnimationState and in the viewer by seek()): the whole-scene Spine masks must align and the
+    colours agree with the same limits.
   * a layout whose Spines are (almost) invisible on the page's first screen fails.
   * colour: on the page masks at most MAX_COLOUR_DIFFERING of the pixels may differ by more
     than 40 (max channel) between the page and the viewer. The page reference and backdrop are
@@ -89,7 +92,7 @@ def diff_box(a, b, thr=24):
     return d.getbbox(), d
 
 
-def check_layout(browser, base, event, name, layout, backdrop=None):
+def check_layout(browser, base, event, name, layout, backdrop=None, anim_frames=()):
     from PIL import Image
     ctx = browser.new_context(**LAYOUTS[name])
     page = ctx.new_page()
@@ -99,8 +102,10 @@ def check_layout(browser, base, event, name, layout, backdrop=None):
     page.goto(base + "index.html?" + q, wait_until="load", timeout=120000)
     page.wait_for_function("typeof currentApp !== 'undefined' && currentApp instanceof SceneApp && currentApp.byLayout"
                            " && currentApp.event.id === %s" % json.dumps(event["id"]), timeout=180000)
-    page.add_style_tag(content=".ui-overlay,#loading{display:none!important} body,html{background:#000!important}")
     page.evaluate("() => { currentApp.paused = true; currentApp.seek(0); }")
+    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))))")
+    plain = Image.open(io.BytesIO(page.screenshot()))  # scene mode as a visitor sees it
+    page.add_style_tag(content=".ui-overlay,#loading{display:none!important} body,html{background:#000!important}")
     if backdrop and os.path.exists(backdrop):
         import base64
         url = "data:image/png;base64," + base64.b64encode(open(backdrop, "rb").read()).decode()
@@ -128,8 +133,12 @@ def check_layout(browser, base, event, name, layout, backdrop=None):
             base_img.save(os.path.join(dbg, f"{event['id']}-{name}-base.png"))
             off.save(os.path.join(dbg, f"{event['id']}-{name}-off-{z}.png"))
         fps[z] = [round(v / dpr, 1) for v in box] if box else None
+    anim = {}
+    for t in anim_frames:
+        page.evaluate("t => currentApp.seek(t)", t)
+        anim[t] = shot()
     ctx.close()
-    return {"layoutUsed": used, "image": base_img, "footprints": fps, "masks": masks, "errors": errors, "dpr": dpr}
+    return {"layoutUsed": used, "image": base_img, "plain": plain, "footprints": fps, "masks": masks, "anim": anim, "errors": errors, "dpr": dpr}
 
 
 def load_mask(path):
@@ -217,17 +226,21 @@ def colour_match(page_png, viewer_img, mask, thr=40, blur=1):
     return {"differing": over / count(mask), "pixels": count(mask)}
 
 
-def side_by_side(page_png, viewer_img, items, fps, dpr, path):
+def side_by_side(page_png, viewer_img, items, fps, dpr, path, plain=None):
     from PIL import Image, ImageDraw
     left = Image.open(page_png).convert("RGB") if page_png and os.path.exists(page_png) else Image.new("RGB", viewer_img.size, (40, 0, 0))
     right = viewer_img.convert("RGB")
     w, h = left.size
-    out = Image.new("RGB", (w * 2 + 12, h + 40), (20, 20, 20))
+    panels = 3 if plain is not None else 2
+    out = Image.new("RGB", (w * panels + 12 * (panels - 1), h + 40), (20, 20, 20))
     out.paste(left, (0, 40))
     out.paste(right.resize((w, h)), (w + 12, 40))
     d = ImageDraw.Draw(out)
     d.text((8, 12), "official page (red: page footprints)", fill=(255, 120, 120))
-    d.text((w + 20, 12), "viewer scene mode (green: viewer footprints, red: page)", fill=(120, 255, 120))
+    d.text((w + 20, 12), "viewer Spines over the page backdrop (green: viewer footprints, red: page)", fill=(120, 255, 120))
+    if plain is not None:
+        out.paste(plain.convert("RGB").resize((w, h)), (2 * (w + 12), 40))
+        d.text((2 * (w + 12) + 8, 12), "viewer scene mode as shown", fill=(200, 200, 255))
     for it in items:
         p = it.get("footprint")
         v = fps.get(it["z"])
@@ -277,7 +290,9 @@ def main(argv=None):
             rec = {"event": ev["id"], "layouts": {}, "ok": True, "problems": []}
             for name, layout in ev["scene"]["layouts"].items():
                 cap_dir = os.path.join(args.captures, ev["id"])
-                r = check_layout(browser, base, ev, name, layout, os.path.join(cap_dir, f"{name}-backdrop.png"))
+                frames = sorted(float(f[len(f"{name}-anim-"):-4]) for f in os.listdir(cap_dir)
+                                if f.startswith(f"{name}-anim-") and f.endswith(".png")) if os.path.isdir(cap_dir) else []
+                r = check_layout(browser, base, ev, name, layout, os.path.join(cap_dir, f"{name}-backdrop.png"), frames)
                 items = layout["items"]
                 page_png = os.path.join(cap_dir, f"{name}-page.png")
                 ref_png = os.path.join(cap_dir, f"{name}-page-nofg.png")
@@ -315,16 +330,36 @@ def main(argv=None):
                     rec["problems"].append(f"{name}: the Spines are (almost) invisible on the page's first screen ({visible} device px)")
                     rec["invisible"] = True
                 scene_iou = iou(union([x["page"] for x in per]), union([x["viewer"] for x in per]))
+                # later animation frames: whole-scene Spine masks (frame vs backdrop) on both sides
+                anim_res = []
+                bd = os.path.join(cap_dir, f"{name}-backdrop.png")
+                for t, vimg in sorted(r["anim"].items()):
+                    ppng = os.path.join(cap_dir, f"{name}-anim-{t:g}.png")
+                    if not (os.path.exists(ppng) and os.path.exists(bd)):
+                        continue
+                    from PIL import Image
+                    bimg = Image.open(bd)
+                    pm = diff_box(Image.open(ppng), bimg)[1]
+                    vm = diff_box(vimg, bimg)[1]
+                    al2 = alignment(pm, vm) if count(pm) else None
+                    col2 = colour_match(ppng, vimg, pm, blur=r["dpr"]) if count(pm) else None
+                    ok2 = al2 is not None and max(abs(al2["shift"][0]), abs(al2["shift"][1])) <= MAX_SHIFT * r["dpr"] \
+                        and al2["edgeMedian"] is not None and al2["edgeMedian"] <= MAX_EDGE_MEDIAN * r["dpr"] \
+                        and (col2 is None or col2["differing"] <= MAX_COLOUR_DIFFERING)
+                    anim_res.append({"t": t, "alignment": al2, "colour": col2, "ok": ok2})
+                    if not ok2:
+                        rec["problems"].append(f"{name} +{t:g}s: animation frame differs (alignment {al2}, colour {col2 and round(col2['differing'], 4)})")
                 aligned = [x["alignment"] for x in per if x["alignment"]]
-                rec["layouts"][name] = {"sceneBoxIou": scene_iou, "items": per, "colour": colour,
+                rec["layouts"][name] = {"sceneBoxIou": scene_iou, "items": per, "colour": colour, "animFrames": anim_res,
                                         "maxShift": max([max(abs(a["shift"][0]), abs(a["shift"][1])) / r["dpr"] for a in aligned], default=None),
                                         "maxEdgeMedian": max([a["edgeMedian"] / r["dpr"] for a in aligned if a["edgeMedian"] is not None], default=None)}
                 side_by_side(os.path.join(args.captures, ev["id"], f"{name}-page.png"), r["image"], items, r["footprints"],
-                             r["dpr"], os.path.join(args.compare, ev["id"], f"{name}-side-by-side.png"))
+                             r["dpr"], os.path.join(args.compare, ev["id"], f"{name}-side-by-side.png"), r.get("plain"))
                 L = rec["layouts"][name]
                 print(f"{ev['id']} {name}: {len(items)} item(s), max shift {L['maxShift']} css px, "
                       f"max edge median {L['maxEdgeMedian'] if L['maxEdgeMedian'] is None else round(L['maxEdgeMedian'], 2)} css px, "
-                      f"colour differing {colour and round(colour['differing'] * 100, 2)}%, box IoU {scene_iou and round(scene_iou, 3)}", flush=True)
+                      f"colour differing {colour and round(colour['differing'] * 100, 2)}%, box IoU {scene_iou and round(scene_iou, 3)}, "
+                      f"anim frames {sum(1 for x in anim_res if x['ok'])}/{len(anim_res)} ok", flush=True)
             rec["ok"] = not rec["problems"]
             if rec["problems"]:
                 print("  FAIL: " + "; ".join(rec["problems"][:6]), flush=True)
