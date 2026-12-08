@@ -639,16 +639,6 @@ export function importGenshinEvents(options = {}) {
       else if (m.framing && m.framing.source !== "bounds" && !m.character) delete m.framing;
     }
   }
-  // Scene layouts (scripts/genshin-scene-extract.py) survive a re-import while every model
-  // they place is still in the event; otherwise the scene is dropped (extract it again).
-  for (const ev of importedEvents) {
-    const previous = previousEvents.get(ev.id);
-    if (!previous || !previous.scene) continue;
-    const ids = new Set(ev.models.map((m) => m.id));
-    const layouts = Object.values(previous.scene.layouts || {});
-    if (layouts.length && layouts.every((layout) => (layout.items || []).every((item) => ids.has(item.model)))) ev.scene = previous.scene;
-    else process.stderr.write(`warning: ${ev.id}: scene dropped (a model it places is gone); run scripts/genshin-scene-extract.py --event ${ev.id}\n`);
-  }
   ip.events = events;
 
   const skippedReport = {
